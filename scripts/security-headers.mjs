@@ -27,14 +27,15 @@ for await (const file of htmlFiles(DIST)) {
 
 const csp = [
   "default-src 'self'",
-  `script-src 'self' ${[...hashes].sort().join(' ')}`,
+  // Cloudflare Web Analytics betiği Cloudflare tarafından sayfaya ekleniyor
+  `script-src 'self' https://static.cloudflareinsights.com ${[...hashes].sort().join(' ')}`,
   // Kod renklendirme ve bileşenler satır içi stil kullanıyor
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   // Küçük font parçaları derlemede data: olarak gömülüyor
   "font-src 'self' data:",
   // Projeler sayfası GitHub repolarını tarayıcıdan çekiyor
-  "connect-src 'self' https://api.github.com",
+  "connect-src 'self' https://api.github.com https://cloudflareinsights.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
