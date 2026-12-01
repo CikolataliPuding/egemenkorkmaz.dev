@@ -35,7 +35,6 @@ const posts = await getAllPosts(lang);
 const items: PaletteItem[] = [
   { id: 'home', label: t('nav.home'), group: 'pages', href: localizePath(lang, '/'), hint: '/' },
   { id: 'blog', label: t('nav.blog'), group: 'pages', href: localizePath(lang, '/blog/'), hint: '/blog' },
-  { id: 'writeups', label: t('nav.writeups'), group: 'pages', href: localizePath(lang, '/writeups/'), hint: '/writeups' },
   { id: 'projects', label: t('nav.projects'), group: 'pages', href: localizePath(lang, '/projects/'), hint: '/projects' },
   { id: 'about', label: t('nav.about'), group: 'pages', href: localizePath(lang, '/about/'), hint: '/about' },
   ...posts.map<PaletteItem>((p) => ({
@@ -43,7 +42,7 @@ const items: PaletteItem[] = [
     label: p.entry.data.title,
     group: 'content',
     href: p.url,
-    hint: p.kind === 'writeups' ? 'writeup' : 'blog',
+    hint: 'blog',
     keywords: p.entry.data.tags.join(' '),
   })),
   { id: 'theme', label: t('palette.theme'), group: 'actions', action: 'theme', hint: 'theme' },

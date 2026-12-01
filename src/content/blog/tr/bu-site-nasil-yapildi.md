@@ -2,10 +2,10 @@
 title: Bu site nasıl yapıldı?
 description: Astro, MDX ve Cloudflare ile hızlı, sade ve iki dilli bir kişisel site.
 date: 2026-12-01
-tags: [web, astro, notlar]
+tags: [web, astro, notes]
 ---
 
-Bu yazı yalnızca Türkçe. İngilizce sayfada "TR" etiketiyle görünür. Örnek bir yazı olarak, içindekiler tablosunu ve kod bloklarını göstermek için burada duruyor.
+Kişisel bir site kurmaya karar verdiğimde üç şey istiyordum: hızlı açılsın, yazı eklemek zahmetli olmasın ve hem Türkçe hem İngilizce çalışsın. Bu yazıda siteyi nasıl kurduğumu kısaca anlatıyorum.
 
 ## Teknolojiler
 
@@ -18,14 +18,16 @@ Yazılar `src/content` altında Markdown dosyaları olarak duruyor:
 ```text
 src/content/
 ├── blog/
-│   ├── tr/merhaba-dunya.mdx
-│   └── en/merhaba-dunya.mdx
-├── writeups/
-│   └── tr/ornek-writeup.md
+│   ├── tr/bu-site-nasil-yapildi.md
+│   └── en/...
 └── projects.json
 ```
 
-Aynı dosya adı iki dilde de varsa, bunlar birbirinin çevirisi sayılıyor.
+Aynı dosya adı iki dilde de varsa, bunlar birbirinin çevirisi sayılıyor. İngilizcesi olmayan yazılar İngilizce sayfada "TR" etiketiyle görünüyor.
+
+### Projeler
+
+Projeler sayfasındaki öne çıkan kartları elle yazıyorum. Altındaki liste ise GitHub'daki herkese açık repolarımdan derleme sırasında otomatik olarak çekiliyor; yeni bir repo açtığımda ayrıca bir şey yapmama gerek kalmıyor.
 
 ## Kod blokları
 
@@ -44,4 +46,4 @@ npm run build   # dist/ klasörüne derler
 
 ## Yayına alma
 
-GitHub'a her `push` sonrası Cloudflare siteyi kendiliğinden derleyip yayınlıyor.
+GitHub'a her `push` sonrası Cloudflare siteyi kendiliğinden derleyip yayınlıyor. Paylaşım görselleri de bu sırada her yazı için otomatik üretiliyor.

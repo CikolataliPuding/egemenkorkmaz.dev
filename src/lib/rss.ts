@@ -16,7 +16,7 @@ export async function feed(context: APIContext, lang: Lang) {
       description: p.entry.data.description,
       pubDate: p.entry.data.date,
       link: p.url,
-      categories: [p.kind === 'writeups' ? 'writeup' : 'blog', ...p.entry.data.tags],
+      categories: p.entry.data.tags,
     })),
   });
 }

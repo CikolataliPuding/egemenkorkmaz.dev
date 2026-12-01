@@ -1,0 +1,24 @@
+# Siteyi her gün yeniden derletir; böylece GitHub'da yeni açılan repolar
+# projeler sayfasına kendiliğinden eklenir.
+# Kurulum: Cloudflare'da bir "deploy hook" oluştur ve URL'sini bu repoda
+# Settings → Secrets → Actions altına CLOUDFLARE_DEPLOY_HOOK adıyla ekle.
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: '0 4 * * *' # her gün 07:00 (TSİ)
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare build
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "CLOUDFLARE_DEPLOY_HOOK tanımlı değil, atlanıyor."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK"

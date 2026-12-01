@@ -37,8 +37,8 @@
     "id": "threat-intel-net",
     "title": "Threat Intel Net",
     "description": {
-      "tr": "Honeypot sensörlerinden gelen olayları toplayıp dış tehdit istihbaratıyla zenginleştiren, bir güven skoru üreten ve buna göre kademeli karar veren (otomatik, analist onaylı, izleme, alarm) dağıtık bir sistem. Gerekirse sınır güvenlik duvarında süreli engelleme uyguluyor. Geliştirme aşamasında bir ekip projesi.",
-      "en": "A distributed, event-driven system that collects events from honeypot sensors, enriches them with external threat intelligence, produces a confidence score and makes a tiered decision (automatic, analyst-approved, monitor, alert), applying time-limited blocks on the perimeter firewall when needed. A team project in development."
+      "tr": "Honeypot sensörlerinden gelen olayları toplayıp dış tehdit istihbaratıyla zenginleştiren, bir güven skoru üreten ve buna göre kademeli karar veren (otomatik, analist onaylı, izleme, alarm) dağıtık bir sistem. Gerekirse sınır güvenlik duvarında süreli engelleme uyguluyor. Ekip liderliğini yaptığım, geliştirme aşamasındaki bir ekip projesi.",
+      "en": "A distributed, event-driven system that collects events from honeypot sensors, enriches them with external threat intelligence, produces a confidence score and makes a tiered decision (automatic, analyst-approved, monitor, alert), applying time-limited blocks on the perimeter firewall when needed. A team project in development, which I lead."
     },
     "tags": [
       "security",

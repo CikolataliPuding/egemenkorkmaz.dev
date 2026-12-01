@@ -9,13 +9,13 @@ type Props =
   | { type: 'site'; lang: Lang }
   | { type: 'post'; kind: Kind; entry: PostEntry };
 
-// /og/default-tr.png, /og/default-en.png, /og/blog/tr/<slug>.png, /og/writeups/en/<slug>.png
+// /og/default-tr.png, /og/default-en.png, /og/blog/tr/<slug>.png
 export const getStaticPaths = (async () => {
   const paths: { params: { path: string }; props: Props }[] = (['tr', 'en'] as const).map((lang) => ({
     params: { path: `default-${lang}` },
     props: { type: 'site', lang },
   }));
-  for (const kind of ['blog', 'writeups'] as const) {
+  for (const kind of ['blog'] as const) {
     for (const entry of (await getCollection(kind)) as PostEntry[]) {
       paths.push({
         params: { path: `${kind}/${entryLang(entry.id)}/${entrySlug(entry.id)}` },
@@ -33,16 +33,15 @@ export const GET: APIRoute<Props> = async ({ props }) => {
     png = await renderSiteCard({
       name: 'Egemen Korkmaz',
       tagline: props.lang === 'tr' ? 'Siber güvenlik, yapay zekâ ve merak.' : 'Cybersecurity, AI and curiosity.',
-      links: `${t['nav.blog']}  ·  ${t['nav.writeups']}  ·  ${t['nav.projects']}`,
+      links: `${t['nav.blog']}  ·  ${t['nav.projects']}  ·  ${t['nav.about']}`,
     });
   } else {
     const { entry, kind } = props;
     const lang = entryLang(entry.id);
     const d = entry.data;
     const minutes = Math.max(1, Math.round(readingTime(entry.body ?? '').minutes));
-    const platform = 'platform' in d ? d.platform : undefined;
     png = await renderPostCard({
-      kind: kind === 'writeups' ? `writeup${platform ? ` · ${platform}` : ''}` : 'blog',
+      kind,
       title: d.title,
       description: d.description,
       meta: [formatDate(d.date, lang), `${minutes} ${ui[lang]['post.minRead']}`],

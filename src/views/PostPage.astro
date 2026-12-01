@@ -15,8 +15,6 @@ const t = useTranslations(lang);
 const { Content, headings } = await render(entry);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const listUrl = localizePath(lang, `/${kind}/`);
-const platform = 'platform' in data ? data.platform : undefined;
-const difficulty = 'difficulty' in data ? data.difficulty : undefined;
 ---
 
 <Base
@@ -46,8 +44,6 @@ const difficulty = 'difficulty' in data ? data.difficulty : undefined;
         <span>
           · {item.minutes} {t('post.minRead')}
         </span>
-        {platform && <span>· {platform}</span>}
-        {difficulty && <span class="tag">{difficulty}</span>}
       </div>
       {
         data.tags.length > 0 && (

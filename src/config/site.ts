@@ -8,4 +8,7 @@ export const SITE = {
   email: 'merhaba@egemenkorkmaz.dev',
   // CV eklemek için: public/cv.pdf dosyasını koy ve bunu '/cv.pdf' yap
   cv: null as string | null,
+  // Projeler sayfasındaki otomatik GitHub listesinde gösterilmeyecek repolar.
+  // Alternatif: GitHub'da repoya "hide-from-site" konusunu (topic) eklemek.
+  hiddenRepos: ['CSI-Fall-Detector-Simulator', 'portfolio-risk-analytics'],
 };

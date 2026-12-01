@@ -1,6 +1,6 @@
 # egemenkorkmaz.dev
 
-Kişisel sitem: blog, CTF writeup'ları ve projeler. [Astro](https://astro.build) ile yapıldı, Cloudflare'da yayında.
+Kişisel sitem: blog ve projeler. [Astro](https://astro.build) ile yapıldı, Cloudflare'da yayında.
 
 ## Geliştirme
 
@@ -17,18 +17,39 @@ npx astro check  # tip kontrolü
 src/
 ├── config/site.ts        # isim, sosyal linkler, e-posta
 ├── i18n/ui.ts            # TR/EN arayüz metinleri ve yardımcılar
-├── content.config.ts     # içerik şemaları (blog, writeups, projects)
+├── content.config.ts     # içerik şemaları (blog, projects)
 ├── content/
 │   ├── blog/{tr,en}/     # blog yazıları (.md / .mdx)
-│   ├── writeups/{tr,en}/ # CTF / lab çözümleri
-│   └── projects.json     # proje kartları
+│   └── projects.json     # elle yazılan proje kartları
 ├── views/                # sayfaların asıl içeriği (dilden bağımsız)
 ├── pages/                # TR yolları; pages/en/ altında EN karşılıkları
 ├── components/           # Header, Footer, CommandPalette (React), ...
 └── styles/global.css     # Twilight teması ve ortak stiller
 ```
 
-## Yeni yazı eklemek
+## Yazı yayınlamak
+
+İki yol var: tarayıcıdan panelle (önerilen) ya da doğrudan Markdown dosyasıyla. İkisi de aynı yere yazar;
+panelden kaydedilen her değişiklik bu repoya commit olarak gelir ve site kendiliğinden yeniden derlenir.
+
+### 1. Panelden (Pages CMS)
+
+Kod görmeden, tarayıcıdan yazı yazmak için [Pages CMS](https://pagescms.org) kullanılıyor. Sunucu ya da kurulum
+gerektirmez; ayarları repodaki [`.pages.yml`](.pages.yml) dosyasında.
+
+1. [app.pagescms.org](https://app.pagescms.org) adresine **GitHub ile giriş** yap.
+2. İlk girişte Pages CMS GitHub uygulamasına bu repoya erişim izni ver ve repoyu seç.
+3. Sol menüden **Blog (Türkçe)** ya da **Blog (English)** bölümünü aç, **Add an entry** ile yeni yazı oluştur.
+4. Başlık, kısa açıklama, tarih ve etiketleri doldur; yazıyı editörde yaz. Resimleri editörden yükleyebilirsin
+   (`public/images/` klasörüne kaydedilir).
+5. Yeni yazılar **taslak** olarak başlar. Yayınlamak için **Taslak** kutusunun işaretini kaldırıp **Save** de.
+   Birkaç dakika içinde yazı sitede görünür.
+
+Panelde ayrıca **Projeler** bölümünden proje kartlarını (açıklamalar, etiketler, öne çıkarma) düzenleyebilirsin.
+
+> Panel yalnızca `.md` dosyalarını gösterir. React bileşeni kullanan `.mdx` yazılar koddan düzenlenmelidir.
+
+### 2. Koddan (Markdown)
 
 `src/content/blog/tr/yazi-adi.md` oluştur:
 
@@ -37,17 +58,31 @@ src/
 title: Başlık
 description: Bir cümlelik özet
 date: 2026-12-02
-tags: [ai, notlar]
+tags: [ai, notes]
 draft: false
 ---
+
+Yazının kendisi buraya, Markdown ile.
 ```
 
-- **Çeviri:** Aynı dosya adıyla `src/content/blog/en/yazi-adi.md` oluştur. İki sayfa otomatik olarak birbirine bağlanır.
-- **Çevirisi olmayan yazılar** İngilizce listede "TR" etiketiyle görünür.
-- `draft: true` olan yazılar sadece `npm run dev` sırasında görünür.
+`npm run dev` ile önizle, sonra commit edip `main`'e push et.
 
-Writeup'lar için ek alanlar: `platform: HackTheBox`, `difficulty: easy | medium | hard | insane`.
-Aktif makinelerin ve devam eden yarışmaların çözümleri yayınlanmamalı.
+### Kurallar
+
+- **Dosya adı = adres:** `yazi-adi.md` → `egemenkorkmaz.dev/blog/yazi-adi/`
+- **Çeviri:** Aynı dosya adıyla `src/content/blog/en/yazi-adi.md` oluştur (panelde: Blog (English) bölümünde aynı
+  başlıkla). İki sayfa otomatik olarak birbirine bağlanır.
+- **Çevirisi olmayan yazılar** İngilizce listede "TR" etiketiyle görünür.
+- **Taslaklar** (`draft: true`) yayına çıkmaz, yalnızca `npm run dev` sırasında görünür.
+- **Etiketleri İngilizce yaz** (`security`, `ai`, `notes`); iki dilde de aynı görünürler.
+
+## GitHub repoları
+
+Projeler sayfasının altındaki "GitHub'daki diğer repolar" listesi derleme sırasında GitHub API'den çekilir
+(fork, arşivlenmiş ve private repolar hariç). Bir repoyu gizlemek için `src/config/site.ts` içindeki
+`hiddenRepos` listesine ekle ya da GitHub'da repoya `hide-from-site` konusunu (topic) ver.
+`.github/workflows/daily-rebuild.yml` siteyi her gün yeniden derletir; bunun için repoya
+`CLOUDFLARE_DEPLOY_HOOK` secret'ı eklenmelidir.
 
 ## Özellikler
 
@@ -57,3 +92,5 @@ Aktif makinelerin ve devam eden yarışmaların çözümleri yayınlanmamalı.
 - Okuma süresi, ilerleme çubuğu, içindekiler, kod kopyalama
 - RSS: `/rss.xml` ve `/en/rss.xml`
 - Her yazı için derleme sırasında otomatik üretilen paylaşım görselleri (`/og/...png`, `src/lib/og.tsx`)
+- Pages CMS ile tarayıcıdan yazı ve proje düzenleme (`.pages.yml`)
+- GitHub'daki public repoların projeler sayfasında otomatik listelenmesi

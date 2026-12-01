@@ -2,8 +2,8 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import readingTime from 'reading-time';
 import { localizePath, type Lang } from '../i18n/ui';
 
-export type Kind = 'blog' | 'writeups';
-export type PostEntry = CollectionEntry<'blog'> | CollectionEntry<'writeups'>;
+export type Kind = 'blog';
+export type PostEntry = CollectionEntry<'blog'>;
 
 export interface PostItem {
   entry: PostEntry;
@@ -51,8 +51,7 @@ export async function getPosts(kind: Kind, lang: Lang): Promise<PostItem[]> {
 }
 
 export async function getAllPosts(lang: Lang) {
-  const [b, w] = await Promise.all([getPosts('blog', lang), getPosts('writeups', lang)]);
-  return [...b, ...w].sort((a, b) => b.entry.data.date.valueOf() - a.entry.data.date.valueOf());
+  return getPosts('blog', lang);
 }
 
 /** [...slug].astro sayfaları için getStaticPaths yardımcısı */

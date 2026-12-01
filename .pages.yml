@@ -1,0 +1,64 @@
+# Pages CMS yapılandırması: https://pagescms.org
+# app.pagescms.org adresinden GitHub ile giriş yapıp bu repoyu seçince
+# blog yazılarını tarayıcıdan, kod görmeden yazıp düzenleyebilirsin.
+# Kaydettiğin her değişiklik bu repoya commit olarak gider ve site yeniden derlenir.
+
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: blog-tr
+    label: Blog (Türkçe)
+    type: collection
+    path: src/content/blog/tr
+    filename: '{primary}.md'
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields: &post
+      - { name: title, label: Başlık, type: string, required: true }
+      - { name: description, label: Kısa açıklama, type: text, required: true }
+      - { name: date, label: Tarih, type: date, required: true }
+      - { name: updated, label: Güncellenme tarihi, type: date }
+      - { name: tags, label: Etiketler (İngilizce, ör. security), type: string, list: true }
+      - { name: draft, label: Taslak, type: boolean, default: true }
+      - { name: body, label: Yazı, type: rich-text }
+
+  - name: blog-en
+    label: Blog (English)
+    type: collection
+    path: src/content/blog/en
+    filename: '{primary}.md'
+    view:
+      fields: [title, date, draft]
+      primary: title
+      default:
+        sort: date
+        order: desc
+    fields: *post
+
+  - name: projects
+    label: Projeler
+    type: file
+    path: src/content/projects.json
+    format: json
+    list: true
+    fields:
+      - { name: id, label: Kimlik (küçük harf, tire), type: string, required: true }
+      - { name: title, label: Başlık, type: string, required: true }
+      - name: description
+        label: Açıklama
+        type: object
+        fields:
+          - { name: tr, label: Türkçe, type: text }
+          - { name: en, label: English, type: text }
+      - { name: tags, label: Etiketler, type: string, list: true }
+      - { name: repo, label: GitHub linki, type: string }
+      - { name: url, label: Canlı link, type: string }
+      - { name: year, label: Yıl, type: number }
+      - { name: featured, label: Ana sayfada öne çıkar, type: boolean }

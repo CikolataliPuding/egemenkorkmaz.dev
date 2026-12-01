@@ -26,8 +26,6 @@ const t = useTranslations(lang);
           </a>
           <div class="meta mono">
             <time datetime={p.entry.data.date.toISOString()}>{formatDate(p.entry.data.date, lang)}</time>
-            {showKind && <span>· {p.kind === 'writeups' ? 'writeup' : 'blog'}</span>}
-            {'platform' in p.entry.data && <span>· {p.entry.data.platform}</span>}
             {p.entry.data.tags.length > 0 && <span>· {p.entry.data.tags.join(', ')}</span>}
           </div>
         </li>

@@ -18,14 +18,6 @@ const blog = defineCollection({
   schema: post,
 });
 
-const writeups = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/writeups' }),
-  schema: post.extend({
-    platform: z.string(),
-    difficulty: z.enum(['easy', 'medium', 'hard', 'insane']).optional(),
-  }),
-});
-
 const projects = defineCollection({
   loader: file('src/content/projects.json'),
   schema: z.object({
@@ -39,4 +31,4 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { blog, writeups, projects };
+export const collections = { blog, projects };

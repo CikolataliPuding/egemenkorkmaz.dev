@@ -37,7 +37,7 @@ const featured = (await getCollection('projects'))
     <h2 class="eyebrow">{t('home.latest')}</h2>
     <a class="more mono" href={localizePath(lang, '/blog/')}>{t('home.allPosts')}</a>
   </div>
-  <PostList items={posts} lang={lang} showKind />
+  <PostList items={posts} lang={lang} />
 
   <div class="section-head">
     <h2 class="eyebrow">{t('home.featured')}</h2>
