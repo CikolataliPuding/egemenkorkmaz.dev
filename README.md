@@ -108,3 +108,11 @@ yayınlanabilir (`CLOUDFLARE_API_TOKEN` ve `CLOUDFLARE_ACCOUNT_ID` secret'ları 
 - Her yazı için derleme sırasında otomatik üretilen paylaşım görselleri (`/og/...png`, `src/lib/og.tsx`)
 - Pages CMS ile tarayıcıdan yazı ve proje düzenleme (`.pages.yml`)
 - GitHub'daki public repoların projeler sayfasında canlı listelenmesi
+
+## Güvenlik
+
+- `npm run build` sonunda `scripts/security-headers.mjs` çalışır: satır içi script'lerin SHA-256 özetleriyle sıkı bir
+  CSP ve HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy başlıklarını `dist/_headers` dosyasına yazar.
+- Fontlar siteyle birlikte sunulur (Google Fonts yok).
+- `/.well-known/security.txt` güvenlik bildirimleri için iletişim bilgisini içerir.
+- Dependabot bağımlılık güncellemeleri için haftalık PR açar.

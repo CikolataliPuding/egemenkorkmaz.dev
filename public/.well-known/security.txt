@@ -1,0 +1,6 @@
+# Bu sitede bir güvenlik açığı bulduysan lütfen bana bildir.
+# If you found a security issue on this site, please let me know.
+Contact: mailto:merhaba@egemenkorkmaz.dev
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: tr, en
+Canonical: https://egemenkorkmaz.dev/.well-known/security.txt

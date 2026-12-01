@@ -44,7 +44,7 @@ jobs:
         run: |
           npm ci
           npm run build
-          npx wrangler@4 deploy
+          npx wrangler deploy
 
       - name: No secret configured
         if: env.HOOK == '' && env.CLOUDFLARE_API_TOKEN == ''
