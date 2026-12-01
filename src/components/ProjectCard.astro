@@ -1,0 +1,94 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  lang: Lang;
+}
+const { project, lang } = Astro.props;
+const { title, description, tags, repo, url, year } = project.data;
+const t = useTranslations(lang);
+---
+
+<article class="card" data-tags={tags.join(',')}>
+  <header>
+    <h3>{title}</h3>
+    <span class="mono muted year">{year}</span>
+  </header>
+  <p>{description[lang]}</p>
+  <div class="chips">{tags.map((tag) => <span class="chip">{tag}</span>)}</div>
+  {
+    (repo || url) && (
+      <div class="links mono">
+        {repo && (
+          <a href={repo} target="_blank" rel="noopener">
+            {t('project.repo')} ↗
+          </a>
+        )}
+        {url && (
+          <a href={url} target="_blank" rel="noopener">
+            {t('project.demo')} ↗
+          </a>
+        )}
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition:
+      border-color 0.2s,
+      transform 0.2s,
+      box-shadow 0.2s;
+  }
+  .card:hover {
+    border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .card[hidden] {
+    display: none;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  h3 {
+    margin: 0;
+    font-size: 17px;
+  }
+  .year {
+    font-size: 12px;
+  }
+  p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+    flex: 1;
+  }
+  .links {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+  }
+  .links a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

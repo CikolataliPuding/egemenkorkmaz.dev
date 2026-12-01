@@ -1,0 +1,9 @@
+---
+import PostPage from '../../views/PostPage.astro';
+import { getPostPaths } from '../../lib/content';
+
+export const getStaticPaths = () => getPostPaths('writeups', 'tr');
+const { item, translation } = Astro.props;
+---
+
+<PostPage item={item} translation={translation} />

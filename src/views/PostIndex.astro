@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import TagFilter from '../components/TagFilter.astro';
+import { getPosts, uniqueTags, type Kind } from '../lib/content';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  kind: Kind;
+  lang: Lang;
+}
+const { kind, lang } = Astro.props;
+const t = useTranslations(lang);
+const items = await getPosts(kind, lang);
+const title = t(`${kind}.title`);
+const description = t(`${kind}.description`);
+---
+
+<Base title={title} description={description}>
+  <div class="page-head">
+    <h1>{title}</h1>
+    <p>{description}</p>
+  </div>
+  <TagFilter tags={uniqueTags(items)} lang={lang} />
+  <PostList items={items} lang={lang} />
+</Base>

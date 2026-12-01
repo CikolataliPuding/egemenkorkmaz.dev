@@ -1,0 +1,272 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import type { PostItem } from '../lib/content';
+import { formatDate, localizePath, otherLang, useTranslations } from '../i18n/ui';
+
+interface Props {
+  item: PostItem;
+  translation?: string;
+}
+const { item, translation } = Astro.props;
+const { entry, kind, lang, slug } = item;
+const data = entry.data;
+const t = useTranslations(lang);
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const listUrl = localizePath(lang, `/${kind}/`);
+const platform = 'platform' in data ? data.platform : undefined;
+const difficulty = 'difficulty' in data ? data.difficulty : undefined;
+---
+
+<Base
+  title={data.title}
+  description={data.description}
+  type="article"
+  alternate={translation ?? localizePath(otherLang(lang), `/${kind}/`)}
+  translated={!!translation}
+>
+  <div class="progress" data-progress aria-hidden="true"></div>
+
+  <article>
+    <header class="post-head">
+      <a class="back mono" href={listUrl}>{t('post.back')}</a>
+      <h1 transition:name={`title-${kind}-${lang}-${slug}`}>{data.title}</h1>
+      <p class="desc">{data.description}</p>
+      <div class="meta mono">
+        <time datetime={data.date.toISOString()}>{formatDate(data.date, lang)}</time>
+        {
+          data.updated && (
+            <span>
+              · {t('post.updated')} {formatDate(data.updated, lang)}
+            </span>
+          )
+        }
+        <span>
+          · {item.minutes} {t('post.minRead')}
+        </span>
+        {platform && <span>· {platform}</span>}
+        {difficulty && <span class="tag">{difficulty}</span>}
+      </div>
+      {
+        data.tags.length > 0 && (
+          <div class="chips tags">
+            {data.tags.map((tag) => (
+              <a class="tag" href={`${listUrl}?tag=${encodeURIComponent(tag)}`}>
+                #{tag}
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </header>
+
+    {
+      toc.length >= 3 && (
+        <nav class="toc" aria-label={t('post.toc')}>
+          <details open>
+            <summary class="mono">{t('post.toc')}</summary>
+            <ol>
+              {toc.map((h) => (
+                <li class={`d${h.depth}`}>
+                  <a href={`#${h.slug}`} data-toc-link={h.slug}>
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </details>
+        </nav>
+      )
+    }
+
+    <div class="prose" data-copy-label={t('post.copy')} data-copied-label={t('post.copied')}>
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 60;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  }
+  .post-head {
+    margin: 40px 0 32px;
+  }
+  .back {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .back:hover {
+    color: var(--accent);
+  }
+  h1 {
+    font-size: clamp(28px, 6vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin: 16px 0 12px;
+  }
+  .desc {
+    color: var(--muted);
+    font-size: 18px;
+    margin: 0 0 16px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .tags {
+    margin-top: 14px;
+  }
+
+  .toc {
+    margin: 0 0 32px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+  }
+  .toc summary {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .toc ol {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+  }
+  .toc li {
+    padding: 3px 0;
+  }
+  .toc .d3 {
+    padding-left: 14px;
+  }
+  .toc a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .toc a:hover,
+  .toc a[data-active] {
+    color: var(--accent);
+  }
+
+  /* Geniş ekranda içindekiler sağ boşlukta sabit durur */
+  @media (min-width: 1200px) {
+    .toc {
+      position: fixed;
+      top: 120px;
+      left: calc(50% + var(--max) / 2 + 32px);
+      width: 220px;
+      margin: 0;
+      border: 0;
+      padding: 0;
+      max-height: calc(100vh - 160px);
+      overflow-y: auto;
+    }
+    .toc summary {
+      pointer-events: none;
+      list-style: none;
+    }
+    .toc summary::-webkit-details-marker {
+      display: none;
+    }
+    .toc li {
+      border-left: 1px solid var(--border);
+      padding-left: 12px;
+    }
+    .toc .d3 {
+      padding-left: 24px;
+    }
+    .toc li:has(a[data-active]) {
+      border-left-color: var(--accent);
+    }
+  }
+</style>
+
+<script>
+  let cleanup: (() => void) | undefined;
+
+  document.addEventListener('astro:page-load', () => {
+    cleanup?.();
+    const prose = document.querySelector<HTMLElement>('.prose');
+    if (!prose) return;
+
+    // Kopyala butonları
+    const copy = prose.dataset.copyLabel ?? 'copy';
+    const copied = prose.dataset.copiedLabel ?? 'copied';
+    prose.querySelectorAll('pre').forEach((pre) => {
+      if (pre.parentElement?.classList.contains('code-wrap')) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'code-wrap';
+      pre.replaceWith(wrap);
+      wrap.appendChild(pre);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = copy;
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pre.querySelector('code')?.innerText ?? pre.innerText);
+          btn.textContent = copied;
+          setTimeout(() => (btn.textContent = copy), 1500);
+        } catch {}
+      });
+      wrap.appendChild(btn);
+    });
+
+    // Okuma ilerleme çubuğu
+    const bar = document.querySelector<HTMLElement>('[data-progress]');
+    const onScroll = () => {
+      if (!bar) return;
+      const rect = prose.getBoundingClientRect();
+      const total = rect.height - window.innerHeight + rect.top + window.scrollY;
+      const p = total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 1;
+      bar.style.transform = `scaleX(${p})`;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // İçindekiler: okunan başlığı vurgula
+    const links = new Map<string, HTMLElement>();
+    document.querySelectorAll<HTMLElement>('[data-toc-link]').forEach((a) => links.set(a.dataset.tocLink!, a));
+    let observer: IntersectionObserver | undefined;
+    if (links.size) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            links.forEach((a) => a.removeAttribute('data-active'));
+            links.get(e.target.id)?.setAttribute('data-active', '');
+          }
+        },
+        { rootMargin: '0px 0px -70% 0px' },
+      );
+      links.forEach((_, id) => {
+        const h = document.getElementById(id);
+        if (h) observer!.observe(h);
+      });
+    }
+
+    cleanup = () => {
+      window.removeEventListener('scroll', onScroll);
+      observer?.disconnect();
+    };
+  });
+</script>

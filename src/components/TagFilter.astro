@@ -1,0 +1,58 @@
+---
+// Etiket filtresi: sayfadaki [data-tags] öğelerini gizler/gösterir. ?tag=xyz ile de çalışır.
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  tags: string[];
+  lang: Lang;
+}
+const { tags, lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+{
+  tags.length > 0 && (
+    <div class="chips filter" data-tag-filter role="toolbar">
+      <button class="chip" type="button" data-tag="*" aria-pressed="true">
+        {t('tags.all')}
+      </button>
+      {tags.map((tag) => (
+        <button class="chip" type="button" data-tag={tag} aria-pressed="false">
+          #{tag}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+<style>
+  .filter {
+    margin-bottom: 12px;
+  }
+</style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const bar = document.querySelector<HTMLElement>('[data-tag-filter]');
+    if (!bar) return;
+    const select = (tag: string) => {
+      bar.querySelectorAll<HTMLButtonElement>('button').forEach((b) =>
+        b.setAttribute('aria-pressed', String(b.dataset.tag === tag)),
+      );
+      document.querySelectorAll<HTMLElement>('[data-tags]').forEach((el) => {
+        el.hidden = tag !== '*' && !(el.dataset.tags ?? '').split(',').includes(tag);
+      });
+    };
+    bar.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-tag]');
+      if (!btn) return;
+      const tag = btn.dataset.tag!;
+      select(tag);
+      const url = new URL(location.href);
+      tag === '*' ? url.searchParams.delete('tag') : url.searchParams.set('tag', tag);
+      history.replaceState(history.state, '', url);
+    });
+    const initial = new URLSearchParams(location.search).get('tag');
+    if (initial && bar.querySelector(`[data-tag="${CSS.escape(initial)}"]`)) select(initial);
+  });
+</script>

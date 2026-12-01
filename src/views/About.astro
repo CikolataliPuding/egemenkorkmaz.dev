@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { SITE } from '../config/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// TODO: kendi kullandığın teknolojilerle güncelle
+const stack = {
+  [lang === 'tr' ? 'Diller' : 'Languages']: ['TypeScript', 'Python', 'Kotlin', 'SQL'],
+  [lang === 'tr' ? 'Web' : 'Web']: ['React', 'Astro', 'Node.js'],
+  [lang === 'tr' ? 'Güvenlik' : 'Security']: ['Burp Suite', 'Nmap', 'Wireshark'],
+  ['AI / ML']: ['PyTorch', 'LLM fine-tuning'],
+};
+---
+
+<Base title={t('about.title')}>
+  <div class="page-head">
+    <h1>{t('about.title')}</h1>
+  </div>
+
+  <div class="prose">
+    {
+      lang === 'tr' ? (
+        <>
+          {/* TODO: bu metni kendi hikâyenle değiştir */}
+          <p>
+            Merhaba, ben Egemen. Bilgisayar mühendisliği öğrencisiyim ve vaktimin çoğunu siber güvenlik ile yapay zekânın
+            kesiştiği yerde geçiriyorum.
+          </p>
+          <p>
+            Kendi verisini dışarı çıkarmadan yapay zekâ kullanmak isteyen ekipler için araçlar geliştiriyor, CTF'lerde
+            vakit geçiriyor ve öğrendiklerimi burada yazıya döküyorum.
+          </p>
+        </>
+      ) : (
+        <>
+          <p>
+            Hi, I'm Egemen. I'm a computer engineering student and I spend most of my time where cybersecurity and
+            artificial intelligence meet.
+          </p>
+          <p>
+            I build tools for teams that want to use AI without their data leaving the building, play CTFs, and write
+            up what I learn here.
+          </p>
+        </>
+      )
+    }
+  </div>
+
+  <h2 class="eyebrow">{lang === 'tr' ? 'kullandıklarım' : 'stack'}</h2>
+  <dl class="stack">
+    {
+      Object.entries(stack).map(([k, v]) => (
+        <div>
+          <dt class="mono">{k}</dt>
+          <dd class="chips">
+            {v.map((s) => (
+              <span class="chip">{s}</span>
+            ))}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <h2 class="eyebrow">{lang === 'tr' ? 'iletişim' : 'contact'}</h2>
+  <ul class="contact mono">
+    <li><span class="muted">email</span> <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+    <li><span class="muted">github</span> <a class="link" href={SITE.github} target="_blank" rel="me noopener">{SITE.github.replace('https://', '')}</a></li>
+    <li><span class="muted">linkedin</span> <a class="link" href={SITE.linkedin} target="_blank" rel="me noopener">{SITE.linkedin.replace('https://www.', '')}</a></li>
+    <li><span class="muted">cv</span> <a class="link" href={SITE.cv} download>{lang === 'tr' ? 'cv.pdf indir' : 'download cv.pdf'}</a></li>
+  </ul>
+</Base>
+
+<style>
+  .stack {
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .stack div {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 12px;
+    align-items: baseline;
+  }
+  dt {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+  }
+  .contact {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 14px;
+    display: grid;
+    gap: 8px;
+  }
+  .contact li {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 12px;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 480px) {
+    .stack div,
+    .contact li {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>

@@ -1,0 +1,159 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CommandPalette, { type PaletteItem } from '../components/CommandPalette';
+import { getAllPosts } from '../lib/content';
+import { getLangFromUrl, localizePath, otherLang, stripLang, useTranslations } from '../i18n/ui';
+import { SITE } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article';
+  /** Diğer dildeki karşılık. Verilmezse aynı yolun diğer dildeki hali kullanılır. */
+  alternate?: string;
+  /** Diğer dilde birebir çevirisi var mı? (hreflang için) */
+  translated?: boolean;
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const other = otherLang(lang);
+const { title, description = t('site.description'), type = 'website', translated = true } = Astro.props;
+const alternate = Astro.props.alternate ?? localizePath(other, stripLang(Astro.url.pathname));
+const fullTitle = title ? `${title} · ${t('site.title')}` : `${t('site.title')} · egemenkorkmaz.dev`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const trHref = new URL(lang === 'tr' ? Astro.url.pathname : alternate, Astro.site);
+const enHref = new URL(lang === 'en' ? Astro.url.pathname : alternate, Astro.site);
+
+const posts = await getAllPosts(lang);
+const items: PaletteItem[] = [
+  { id: 'home', label: t('nav.home'), group: 'pages', href: localizePath(lang, '/'), hint: '/' },
+  { id: 'blog', label: t('nav.blog'), group: 'pages', href: localizePath(lang, '/blog/'), hint: '/blog' },
+  { id: 'writeups', label: t('nav.writeups'), group: 'pages', href: localizePath(lang, '/writeups/'), hint: '/writeups' },
+  { id: 'projects', label: t('nav.projects'), group: 'pages', href: localizePath(lang, '/projects/'), hint: '/projects' },
+  { id: 'about', label: t('nav.about'), group: 'pages', href: localizePath(lang, '/about/'), hint: '/about' },
+  ...posts.map<PaletteItem>((p) => ({
+    id: p.url,
+    label: p.entry.data.title,
+    group: 'content',
+    href: p.url,
+    hint: p.kind === 'writeups' ? 'writeup' : 'blog',
+    keywords: p.entry.data.tags.join(' '),
+  })),
+  { id: 'theme', label: t('palette.theme'), group: 'actions', action: 'theme', hint: 'theme' },
+  { id: 'lang', label: t('palette.lang'), group: 'actions', href: alternate, hint: other },
+  { id: 'github', label: 'GitHub', group: 'actions', href: SITE.github, hint: 'link' },
+];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical} />
+    {
+      translated && (
+        <>
+          <link rel="alternate" hreflang="tr" href={trHref} />
+          <link rel="alternate" hreflang="en" href={enHref} />
+          <link rel="alternate" hreflang="x-default" href={trHref} />
+        </>
+      )
+    }
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={t('site.title')} href={new URL(localizePath(lang, '/rss.xml'), Astro.site)} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title ?? t('site.title')} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+
+    <!-- Tema: ilk boyamadan önce uygulanır, böylece beyaz yanıp sönme olmaz -->
+    <script is:inline>
+      (() => {
+        const read = () => {
+          try {
+            return localStorage.getItem('theme');
+          } catch {
+            return null;
+          }
+        };
+        const apply = (doc = document) => {
+          const theme = read() ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          doc.documentElement.dataset.theme = theme;
+        };
+        apply();
+        if (window.__themeInit) return;
+        window.__themeInit = true;
+        window.__toggleTheme = () => {
+          const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          const swap = () => {
+            document.documentElement.dataset.theme = next;
+            try {
+              localStorage.setItem('theme', next);
+            } catch {}
+          };
+          document.startViewTransition ? document.startViewTransition(swap) : swap();
+        };
+        document.addEventListener('astro:before-swap', (e) => apply(e.newDocument));
+      })();
+    </script>
+
+    <ClientRouter />
+  </head>
+  <body>
+    <Header lang={lang} alternate={alternate} />
+    <main>
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <CommandPalette
+      client:idle
+      items={items}
+      lang={lang}
+      labels={{
+        placeholder: t('palette.placeholder'),
+        empty: t('palette.empty'),
+        pages: t('palette.pages'),
+        content: t('palette.content'),
+        actions: t('palette.actions'),
+      }}
+    />
+
+    <script>
+      document.addEventListener('astro:page-load', () => {
+        const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+        document.querySelectorAll('[data-kbd-mod]').forEach((el) => {
+          if (isMac) el.textContent = '⌘';
+        });
+        document.querySelectorAll('[data-theme-toggle]').forEach((btn) =>
+          btn.addEventListener('click', () => (window as any).__toggleTheme?.()),
+        );
+        document.querySelectorAll('[data-palette-open]').forEach((btn) =>
+          btn.addEventListener('click', () => window.dispatchEvent(new Event('palette:open'))),
+        );
+      });
+    </script>
+  </body>
+</html>

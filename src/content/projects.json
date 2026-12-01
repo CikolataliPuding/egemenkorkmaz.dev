@@ -1,0 +1,51 @@
+[
+  {
+    "id": "tunehive",
+    "title": "Tunehive",
+    "description": {
+      "tr": "Verinin kurum dışına çıkamadığı yerler için kendi donanımında çalışan özel yapay zekâ asistanları kurma platformu: veri, ince ayar, değerlendirme, sürümleme ve dışa aktarma; her adımın denetim kaydıyla.",
+      "en": "A platform for building private AI assistants that run on your own hardware, for places where data can't leave the premises: data, fine-tuning, evaluation, versioning and export, with an audit trail of every step."
+    },
+    "tags": ["AI", "LLM", "fine-tuning", "Python"],
+    "repo": "https://github.com/CikolataliPuding/Tunehive",
+    "year": 2026,
+    "featured": true
+  },
+  {
+    "id": "hukuksim",
+    "title": "HukukSim",
+    "description": {
+      "tr": "Hukuk öğrencileri için Türk Ceza Kanunu odaklı, oyunlaştırılmış dava simülasyonu. Delilleri incele, olayı nitelendir, cezayı hesapla ve duruşmaya çık.",
+      "en": "A gamified case simulation for law students, focused on the Turkish Penal Code. Examine evidence, qualify the offence, calculate the sentence and go to trial."
+    },
+    "tags": ["mobil", "AI", "eğitim"],
+    "repo": "https://github.com/CikolataliPuding/hukuksim",
+    "year": 2026,
+    "featured": true
+  },
+  {
+    "id": "unreel",
+    "title": "Unreel",
+    "description": {
+      "tr": "Instagram Reels ve YouTube Shorts'u engelleyen, uygulamaların geri kalanını kullanılabilir bırakan bir Android uygulaması. Erişilebilirlik API'si üzerine kurulu, her şey cihazda çalışır.",
+      "en": "An Android app that blocks Instagram Reels and YouTube Shorts while leaving the rest of both apps usable. Built on the Accessibility API; everything runs on-device."
+    },
+    "tags": ["Android", "Kotlin", "mobil"],
+    "repo": "https://github.com/CikolataliPuding/unreel",
+    "year": 2026,
+    "featured": true
+  },
+  {
+    "id": "seraph-breaker",
+    "title": "AUTOCRAT",
+    "description": {
+      "tr": "Tarayıcıda çalışan, anime tarzı mecha aksiyon roguelite oyunu. Kurulum gerektirmez, bilgisayarda ve telefonda oynanır.",
+      "en": "An anime-style mecha action roguelite that runs in the browser. No install, playable on desktop and mobile."
+    },
+    "tags": ["oyun", "web", "3D"],
+    "repo": "https://github.com/CikolataliPuding/seraph-breaker",
+    "url": "https://selameddin00.github.io/seraph-breaker/",
+    "year": 2026,
+    "featured": true
+  }
+]

@@ -1,0 +1,75 @@
+---
+import type { PostItem } from '../lib/content';
+import { formatDate, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  items: PostItem[];
+  lang: Lang;
+  showKind?: boolean;
+}
+const { items, lang, showKind = false } = Astro.props;
+const t = useTranslations(lang);
+---
+
+{
+  items.length === 0 ? (
+    <p class="muted">{t('post.empty')}</p>
+  ) : (
+    <ul class="posts">
+      {items.map((p) => (
+        <li data-tags={p.entry.data.tags.join(',')}>
+          <a href={p.url} hreflang={p.fallback ? p.lang : undefined}>
+            <span class="title" transition:name={`title-${p.kind}-${p.lang}-${p.slug}`}>
+              {p.entry.data.title}
+            </span>
+            {p.fallback && <span class="tag" title={t('post.onlyIn')}>{t('post.badge')}</span>}
+          </a>
+          <div class="meta mono">
+            <time datetime={p.entry.data.date.toISOString()}>{formatDate(p.entry.data.date, lang)}</time>
+            {showKind && <span>· {p.kind === 'writeups' ? 'writeup' : 'blog'}</span>}
+            {'platform' in p.entry.data && <span>· {p.entry.data.platform}</span>}
+            {p.entry.data.tags.length > 0 && <span>· {p.entry.data.tags.join(', ')}</span>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .posts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  li[hidden] {
+    display: none;
+  }
+  a {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .title {
+    transition: color 0.15s;
+  }
+  a:hover .title {
+    color: var(--accent);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+</style>
