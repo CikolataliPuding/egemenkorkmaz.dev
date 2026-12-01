@@ -27,6 +27,15 @@ content:
       - { name: updated, label: Güncellenme tarihi, type: date }
       - { name: tags, label: Etiketler (İngilizce, ör. security), type: string, list: true }
       - { name: draft, label: Taslak, type: boolean, default: true }
+      - name: sources
+        label: Kaynakça (isteğe bağlı)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Başlık, type: string, required: true }
+          - { name: author, label: Yazar / kurum, type: string }
+          - { name: url, label: Link, type: string }
+          - { name: note, label: Not, type: string }
       - { name: body, label: Yazı, type: rich-text }
 
   - name: blog-en

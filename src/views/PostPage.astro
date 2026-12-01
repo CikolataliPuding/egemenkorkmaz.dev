@@ -80,10 +80,56 @@ const listUrl = localizePath(lang, `/${kind}/`);
     <div class="prose" data-copy-label={t('post.copy')} data-copied-label={t('post.copied')}>
       <Content />
     </div>
+
+    {
+      data.sources.length > 0 && (
+        <section class="sources" id="sources">
+          <h2 class="eyebrow">{t('post.sources')}</h2>
+          <ol>
+            {data.sources.map((s) => (
+              <li>
+                {s.author && <span class="muted">{s.author}. </span>}
+                {s.url ? (
+                  <a class="link" href={s.url} target="_blank" rel="noopener">
+                    {s.title}
+                  </a>
+                ) : (
+                  <span>{s.title}</span>
+                )}
+                {s.note && <span class="muted"> · {s.note}</span>}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
   </article>
 </Base>
 
 <style>
+  .sources {
+    margin-top: 56px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .sources .eyebrow {
+    margin-top: 24px;
+  }
+  .sources ol {
+    margin: 0;
+    padding-left: 22px;
+    font-size: 15px;
+    line-height: 1.6;
+    display: grid;
+    gap: 8px;
+  }
+  .sources li::marker {
+    font: 12px var(--font-mono);
+    color: var(--muted);
+  }
+  .sources a {
+    overflow-wrap: anywhere;
+  }
   .progress {
     position: fixed;
     top: 0;

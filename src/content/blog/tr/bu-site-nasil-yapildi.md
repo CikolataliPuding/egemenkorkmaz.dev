@@ -3,6 +3,16 @@ title: Bu site nasıl yapıldı?
 description: Astro, MDX ve Cloudflare ile hızlı, sade ve iki dilli bir kişisel site.
 date: 2026-12-01
 tags: [web, astro, notes]
+sources:
+  - title: Astro belgeleri
+    author: Astro
+    url: https://docs.astro.build
+  - title: Pages CMS
+    url: https://pagescms.org
+    note: tarayıcıdan yazı düzenleme paneli
+  - title: Cloudflare Workers ile statik site yayınlama
+    author: Cloudflare
+    url: https://developers.cloudflare.com/workers/static-assets/
 ---
 
 Kişisel bir site kurmaya karar verdiğimde üç şey istiyordum: hızlı açılsın, yazı eklemek zahmetli olmasın ve hem Türkçe hem İngilizce çalışsın. Bu yazıda siteyi nasıl kurduğumu kısaca anlatıyorum.

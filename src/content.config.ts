@@ -11,6 +11,17 @@ const post = z.object({
   updated: z.coerce.date().optional(),
   tags: z.array(z.string()).default([]),
   draft: z.boolean().default(false),
+  // İsteğe bağlı kaynakça; yazının sonunda "Kaynakça" başlığıyla listelenir
+  sources: z
+    .array(
+      z.object({
+        title: z.string(),
+        author: z.string().optional(),
+        url: z.string().optional(),
+        note: z.string().optional(),
+      }),
+    )
+    .default([]),
 });
 
 const blog = defineCollection({

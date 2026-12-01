@@ -60,9 +60,16 @@ description: Bir cümlelik özet
 date: 2026-12-02
 tags: [ai, notes]
 draft: false
+sources:            # isteğe bağlı, yazının sonunda "Kaynakça" olarak listelenir
+  - title: Kaynağın başlığı
+    author: Yazar ya da kurum   # isteğe bağlı
+    url: https://...            # isteğe bağlı
+    note: kısa not              # isteğe bağlı
 ---
 
 Yazının kendisi buraya, Markdown ile.
+
+![Resmin açıklaması](/images/ornek.png)   <!-- resim public/images/ altında -->
 ```
 
 `npm run dev` ile önizle, sonra commit edip `main`'e push et.
