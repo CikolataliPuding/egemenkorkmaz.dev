@@ -1,12 +1,68 @@
 [
   {
+    "id": "erlikgate",
+    "title": "ErlikGate",
+    "description": {
+      "tr": "Saldırganı yalnızca engellemek yerine, yapay zekânın ürettiği kontrollü sahte bir ortamda tutan aktif savunma geçidi. Trafiğin niyetini üretken model yerine Transformer encoder tabanlı bir sınıflandırıcıyla, düşük gecikmeyle ayırmayı hedefliyor.",
+      "en": "An active defense gateway that, instead of just blocking attackers, keeps them inside a controlled, AI-generated decoy environment. It aims to classify traffic intent with low latency using a Transformer encoder classifier rather than a generative model."
+    },
+    "tags": [
+      "security",
+      "AI",
+      "honeypot",
+      "Python"
+    ],
+    "repo": "https://github.com/CikolataliPuding/ErlikGate-Low-Latency-Intent-Classification-and-Active-Defense-Architecture",
+    "year": 2026,
+    "featured": true
+  },
+  {
+    "id": "mergensec",
+    "title": "MergenSec",
+    "description": {
+      "tr": "Ağdaki açık servisleri tarayıp NVD üzerinden bilinen CVE kayıtlarıyla eşleştiren zafiyet haritalama aracı. Sonuçları etkileşimli bir risk panelinde ve indirilebilir JSON raporunda sunuyor.",
+      "en": "A vulnerability mapping tool that scans a network for open services and matches them to known CVE records from the NVD. Results come as an interactive risk dashboard and a downloadable JSON report."
+    },
+    "tags": [
+      "security",
+      "Python",
+      "Nmap",
+      "Streamlit"
+    ],
+    "repo": "https://github.com/CikolataliPuding/MergenSec",
+    "year": 2026,
+    "featured": true
+  },
+  {
+    "id": "threat-intel-net",
+    "title": "Threat Intel Net",
+    "description": {
+      "tr": "Honeypot sensörlerinden gelen olayları toplayıp dış tehdit istihbaratıyla zenginleştiren, bir güven skoru üreten ve buna göre kademeli karar veren (otomatik, analist onaylı, izleme, alarm) dağıtık bir sistem. Gerekirse sınır güvenlik duvarında süreli engelleme uyguluyor. Geliştirme aşamasında bir ekip projesi.",
+      "en": "A distributed, event-driven system that collects events from honeypot sensors, enriches them with external threat intelligence, produces a confidence score and makes a tiered decision (automatic, analyst-approved, monitor, alert), applying time-limited blocks on the perimeter firewall when needed. A team project in development."
+    },
+    "tags": [
+      "security",
+      "honeypot",
+      "threat intel",
+      "Python"
+    ],
+    "repo": "https://github.com/CikolataliPuding/threat-intel-net",
+    "year": 2026,
+    "featured": true
+  },
+  {
     "id": "tunehive",
     "title": "Tunehive",
     "description": {
-      "tr": "Verinin kurum dışına çıkamadığı yerler için kendi donanımında çalışan özel yapay zekâ asistanları kurma platformu: veri, ince ayar, değerlendirme, sürümleme ve dışa aktarma; her adımın denetim kaydıyla.",
-      "en": "A platform for building private AI assistants that run on your own hardware, for places where data can't leave the premises: data, fine-tuning, evaluation, versioning and export, with an audit trail of every step."
+      "tr": "Verinin kurum dışına çıkamadığı yerler için kendi donanımında çalışan özel yapay zekâ asistanları kurma platformu. Veri, ince ayar, değerlendirme, sürümleme ve dışa aktarma adımlarını, her adımın denetim kaydıyla birlikte kapsıyor.",
+      "en": "A platform for building private AI assistants that run on your own hardware, for places where data can't leave the premises. It covers data, fine-tuning, evaluation, versioning and export, with an audit trail of every step."
     },
-    "tags": ["AI", "LLM", "fine-tuning", "Python"],
+    "tags": [
+      "AI",
+      "LLM",
+      "fine-tuning",
+      "Python"
+    ],
     "repo": "https://github.com/CikolataliPuding/Tunehive",
     "year": 2026,
     "featured": true
@@ -15,37 +71,65 @@
     "id": "hukuksim",
     "title": "HukukSim",
     "description": {
-      "tr": "Hukuk öğrencileri için Türk Ceza Kanunu odaklı, oyunlaştırılmış dava simülasyonu. Delilleri incele, olayı nitelendir, cezayı hesapla ve duruşmaya çık.",
-      "en": "A gamified case simulation for law students, focused on the Turkish Penal Code. Examine evidence, qualify the offence, calculate the sentence and go to trial."
+      "tr": "Hukuk öğrencileri için Türk Ceza Kanunu odaklı, oyunlaştırılmış bir dava simülasyonu. Öğrenci delilleri inceliyor, olayı nitelendiriyor, cezayı hesaplıyor ve savcı ya da müdafi olarak duruşmaya çıkıyor.",
+      "en": "A gamified case simulation for law students, focused on the Turkish Penal Code. Students examine evidence, qualify the offence, calculate the sentence and go to trial as prosecutor or defence."
     },
-    "tags": ["mobil", "AI", "eğitim"],
+    "tags": [
+      "AI",
+      "education",
+      "mobile",
+      "TypeScript"
+    ],
     "repo": "https://github.com/CikolataliPuding/hukuksim",
     "year": 2026,
-    "featured": true
+    "featured": false
   },
   {
     "id": "unreel",
     "title": "Unreel",
     "description": {
-      "tr": "Instagram Reels ve YouTube Shorts'u engelleyen, uygulamaların geri kalanını kullanılabilir bırakan bir Android uygulaması. Erişilebilirlik API'si üzerine kurulu, her şey cihazda çalışır.",
+      "tr": "Instagram Reels ve YouTube Shorts'u engelleyip uygulamaların geri kalanını kullanılabilir bırakan bir Android uygulaması. Erişilebilirlik API'si üzerine kurulu, her şey cihazda çalışıyor.",
       "en": "An Android app that blocks Instagram Reels and YouTube Shorts while leaving the rest of both apps usable. Built on the Accessibility API; everything runs on-device."
     },
-    "tags": ["Android", "Kotlin", "mobil"],
+    "tags": [
+      "Android",
+      "Kotlin",
+      "mobile"
+    ],
     "repo": "https://github.com/CikolataliPuding/unreel",
     "year": 2026,
-    "featured": true
+    "featured": false
   },
   {
-    "id": "seraph-breaker",
-    "title": "AUTOCRAT",
+    "id": "k6-load-testing-toolkit",
+    "title": "k6 Load Testing Toolkit",
     "description": {
-      "tr": "Tarayıcıda çalışan, anime tarzı mecha aksiyon roguelite oyunu. Kurulum gerektirmez, bilgisayarda ve telefonda oynanır.",
-      "en": "An anime-style mecha action roguelite that runs in the browser. No install, playable on desktop and mobile."
+      "tr": "Load, stress, soak, spike ve ölçeklenebilirlik testlerini tek bir betikle, yapılandırma dosyasındaki birden çok hedefe karşı çalıştıran Grafana k6 altyapısı.",
+      "en": "A configuration-driven Grafana k6 setup that runs load, stress, soak, spike and scalability tests against multiple targets from a single master script."
     },
-    "tags": ["oyun", "web", "3D"],
-    "repo": "https://github.com/CikolataliPuding/seraph-breaker",
-    "url": "https://selameddin00.github.io/seraph-breaker/",
+    "tags": [
+      "testing",
+      "k6",
+      "JavaScript"
+    ],
+    "repo": "https://github.com/CikolataliPuding/k6-load-testing-toolkit",
     "year": 2026,
-    "featured": true
+    "featured": false
+  },
+  {
+    "id": "pudibot",
+    "title": "PudiBot",
+    "description": {
+      "tr": "Kendi ihtiyaçlarım için yazdığım, slash komutlarıyla çalışan bir Discord moderasyon botu. Uyarı ve sicil sistemi, ticket ve butonla rol seçimi gibi özellikleri var, veriyi MongoDB'de tutuyor.",
+      "en": "A Discord moderation bot I built for my own needs, driven entirely by slash commands. It has warnings and moderation history, tickets and button role selection, with data stored in MongoDB."
+    },
+    "tags": [
+      "Discord",
+      "JavaScript",
+      "MongoDB"
+    ],
+    "repo": "https://github.com/CikolataliPuding/PudiBot",
+    "year": 2026,
+    "featured": false
   }
 ]

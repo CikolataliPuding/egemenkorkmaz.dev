@@ -25,6 +25,7 @@ const difficulty = 'difficulty' in data ? data.difficulty : undefined;
   type="article"
   alternate={translation ?? localizePath(otherLang(lang), `/${kind}/`)}
   translated={!!translation}
+  image={`/og/${kind}/${lang}/${slug}.png`}
 >
   <div class="progress" data-progress aria-hidden="true"></div>
 

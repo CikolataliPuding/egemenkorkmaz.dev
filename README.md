@@ -56,3 +56,4 @@ Aktif makinelerin ve devam eden yarışmaların çözümleri yayınlanmamalı.
 - Aydınlık / karanlık tema, sayfa geçiş animasyonları
 - Okuma süresi, ilerleme çubuğu, içindekiler, kod kopyalama
 - RSS: `/rss.xml` ve `/en/rss.xml`
+- Her yazı için derleme sırasında otomatik üretilen paylaşım görselleri (`/og/...png`, `src/lib/og.tsx`)

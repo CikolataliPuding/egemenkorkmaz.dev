@@ -13,7 +13,7 @@ const tr = {
   'nav.home': 'ana sayfa',
   'home.hi': 'Merhaba, ben',
   'home.intro':
-    'Siber güvenlik ve yapay zekâ üzerine çalışıyorum. Burada öğrendiklerimi, CTF çözümlerimi ve geliştirdiğim projeleri paylaşıyorum.',
+    'Fırat Üniversitesi’nde yazılım mühendisliği okuyorum. Bir şeylerin nasıl çalıştığını, daha çok da nerede bozulduğunu merak ediyorum; çoğunlukla siber güvenlik ve yapay zekâ tarafında. Burada projelerimi, CTF çözümlerimi ve notlarımı paylaşıyorum.',
   'home.latest': 'son yazılar',
   'home.featured': 'öne çıkan projeler',
   'home.allPosts': 'tüm yazılar →',
@@ -62,7 +62,7 @@ const en: Record<keyof typeof tr, string> = {
   'nav.home': 'home',
   'home.hi': "Hi, I'm",
   'home.intro':
-    'I work on cybersecurity and artificial intelligence. This is where I share what I learn, my CTF writeups and the projects I build.',
+    "I study software engineering at Fırat University. I'm curious about how things work, and even more about where they break, mostly around cybersecurity and AI. This is where I share my projects, CTF writeups and notes.",
   'home.latest': 'latest writing',
   'home.featured': 'featured projects',
   'home.allPosts': 'all posts →',

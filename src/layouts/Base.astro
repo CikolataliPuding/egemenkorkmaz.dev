@@ -16,12 +16,15 @@ interface Props {
   alternate?: string;
   /** Diğer dilde birebir çevirisi var mı? (hreflang için) */
   translated?: boolean;
+  /** Paylaşım görseli yolu (/og/...). Verilmezse sitenin genel kartı kullanılır. */
+  image?: string;
 }
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const other = otherLang(lang);
 const { title, description = t('site.description'), type = 'website', translated = true } = Astro.props;
+const ogImage = new URL(Astro.props.image ?? `/og/default-${lang}.png`, Astro.site);
 const alternate = Astro.props.alternate ?? localizePath(other, stripLang(Astro.url.pathname));
 const fullTitle = title ? `${title} · ${t('site.title')}` : `${t('site.title')} · egemenkorkmaz.dev`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -69,6 +72,7 @@ const items: PaletteItem[] = [
       )
     }
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={t('site.title')} href={new URL(localizePath(lang, '/rss.xml'), Astro.site)} />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
@@ -77,7 +81,15 @@ const items: PaletteItem[] = [
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
+    <meta property="og:site_name" content="egemenkorkmaz.dev" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title ?? t('site.title')} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title ?? t('site.title')} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
     <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />

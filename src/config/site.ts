@@ -2,12 +2,10 @@
 export const SITE = {
   url: 'https://egemenkorkmaz.dev',
   author: 'Egemen Korkmaz',
-  // TODO: kendi GitHub kullanıcı adınla değiştir
   github: 'https://github.com/CikolataliPuding',
-  // TODO: LinkedIn profil linkin
-  linkedin: 'https://www.linkedin.com/in/TODO',
-  // TODO: herkese açık görünmesini istediğin e-posta
+  linkedin: 'https://www.linkedin.com/in/egemen-korkmaz/',
+  // Cloudflare Email Routing ile kişisel kutuya yönlendirilecek
   email: 'merhaba@egemenkorkmaz.dev',
-  // public/cv.pdf dosyasını ekleyince bu link çalışır
-  cv: '/cv.pdf',
-} as const;
+  // CV eklemek için: public/cv.pdf dosyasını koy ve bunu '/cv.pdf' yap
+  cv: null as string | null,
+};

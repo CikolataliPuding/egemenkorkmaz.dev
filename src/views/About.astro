@@ -9,13 +9,20 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-// TODO: kendi kullandığın teknolojilerle güncelle
-const stack = {
-  [lang === 'tr' ? 'Diller' : 'Languages']: ['TypeScript', 'Python', 'Kotlin', 'SQL'],
-  [lang === 'tr' ? 'Web' : 'Web']: ['React', 'Astro', 'Node.js'],
-  [lang === 'tr' ? 'Güvenlik' : 'Security']: ['Burp Suite', 'Nmap', 'Wireshark'],
-  ['AI / ML']: ['PyTorch', 'LLM fine-tuning'],
-};
+// Projelerde kurcaladığım konular. Sabit bir "bildiklerim" listesi yerine.
+const explored = [
+  'Transformer encoder',
+  'LLM fine-tuning',
+  'honeypot / deception',
+  'CVE / NVD',
+  'Wi-Fi CSI',
+  'Android Accessibility API',
+  'k6',
+  'FastAPI',
+  'Flutter',
+  'React',
+  'Astro',
+];
 ---
 
 <Base title={t('about.title')}>
@@ -27,75 +34,61 @@ const stack = {
     {
       lang === 'tr' ? (
         <>
-          {/* TODO: bu metni kendi hikâyenle değiştir */}
           <p>
-            Merhaba, ben Egemen. Bilgisayar mühendisliği öğrencisiyim ve vaktimin çoğunu siber güvenlik ile yapay zekânın
-            kesiştiği yerde geçiriyorum.
+            Merhaba, ben Egemen. Fırat Üniversitesi'nde Yazılım Mühendisliği 3. sınıf öğrencisiyim.
           </p>
           <p>
-            Kendi verisini dışarı çıkarmadan yapay zekâ kullanmak isteyen ekipler için araçlar geliştiriyor, CTF'lerde
-            vakit geçiriyor ve öğrendiklerimi burada yazıya döküyorum.
+            Kendimi en çok araştırmacı tarafımla tanımlıyorum. Bir şeyin nasıl çalıştığını, daha çok da nerede
+            bozulduğunu merak ediyorum. Problem aramak en sevdiğim huyum. Bu merak beni çoğunlukla siber güvenlik ve
+            yapay zekâ tarafına çekiyor.
+          </p>
+          <p>
+            Belli bir araca ya da dile bağlı kalmıyorum. Problem neyi gerektiriyorsa onu araştırıp öğreniyorum. Yapay
+            zekâ araçlarını her gün kullanan biri olarak, bir şeyi ezbere bilmenin eskisi kadar değerli olmadığını,
+            doğru soruyu sormanın ve neyin yanlış gittiğini fark edebilmenin daha önemli olduğunu düşünüyorum.
+          </p>
+          <p>
+            Burada üzerinde çalıştığım projeleri, CTF çözümlerimi ve yol boyunca aldığım notları paylaşıyorum.
           </p>
         </>
       ) : (
         <>
           <p>
-            Hi, I'm Egemen. I'm a computer engineering student and I spend most of my time where cybersecurity and
-            artificial intelligence meet.
+            Hi, I'm Egemen. I'm a third-year Software Engineering student at Fırat University.
           </p>
           <p>
-            I build tools for teams that want to use AI without their data leaving the building, play CTFs, and write
-            up what I learn here.
+            I think of myself as a researcher first. I'm curious about how things work, and even more about where they
+            break. Looking for problems is probably my best habit, and that curiosity mostly pulls me toward
+            cybersecurity and AI.
+          </p>
+          <p>
+            I don't tie myself to a particular tool or language; I learn whatever the problem calls for. Using AI tools
+            every day, I've come to think that knowing things by heart matters less than it used to, and that asking
+            the right question and noticing what's going wrong matter more.
+          </p>
+          <p>
+            This is where I share the projects I'm working on, my CTF writeups and the notes I take along the way.
           </p>
         </>
       )
     }
   </div>
 
-  <h2 class="eyebrow">{lang === 'tr' ? 'kullandıklarım' : 'stack'}</h2>
-  <dl class="stack">
-    {
-      Object.entries(stack).map(([k, v]) => (
-        <div>
-          <dt class="mono">{k}</dt>
-          <dd class="chips">
-            {v.map((s) => (
-              <span class="chip">{s}</span>
-            ))}
-          </dd>
-        </div>
-      ))
-    }
-  </dl>
+  <h2 class="eyebrow">{lang === 'tr' ? 'son zamanlarda kurcaladıklarım' : 'recently poked at'}</h2>
+  <div class="chips">
+    {explored.map((s) => <span class="chip">{s}</span>)}
+  </div>
 
   <h2 class="eyebrow">{lang === 'tr' ? 'iletişim' : 'contact'}</h2>
   <ul class="contact mono">
     <li><span class="muted">email</span> <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
     <li><span class="muted">github</span> <a class="link" href={SITE.github} target="_blank" rel="me noopener">{SITE.github.replace('https://', '')}</a></li>
-    <li><span class="muted">linkedin</span> <a class="link" href={SITE.linkedin} target="_blank" rel="me noopener">{SITE.linkedin.replace('https://www.', '')}</a></li>
-    <li><span class="muted">cv</span> <a class="link" href={SITE.cv} download>{lang === 'tr' ? 'cv.pdf indir' : 'download cv.pdf'}</a></li>
+    <li><span class="muted">linkedin</span> <a class="link" href={SITE.linkedin} target="_blank" rel="me noopener">{SITE.linkedin.replace('https://www.', '').replace(/\/$/, '')}</a></li>
+    {SITE.cv && <li><span class="muted">cv</span> <a class="link" href={SITE.cv} download>{lang === 'tr' ? 'cv.pdf indir' : 'download cv.pdf'}</a></li>}
   </ul>
 </Base>
 
 <style>
-  .stack {
-    margin: 0;
-    display: grid;
-    gap: 12px;
-  }
-  .stack div {
-    display: grid;
-    grid-template-columns: 110px 1fr;
-    gap: 12px;
-    align-items: baseline;
-  }
-  dt {
-    font-size: 12px;
-    color: var(--muted);
-  }
-  dd {
-    margin: 0;
-  }
   .contact {
     list-style: none;
     padding: 0;
@@ -111,7 +104,6 @@ const stack = {
     overflow-wrap: anywhere;
   }
   @media (max-width: 480px) {
-    .stack div,
     .contact li {
       grid-template-columns: 1fr;
       gap: 4px;
