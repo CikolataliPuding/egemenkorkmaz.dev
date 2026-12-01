@@ -1,7 +1,12 @@
-# Siteyi her gün yeniden derletir; böylece GitHub'da yeni açılan repolar
-# projeler sayfasına kendiliğinden eklenir.
-# Kurulum: Cloudflare'da bir "deploy hook" oluştur ve URL'sini bu repoda
-# Settings → Secrets → Actions altına CLOUDFLARE_DEPLOY_HOOK adıyla ekle.
+# Siteyi her gün yeniden derleyip yayınlar; böylece GitHub'da yeni açılan repolar
+# projeler sayfasına kendiliğinden eklenir. GitHub'da Actions sekmesinden
+# "Run workflow" ile elle de çalıştırılabilir.
+#
+# Kurulum: repoda Settings → Secrets and variables → Actions altına şunlardan birini ekle:
+#   A) CLOUDFLARE_DEPLOY_HOOK   — Cloudflare'da deploy hook varsa onun URL'si
+#   B) CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID
+#      — "Edit Cloudflare Workers" şablonuyla oluşturulmuş API token ve hesap ID'si.
+#        Bu durumda site burada derlenip doğrudan yayınlanır.
 name: Daily rebuild
 
 on:
@@ -9,16 +14,40 @@ on:
     - cron: '0 4 * * *' # her gün 07:00 (TSİ)
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   rebuild:
     runs-on: ubuntu-latest
+    env:
+      HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - name: Trigger Cloudflare build
+      - name: Trigger Cloudflare build (deploy hook)
+        if: env.HOOK != ''
+        run: curl -fsS -X POST "$HOOK"
+
+      - uses: actions/checkout@v4
+        if: env.HOOK == '' && env.CLOUDFLARE_API_TOKEN != ''
+
+      - uses: actions/setup-node@v4
+        if: env.HOOK == '' && env.CLOUDFLARE_API_TOKEN != ''
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Build and deploy with Wrangler
+        if: env.HOOK == '' && env.CLOUDFLARE_API_TOKEN != ''
         env:
-          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+          # GitHub API hız limitine takılmamak için Actions'ın kendi token'ı
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ -z "$HOOK" ]; then
-            echo "CLOUDFLARE_DEPLOY_HOOK tanımlı değil, atlanıyor."
-            exit 0
-          fi
-          curl -fsS -X POST "$HOOK"
+          npm ci
+          npm run build
+          npx wrangler@4 deploy
+
+      - name: No secret configured
+        if: env.HOOK == '' && env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "CLOUDFLARE_DEPLOY_HOOK ya da CLOUDFLARE_API_TOKEN tanımlı değil, atlanıyor."
