@@ -27,7 +27,7 @@ Aynı dosya adı iki dilde de varsa, bunlar birbirinin çevirisi sayılıyor. İ
 
 ### Projeler
 
-Projeler sayfasındaki öne çıkan kartları elle yazıyorum. Altındaki liste ise GitHub'daki herkese açık repolarımdan derleme sırasında otomatik olarak çekiliyor; yeni bir repo açtığımda ayrıca bir şey yapmama gerek kalmıyor.
+Projeler sayfasındaki öne çıkan kartları elle yazıyorum. Altındaki liste ise GitHub'daki herkese açık repolarımdan, sayfa açıldığında canlı olarak çekiliyor; yeni bir repo açtığımda ayrıca bir şey yapmama gerek kalmıyor.
 
 ## Kod blokları
 

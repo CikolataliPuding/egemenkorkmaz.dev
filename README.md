@@ -78,11 +78,18 @@ Yazının kendisi buraya, Markdown ile.
 
 ## GitHub repoları
 
-Projeler sayfasının altındaki "GitHub'daki diğer repolar" listesi derleme sırasında GitHub API'den çekilir
-(fork, arşivlenmiş ve private repolar hariç). Bir repoyu gizlemek için `src/config/site.ts` içindeki
-`hiddenRepos` listesine ekle ya da GitHub'da repoya `hide-from-site` konusunu (topic) ver.
-`.github/workflows/daily-rebuild.yml` siteyi her gün yeniden derletir; bunun için repoya
-`CLOUDFLARE_DEPLOY_HOOK` secret'ı eklenmelidir.
+Projeler sayfasının altındaki "GitHub'daki diğer repolar" listesi GitHub API'den çekilir (fork, arşivlenmiş
+ve private repolar hariç). Liste derleme sırasında bir kez oluşturulur, sayfa açıldığında da tarayıcıda canlı
+olarak güncellenir; yeni açılan bir repo, site yeniden derlenmeden hemen görünür.
+
+Bir repoyu gizlemek için `src/config/site.ts` içindeki `hiddenRepos` listesine ekle ya da GitHub'da repoya
+`hide-from-site` konusunu (topic) ver.
+
+## Yayın
+
+Site Cloudflare Workers'ta statik olarak yayında (`wrangler.jsonc`). Bu repoya her push'ta Cloudflare siteyi
+kendiliğinden derleyip yayınlar. Gerekirse GitHub'da **Actions → Rebuild → Run workflow** ile elle de
+yayınlanabilir (`CLOUDFLARE_API_TOKEN` ve `CLOUDFLARE_ACCOUNT_ID` secret'ları kullanılır).
 
 ## Özellikler
 
@@ -93,4 +100,4 @@ Projeler sayfasının altındaki "GitHub'daki diğer repolar" listesi derleme s�
 - RSS: `/rss.xml` ve `/en/rss.xml`
 - Her yazı için derleme sırasında otomatik üretilen paylaşım görselleri (`/og/...png`, `src/lib/og.tsx`)
 - Pages CMS ile tarayıcıdan yazı ve proje düzenleme (`.pages.yml`)
-- GitHub'daki public repoların projeler sayfasında otomatik listelenmesi
+- GitHub'daki public repoların projeler sayfasında canlı listelenmesi

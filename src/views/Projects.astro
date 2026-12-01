@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import TagFilter from '../components/TagFilter.astro';
-import { getRepos } from '../lib/github';
+import { getRepos, githubUser } from '../lib/github';
 import { formatDate, useTranslations, type Lang } from '../i18n/ui';
 import { SITE } from '../config/site';
 
@@ -17,9 +17,10 @@ const projects = (await getCollection('projects')).sort(
 );
 const tags = [...new Set(projects.flatMap((p) => p.data.tags))].sort();
 
-// Elle yazılmış kartlarda olmayan diğer public repolar (GitHub'dan otomatik)
-const curated = new Set(projects.map((p) => p.data.repo?.toLowerCase().replace(/\/$/, '')));
-const repos = (await getRepos()).filter((r) => !curated.has(r.url.toLowerCase()));
+// Elle yazılmış kartlarda olmayan diğer public repolar.
+// Derleme sırasında bir kez çekilir (yedek), sayfa açılınca tarayıcıda canlı olarak güncellenir.
+const curated = projects.map((p) => p.data.repo?.toLowerCase().replace(/\/$/, '')).filter(Boolean) as string[];
+const repos = (await getRepos()).filter((r) => !curated.includes(r.url.toLowerCase()));
 ---
 
 <Base title={t('projects.title')} description={t('projects.description')}>
@@ -32,35 +33,38 @@ const repos = (await getRepos()).filter((r) => !curated.has(r.url.toLowerCase())
     {projects.map((p) => <ProjectCard project={p} lang={lang} />)}
   </div>
 
-  {
-    repos.length > 0 && (
-      <section>
-        <div class="section-head">
-          <h2 class="eyebrow">{t('projects.more')}</h2>
-          <a class="more mono" href={SITE.github} target="_blank" rel="me noopener">
-            github ↗
-          </a>
-        </div>
-        <ul class="repos">
-          {repos.map((r) => (
-            <li>
-              <div class="row">
-                <a class="name mono" href={r.url} target="_blank" rel="noopener">
-                  {r.name}
-                </a>
-                <span class="meta mono">
-                  {r.language && <span class="lang">{r.language}</span>}
-                  {r.stars > 0 && <span>★ {r.stars}</span>}
-                  <time datetime={r.pushedAt.toISOString()}>{formatDate(r.pushedAt, lang)}</time>
-                </span>
-              </div>
-              {r.description && <p>{r.description}</p>}
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
+  <section
+    class="gh-repos"
+    hidden={repos.length === 0}
+    data-user={githubUser}
+    data-hidden={JSON.stringify(SITE.hiddenRepos.map((r) => r.toLowerCase()))}
+    data-curated={JSON.stringify(curated)}
+    data-lang={lang}
+  >
+    <div class="section-head">
+      <h2 class="eyebrow">{t('projects.more')}</h2>
+      <a class="more mono" href={SITE.github} target="_blank" rel="me noopener">github ↗</a>
+    </div>
+    <ul class="repos">
+      {
+        repos.map((r) => (
+          <li>
+            <div class="row">
+              <a class="name mono" href={r.url} target="_blank" rel="noopener">
+                {r.name}
+              </a>
+              <span class="meta mono">
+                {r.language && <span class="lang">{r.language}</span>}
+                {r.stars > 0 && <span>★ {r.stars}</span>}
+                <time datetime={r.pushedAt.toISOString()}>{formatDate(r.pushedAt, lang)}</time>
+              </span>
+            </div>
+            {r.description && <p>{r.description}</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </Base>
 
 <style>
@@ -83,38 +87,38 @@ const repos = (await getRepos()).filter((r) => !curated.has(r.url.toLowerCase())
   .more:hover {
     color: var(--accent);
   }
-  .repos {
+  :global(.gh-repos .repos) {
     list-style: none;
     margin: 0;
     padding: 0;
   }
-  .repos li {
+  :global(.gh-repos .repos li) {
     padding: 12px 0;
     border-bottom: 1px solid var(--border);
   }
-  .row {
+  :global(.gh-repos .row) {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 12px;
     flex-wrap: wrap;
   }
-  .name {
+  :global(.gh-repos .name) {
     font-size: 14px;
     font-weight: 500;
     text-decoration: none;
     overflow-wrap: anywhere;
   }
-  .name:hover {
+  :global(.gh-repos .name:hover) {
     color: var(--accent);
   }
-  .meta {
+  :global(.gh-repos .meta) {
     display: flex;
     gap: 12px;
     font-size: 12px;
     color: var(--muted);
   }
-  .lang::before {
+  :global(.gh-repos .lang::before) {
     content: '';
     display: inline-block;
     width: 8px;
@@ -123,9 +127,105 @@ const repos = (await getRepos()).filter((r) => !curated.has(r.url.toLowerCase())
     margin-right: 6px;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
   }
-  .repos p {
+  :global(.gh-repos .repos p) {
     margin: 4px 0 0;
     font-size: 14px;
     color: var(--muted);
   }
 </style>
+
+<script>
+  // GitHub repolarını tarayıcıda canlı çeker; yeni açılan repolar site yeniden derlenmeden görünür.
+  // Hata olursa derleme sırasında oluşturulan liste olduğu gibi kalır.
+  interface ApiRepo {
+    name: string;
+    description: string | null;
+    html_url: string;
+    language: string | null;
+    stargazers_count: number;
+    pushed_at: string;
+    fork: boolean;
+    private: boolean;
+    archived: boolean;
+    topics?: string[];
+  }
+
+  const CACHE_KEY = 'gh-repos-v1';
+  const CACHE_MS = 10 * 60 * 1000;
+
+  async function loadRepos(user: string): Promise<ApiRepo[]> {
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) ?? 'null');
+      if (cached && Date.now() - cached.at < CACHE_MS) return cached.data;
+    } catch {}
+    const res = await fetch(`https://api.github.com/users/${user}/repos?type=owner&sort=pushed&per_page=100`, {
+      headers: { Accept: 'application/vnd.github+json' },
+    });
+    if (!res.ok) throw new Error(String(res.status));
+    const data = (await res.json()) as ApiRepo[];
+    try {
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), data }));
+    } catch {}
+    return data;
+  }
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  document.addEventListener('astro:page-load', async () => {
+    const section = document.querySelector<HTMLElement>('.gh-repos');
+    const list = section?.querySelector('ul');
+    if (!section || !list) return;
+    const { user = '', lang = 'tr' } = section.dataset;
+    const hidden = new Set<string>(JSON.parse(section.dataset.hidden ?? '[]'));
+    const curated = new Set<string>(JSON.parse(section.dataset.curated ?? '[]'));
+
+    let repos: ApiRepo[];
+    try {
+      repos = await loadRepos(user);
+    } catch {
+      return; // derleme sırasındaki liste kalır
+    }
+    const visible = repos.filter(
+      (r) =>
+        !r.fork &&
+        !r.private &&
+        !r.archived &&
+        r.name.toLowerCase() !== user.toLowerCase() &&
+        !hidden.has(r.name.toLowerCase()) &&
+        !r.topics?.includes('hide-from-site') &&
+        !curated.has(r.html_url.toLowerCase()),
+    );
+    const fmt = new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    });
+
+    list.replaceChildren(
+      ...visible.map((r) => {
+        const li = el('li');
+        const row = el('div', 'row');
+        const a = el('a', 'name mono', r.name);
+        a.href = r.html_url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        const meta = el('span', 'meta mono');
+        if (r.language) meta.append(el('span', 'lang', r.language));
+        if (r.stargazers_count > 0) meta.append(el('span', undefined, `★ ${r.stargazers_count}`));
+        const time = el('time', undefined, fmt.format(new Date(r.pushed_at)));
+        time.dateTime = r.pushed_at;
+        meta.append(time);
+        row.append(a, meta);
+        li.append(row);
+        if (r.description) li.append(el('p', undefined, r.description));
+        return li;
+      }),
+    );
+    section.hidden = visible.length === 0;
+  });
+</script>

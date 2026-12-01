@@ -1,17 +1,15 @@
-# Siteyi her gün yeniden derleyip yayınlar; böylece GitHub'da yeni açılan repolar
-# projeler sayfasına kendiliğinden eklenir. GitHub'da Actions sekmesinden
-# "Run workflow" ile elle de çalıştırılabilir.
+# Siteyi elle yeniden derleyip yayınlamak için: GitHub'da Actions → Rebuild → Run workflow.
+# Normalde gerek yok: site reposuna her push'ta Cloudflare siteyi zaten yeniden derliyor,
+# GitHub repo listesi de projeler sayfasında tarayıcıda canlı çekiliyor.
 #
 # Kurulum: repoda Settings → Secrets and variables → Actions altına şunlardan birini ekle:
 #   A) CLOUDFLARE_DEPLOY_HOOK   — Cloudflare'da deploy hook varsa onun URL'si
 #   B) CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID
 #      — "Edit Cloudflare Workers" şablonuyla oluşturulmuş API token ve hesap ID'si.
 #        Bu durumda site burada derlenip doğrudan yayınlanır.
-name: Daily rebuild
+name: Rebuild
 
 on:
-  schedule:
-    - cron: '0 4 * * *' # her gün 07:00 (TSİ)
   workflow_dispatch:
 
 permissions:
