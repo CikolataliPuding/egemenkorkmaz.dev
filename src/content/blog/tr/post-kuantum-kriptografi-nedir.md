@@ -5,7 +5,7 @@ date: 2026-12-02
 updated: 2026-12-02
 tags:
   - Cyber Security
-draft: true
+draft: false
 ---
 **Sorun ne?**  
 İnternette her gün kullandığımız şifreleme, yani HTTPS, VPN ve dijital imzalar, büyük ölçüde RSA ve eliptik eğri kriptografisine (ECC) dayanır. Bu algoritmalar klasik bilgisayarlara karşı güçlüdür. Ancak yeterince büyük bir kuantum bilgisayar, Shor algoritmasıyla ikisini de kırabilir.
