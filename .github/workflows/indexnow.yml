@@ -1,0 +1,80 @@
+# Yeni ya da değişen yazıları IndexNow ile Bing, Yandex vb. arama motorlarına bildirir.
+# Cloudflare siteyi push sonrası kendisi yayınlıyor; bu iş yeni sayfanın yayına çıkmasını bekleyip sonra haber verir.
+# Anahtar gizli değil: public/<anahtar>.txt olarak sitede herkese açık durması gerekiyor.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths: ['src/content/blog/**']
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Site haritasındaki tüm adresleri gönder
+        type: boolean
+        default: false
+
+env:
+  HOST: egemenkorkmaz.dev
+  KEY: 5cd7613e2cd8bbdf2a250b427e550f2a
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Bildirilecek adresleri bul
+        id: urls
+        shell: bash
+        run: |
+          base="https://$HOST"
+          : > urls.txt
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.all }}" = "true" ]; then
+            curl -fsS "$base/sitemap-0.xml" | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' > urls.txt
+          else
+            before="${{ github.event.before }}"
+            if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ]; then before="HEAD~1"; fi
+            git diff --name-only "$before" "${{ github.sha }}" -- 'src/content/blog/' | while read -r f; do
+              case "$f" in *.md|*.mdx) ;; *) continue ;; esac
+              # Taslaklar yayında olmadığı için bildirilmez
+              if [ -f "$f" ] && grep -qE '^draft:[[:space:]]*true' "$f"; then continue; fi
+              rel="${f#src/content/blog/}"; lang="${rel%%/*}"; slug="${rel#*/}"; slug="${slug%.*}"
+              if [ "$lang" = "en" ]; then
+                printf '%s\n' "$base/en/blog/$slug/" "$base/en/blog/" "$base/en/"
+              else
+                printf '%s\n' "$base/blog/$slug/" "$base/blog/" "$base/"
+              fi
+            done | sort -u > urls.txt
+          fi
+          cat urls.txt
+          echo "count=$(wc -l < urls.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Yayına çıkmasını bekle
+        if: steps.urls.outputs.count != '0'
+        shell: bash
+        run: |
+          # Cloudflare derlemesi genelde 1-2 dakika sürer; yeni yazının adresi 200 dönene kadar bekle
+          sleep 90
+          for url in $(cat urls.txt); do
+            for i in $(seq 1 30); do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "$url")
+              [ "$code" = "200" ] || [ "$code" = "404" -a "$i" -ge 12 ] && break
+              sleep 20
+            done
+            echo "$url -> $code"
+          done
+
+      - name: IndexNow'a gönder
+        if: steps.urls.outputs.count != '0'
+        shell: bash
+        run: |
+          body=$(jq -n --arg host "$HOST" --arg key "$KEY" --rawfile list urls.txt \
+            '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: ($list | split("\n") | map(select(length > 0)))}')
+          code=$(curl -s -o resp.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' -d "$body")
+          echo "IndexNow yanıtı: $code"; cat resp.txt
+          # 200 ve 202 başarılı sayılır
+          [ "$code" = "200" ] || [ "$code" = "202" ]

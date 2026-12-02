@@ -5,15 +5,18 @@ import { useTranslations, type Lang } from '../i18n/ui';
 interface Props {
   project: CollectionEntry<'projects'>;
   lang: Lang;
+  /** Sayfadaki başlık sırasına göre kart başlığının seviyesi */
+  level?: 2 | 3;
 }
-const { project, lang } = Astro.props;
+const { project, lang, level = 3 } = Astro.props;
+const Heading = level === 2 ? 'h2' : 'h3';
 const { title, description, tags, repo, url, year } = project.data;
 const t = useTranslations(lang);
 ---
 
 <article class="card" data-tags={tags.join(',')}>
   <header>
-    <h3>{title}</h3>
+    <Heading class="title">{title}</Heading>
     <span class="mono muted year">{year}</span>
   </header>
   <p>{description[lang]}</p>
@@ -64,7 +67,7 @@ const t = useTranslations(lang);
     align-items: baseline;
     gap: 8px;
   }
-  h3 {
+  .title {
     margin: 0;
     font-size: 17px;
   }

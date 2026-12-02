@@ -9,6 +9,8 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://egemenkorkmaz.dev',
   trailingSlash: 'ignore',
+  // CSS'i sayfaya göm: ayrı bir stil dosyası beklenmediği için ilk boyama daha hızlı
+  build: { inlineStylesheets: 'always' },
   i18n: {
     defaultLocale: 'tr',
     locales: ['tr', 'en'],

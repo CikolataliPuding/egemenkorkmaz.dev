@@ -98,6 +98,11 @@ Site Cloudflare Workers'ta statik olarak yayında (`wrangler.jsonc`). Bu repoya 
 kendiliğinden derleyip yayınlar. Gerekirse GitHub'da **Actions → Rebuild → Run workflow** ile elle de
 yayınlanabilir (`CLOUDFLARE_API_TOKEN` ve `CLOUDFLARE_ACCOUNT_ID` secret'ları kullanılır).
 
+Yeni ya da değişen yazılar **IndexNow** ile Bing ve Yandex'e kendiliğinden bildirilir
+(`.github/workflows/indexnow.yml`): yazı yayına çıkınca adresi gönderilir, taslaklar atlanır.
+Tüm siteyi yeniden bildirmek için **Actions → IndexNow → Run workflow → all** seçilebilir.
+Anahtar dosyası `public/<anahtar>.txt` herkese açık olmalı; silinmemeli.
+
 ## Özellikler
 
 - TR (varsayılan) / EN, `hreflang` ve sitemap ile
