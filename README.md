@@ -85,9 +85,14 @@ Yazının kendisi buraya, Markdown ile.
 
 ## GitHub repoları
 
-Projeler sayfasının altındaki "GitHub'daki diğer repolar" listesi GitHub API'den çekilir (fork, arşivlenmiş
-ve private repolar hariç). Liste derleme sırasında bir kez oluşturulur, sayfa açıldığında da tarayıcıda canlı
-olarak güncellenir; yeni açılan bir repo, site yeniden derlenmeden hemen görünür.
+Projeler sayfasında elle yazılan projeler (`src/content/projects.json`) ile GitHub'daki diğer public repolar
+aynı kart yapısında, **en son push edilen önce** listelenir (fork, arşivlenmiş ve private repolar hariç).
+Liste derleme sırasında oluşturulur, sayfa açıldığında da tarayıcıda canlı güncellenir: yeni açılan bir repo
+site yeniden derlenmeden kart olarak eklenir, push atılan repo öne çıkar.
+
+- **Ekran görüntüsü:** `public/images/projects/<ad>.webp` (16:10, örn. 1200×750) eklemen yeter; `<ad>`
+  projects.json'daki `id` ya da küçük harfli repo adıdır (`esu`, `chatterbox-tr-tts`...).
+- **Canlı demo:** projects.json'da `url` alanı ya da GitHub'da reponun **Website** alanı.
 
 Bir repoyu gizlemek için `src/config/site.ts` içindeki `hiddenRepos` listesine ekle ya da GitHub'da repoya
 `hide-from-site` konusunu (topic) ver.
