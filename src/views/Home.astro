@@ -1,9 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getAllPosts } from '../lib/content';
+import { getProjectItems } from '../lib/projects';
 import { localizePath, useTranslations, type Lang } from '../i18n/ui';
 import { SITE } from '../config/site';
 
@@ -13,10 +13,8 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const posts = (await getAllPosts(lang)).slice(0, 5);
-const featured = (await getCollection('projects'))
-  .filter((p) => p.data.featured)
-  .sort((a, b) => b.data.year - a.data.year)
-  .slice(0, 4);
+// Öne çıkan projeler, en son push edilen önce
+const featured = (await getProjectItems(lang)).filter((p) => p.featured).slice(0, 4);
 ---
 
 <Base>
@@ -44,7 +42,7 @@ const featured = (await getCollection('projects'))
     <a class="more mono" href={localizePath(lang, '/projects/')}>{t('home.allProjects')}</a>
   </div>
   <div class="grid">
-    {featured.map((p) => <ProjectCard project={p} lang={lang} />)}
+    {featured.map((p) => <ProjectCard item={p} lang={lang} />)}
   </div>
 </Base>
 
@@ -107,6 +105,11 @@ const featured = (await getCollection('projects'))
   .grid {
     display: grid;
     gap: 14px;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 640px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

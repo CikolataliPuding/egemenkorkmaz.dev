@@ -1,44 +1,62 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+// Proje kartı. Stiller global (.pcard): projeler sayfası yeni repoları tarayıcıda aynı yapıda üretiyor.
 import { useTranslations, type Lang } from '../i18n/ui';
+import { cardDate, sortTime, type ProjectItem } from '../lib/projects';
 
 interface Props {
-  project: CollectionEntry<'projects'>;
+  item: ProjectItem;
   lang: Lang;
   /** Sayfadaki başlık sırasına göre kart başlığının seviyesi */
   level?: 2 | 3;
 }
-const { project, lang, level = 3 } = Astro.props;
+const { item, lang, level = 3 } = Astro.props;
+const { title, description, tags, repo, url, image, year, pushedAt, stars, curated } = item;
 const Heading = level === 2 ? 'h2' : 'h3';
-const { title, description, tags, repo, url, image, year } = project.data;
 const t = useTranslations(lang);
 ---
 
-<article class="card" data-tags={tags.join(',')}>
+<article
+  class="pcard"
+  data-tags={tags.join(',')}
+  data-repo={repo ? item.key : undefined}
+  data-time={sortTime(item)}
+  data-curated={String(curated)}
+>
   {
     image && (
-      <a class="shot" href={url ?? repo} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-        <img src={image} alt={`${title} ${t('project.shot')}`} width="640" height="400" loading="lazy" decoding="async" />
+      <a class="pcard-shot" href={url ?? repo} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <img src={image} alt="" width="640" height="400" loading="lazy" decoding="async" />
       </a>
     )
   }
   <header>
-    <Heading class="title">{title}</Heading>
-    <span class="mono muted year">{year}</span>
+    <Heading class="pcard-title">{title}</Heading>
+    <span class="pcard-meta mono muted">
+      {stars > 0 && <span>★ {stars}</span>}
+      {
+        pushedAt ? (
+          <time datetime={pushedAt.toISOString()} title={t('project.pushed')}>
+            {cardDate(pushedAt, lang)}
+          </time>
+        ) : (
+          <span>{year}</span>
+        )
+      }
+    </span>
   </header>
-  <p>{description[lang]}</p>
-  <div class="chips">{tags.map((tag) => <span class="chip">{tag}</span>)}</div>
+  {description && <p>{description}</p>}
+  {tags.length > 0 && <div class="chips">{tags.map((tag) => <span class="chip">{tag}</span>)}</div>}
   {
     (repo || url) && (
-      <div class="links mono">
-        {repo && (
-          <a href={repo} target="_blank" rel="noopener">
-            {t('project.repo')} ↗
-          </a>
-        )}
+      <div class="pcard-links mono">
         {url && (
           <a class="demo" href={url} target="_blank" rel="noopener">
             ▶ {t('project.demo')} ↗
+          </a>
+        )}
+        {repo && (
+          <a href={repo} target="_blank" rel="noopener">
+            {t('project.repo')} ↗
           </a>
         )}
       </div>
@@ -46,8 +64,8 @@ const t = useTranslations(lang);
   }
 </article>
 
-<style>
-  .card {
+<style is:global>
+  .pcard {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -55,17 +73,21 @@ const t = useTranslations(lang);
     display: flex;
     flex-direction: column;
     gap: 12px;
+    min-width: 0;
     transition:
       border-color 0.2s,
       transform 0.2s,
       box-shadow 0.2s;
   }
-  .card:hover {
+  .pcard:hover {
     border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
     transform: translateY(-2px);
     box-shadow: var(--shadow);
   }
-  .shot {
+  .pcard[hidden] {
+    display: none;
+  }
+  .pcard-shot {
     display: block;
     margin: -18px -18px 0;
     border-bottom: 1px solid var(--border);
@@ -74,7 +96,7 @@ const t = useTranslations(lang);
     aspect-ratio: 16 / 10;
     background: var(--bg);
   }
-  .shot img {
+  .pcard-shot img {
     display: block;
     width: 100%;
     height: 100%;
@@ -82,48 +104,51 @@ const t = useTranslations(lang);
     object-position: top;
     transition: transform 0.3s;
   }
-  .card:hover .shot img {
+  .pcard:hover .pcard-shot img {
     transform: scale(1.02);
   }
-  .card[hidden] {
-    display: none;
-  }
-  header {
+  .pcard header {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 8px;
   }
-  .title {
+  .pcard-title {
     margin: 0;
     font-size: 17px;
+    overflow-wrap: anywhere;
   }
-  .year {
+  .pcard-meta {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
     font-size: 12px;
   }
-  p {
+  .pcard p {
     margin: 0;
     color: var(--muted);
     font-size: 15px;
     line-height: 1.6;
     flex: 1;
   }
-  .links {
+  .pcard-links {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 16px;
+    margin-top: auto;
     font-size: 13px;
   }
-  .links a {
+  .pcard-links a {
     color: var(--accent);
     text-decoration: none;
   }
-  .links .demo {
-    order: -1;
+  .pcard-links .demo {
     padding: 2px 10px;
     border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--border));
     border-radius: 999px;
   }
-  .links a:hover {
+  .pcard-links a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
   }

@@ -1,10 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import TagFilter from '../components/TagFilter.astro';
-import { getRepos, githubUser } from '../lib/github';
-import { formatDate, useTranslations, type Lang } from '../i18n/ui';
+import { githubUser } from '../lib/github';
+import { getProjectItems } from '../lib/projects';
+import { useTranslations, type Lang } from '../i18n/ui';
 import { SITE } from '../config/site';
 
 interface Props {
@@ -12,15 +12,11 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const projects = (await getCollection('projects')).sort(
-  (a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.year - a.data.year,
-);
-const tags = [...new Set(projects.flatMap((p) => p.data.tags))].sort();
 
-// Elle yazılmış kartlarda olmayan diğer public repolar.
-// Derleme sırasında bir kez çekilir (yedek), sayfa açılınca tarayıcıda canlı olarak güncellenir.
-const curated = projects.map((p) => p.data.repo?.toLowerCase().replace(/\/$/, '')).filter(Boolean) as string[];
-const repos = (await getRepos()).filter((r) => !curated.includes(r.url.toLowerCase()));
+// Elle yazılmış projeler + GitHub'daki diğer public repolar, en son push edilen önce.
+// Derleme sırasında bir kez hazırlanır; sayfa açılınca tarayıcıda GitHub'dan canlı güncellenir.
+const items = await getProjectItems(lang);
+const tags = [...new Set(items.flatMap((p) => p.tags))].sort((a, b) => a.localeCompare(b));
 ---
 
 <Base title={t('projects.title')} description={t('projects.description')}>
@@ -29,118 +25,56 @@ const repos = (await getRepos()).filter((r) => !curated.includes(r.url.toLowerCa
     <p>{t('projects.description')}</p>
   </div>
   <TagFilter tags={tags} lang={lang} />
-  <div class="grid">
-    {projects.map((p) => <ProjectCard project={p} lang={lang} level={2} />)}
-  </div>
-
-  <section
-    class="gh-repos"
-    hidden={repos.length === 0}
+  <div
+    class="project-grid"
     data-user={githubUser}
     data-hidden={JSON.stringify(SITE.hiddenRepos.map((r) => r.toLowerCase()))}
-    data-curated={JSON.stringify(curated)}
+    data-site={SITE.url}
     data-lang={lang}
+    data-label-repo={t('project.repo')}
+    data-label-demo={t('project.demo')}
+    data-label-pushed={t('project.pushed')}
   >
-    <div class="section-head">
-      <h2 class="eyebrow">{t('projects.more')}</h2>
-      <a class="more mono" href={SITE.github} target="_blank" rel="me noopener">github ↗</a>
-    </div>
-    <ul class="repos">
-      {
-        repos.map((r) => (
-          <li>
-            <div class="row">
-              <a class="name mono" href={r.url} target="_blank" rel="noopener">
-                {r.name}
-              </a>
-              <span class="meta mono">
-                {r.language && <span class="lang">{r.language}</span>}
-                {r.stars > 0 && <span>★ {r.stars}</span>}
-                <time datetime={r.pushedAt.toISOString()}>{formatDate(r.pushedAt, lang)}</time>
-              </span>
-            </div>
-            {r.description && <p>{r.description}</p>}
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+    {items.map((p) => <ProjectCard item={p} lang={lang} level={2} />)}
+  </div>
+  <p class="all mono">
+    <a href={SITE.github} target="_blank" rel="me noopener">{t('projects.all')} ↗</a>
+  </p>
 </Base>
 
 <style>
-  .grid {
+  .project-grid {
     display: grid;
     gap: 14px;
     margin-top: 20px;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .section-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
+  @media (max-width: 640px) {
+    .project-grid {
+      grid-template-columns: 1fr;
+    }
   }
-  .more {
-    font-size: 12px;
+  .all {
+    margin-top: 24px;
+    font-size: 13px;
+  }
+  .all a {
     color: var(--muted);
     text-decoration: none;
   }
-  .more:hover {
+  .all a:hover {
     color: var(--accent);
-  }
-  :global(.gh-repos .repos) {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  :global(.gh-repos .repos li) {
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  :global(.gh-repos .row) {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  :global(.gh-repos .name) {
-    font-size: 14px;
-    font-weight: 500;
-    text-decoration: none;
-    overflow-wrap: anywhere;
-  }
-  :global(.gh-repos .name:hover) {
-    color: var(--accent);
-  }
-  :global(.gh-repos .meta) {
-    display: flex;
-    gap: 12px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  :global(.gh-repos .lang::before) {
-    content: '';
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    margin-right: 6px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  }
-  :global(.gh-repos .repos p) {
-    margin: 4px 0 0;
-    font-size: 14px;
-    color: var(--muted);
   }
 </style>
 
 <script>
-  // GitHub repolarını tarayıcıda canlı çeker; yeni açılan repolar site yeniden derlenmeden görünür.
-  // Hata olursa derleme sırasında oluşturulan liste olduğu gibi kalır.
+  // GitHub repolarını tarayıcıda canlı çeker: yeni repolar kart olarak eklenir, tüm kartlar son push'a göre sıralanır.
+  // Hata olursa derleme sırasında oluşturulan kartlar olduğu gibi kalır.
   interface ApiRepo {
     name: string;
     description: string | null;
     html_url: string;
+    homepage: string | null;
     language: string | null;
     stargazers_count: number;
     pushed_at: string;
@@ -150,8 +84,9 @@ const repos = (await getRepos()).filter((r) => !curated.includes(r.url.toLowerCa
     topics?: string[];
   }
 
-  const CACHE_KEY = 'gh-repos-v1';
+  const CACHE_KEY = 'gh-repos-v2';
   const CACHE_MS = 10 * 60 * 1000;
+  const norm = (u: string) => u.toLowerCase().replace(/\/+$/, '');
 
   async function loadRepos(user: string): Promise<ApiRepo[]> {
     try {
@@ -176,19 +111,26 @@ const repos = (await getRepos()).filter((r) => !curated.includes(r.url.toLowerCa
     return e;
   }
 
+  function link(href: string, text: string, cls?: string) {
+    const a = el('a', cls, text);
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    return a;
+  }
+
   document.addEventListener('astro:page-load', async () => {
-    const section = document.querySelector<HTMLElement>('.gh-repos');
-    const list = section?.querySelector('ul');
-    if (!section || !list) return;
-    const { user = '', lang = 'tr' } = section.dataset;
-    const hidden = new Set<string>(JSON.parse(section.dataset.hidden ?? '[]'));
-    const curated = new Set<string>(JSON.parse(section.dataset.curated ?? '[]'));
+    const grid = document.querySelector<HTMLElement>('.project-grid');
+    if (!grid) return;
+    const d = grid.dataset;
+    const user = d.user ?? '';
+    const hidden = new Set<string>(JSON.parse(d.hidden ?? '[]'));
 
     let repos: ApiRepo[];
     try {
       repos = await loadRepos(user);
     } catch {
-      return; // derleme sırasındaki liste kalır
+      return;
     }
     const visible = repos.filter(
       (r) =>
@@ -197,35 +139,67 @@ const repos = (await getRepos()).filter((r) => !curated.includes(r.url.toLowerCa
         !r.archived &&
         r.name.toLowerCase() !== user.toLowerCase() &&
         !hidden.has(r.name.toLowerCase()) &&
-        !r.topics?.includes('hide-from-site') &&
-        !curated.has(r.html_url.toLowerCase()),
+        !r.topics?.includes('hide-from-site'),
     );
-    const fmt = new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-    });
+    const fmt = new Intl.DateTimeFormat(d.lang === 'en' ? 'en-US' : 'tr-TR', { month: 'short', year: 'numeric' });
+    const cards = new Map(
+      [...grid.querySelectorAll<HTMLElement>('.pcard[data-repo]')].map((c) => [c.dataset.repo!, c]),
+    );
+    const live = new Set<string>();
 
-    list.replaceChildren(
-      ...visible.map((r) => {
-        const li = el('li');
-        const row = el('div', 'row');
-        const a = el('a', 'name mono', r.name);
-        a.href = r.html_url;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        const meta = el('span', 'meta mono');
-        if (r.language) meta.append(el('span', 'lang', r.language));
-        if (r.stargazers_count > 0) meta.append(el('span', undefined, `★ ${r.stargazers_count}`));
+    for (const r of visible) {
+      const key = norm(r.html_url);
+      live.add(key);
+      let card = cards.get(key);
+      if (!card) {
+        // Derlemeden sonra açılmış yeni repo: aynı yapıda kart oluştur
+        card = el('article', 'pcard');
+        card.dataset.repo = key;
+        card.dataset.curated = 'false';
+        card.dataset.tags = r.language ?? '';
+        const header = el('header');
+        header.append(el('h2', 'pcard-title', r.name), el('span', 'pcard-meta mono muted'));
+        card.append(header);
+        if (r.description) card.append(el('p', undefined, r.description));
+        if (r.language) {
+          const chips = el('div', 'chips');
+          chips.append(el('span', 'chip', r.language));
+          card.append(chips);
+        }
+        const links = el('div', 'pcard-links mono');
+        if (r.homepage && norm(r.homepage) !== norm(d.site ?? '')) {
+          links.append(link(r.homepage, `▶ ${d.labelDemo} ↗`, 'demo'));
+        }
+        links.append(link(r.html_url, `${d.labelRepo} ↗`));
+        card.append(links);
+        grid.append(card);
+      }
+      // Son push tarihini ve yıldızı güncelle
+      card.dataset.time = String(Date.parse(r.pushed_at));
+      const meta = card.querySelector('.pcard-meta');
+      if (meta) {
         const time = el('time', undefined, fmt.format(new Date(r.pushed_at)));
         time.dateTime = r.pushed_at;
-        meta.append(time);
-        row.append(a, meta);
-        li.append(row);
-        if (r.description) li.append(el('p', undefined, r.description));
-        return li;
-      }),
+        time.title = d.labelPushed ?? '';
+        meta.replaceChildren(...(r.stargazers_count > 0 ? [el('span', undefined, `★ ${r.stargazers_count}`)] : []), time);
+      }
+    }
+
+    // Artık görünmemesi gereken (silinen, gizlenen) otomatik kartları kaldır
+    cards.forEach((card, key) => {
+      if (card.dataset.curated === 'false' && !live.has(key)) card.remove();
+    });
+
+    // En son push edilen önce
+    const sorted = [...grid.querySelectorAll<HTMLElement>('.pcard')].sort(
+      (a, b) => Number(b.dataset.time ?? 0) - Number(a.dataset.time ?? 0),
     );
-    section.hidden = visible.length === 0;
+    grid.append(...sorted);
+
+    // Seçili etiket filtresini yeni kartlara da uygula
+    const active = document.querySelector<HTMLElement>('[data-tag-filter] [aria-pressed="true"]')?.dataset.tag;
+    if (active && active !== '*') {
+      sorted.forEach((c) => (c.hidden = !(c.dataset.tags ?? '').split(',').includes(active)));
+    }
   });
 </script>
