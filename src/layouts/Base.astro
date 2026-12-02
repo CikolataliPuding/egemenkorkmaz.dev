@@ -25,6 +25,8 @@ interface Props {
   translated?: boolean;
   /** Paylaşım görseli yolu (/og/...). Verilmezse sitenin genel kartı kullanılır. */
   image?: string;
+  /** Arama motorları için yapılandırılmış veri (schema.org). Ana sayfada kişi/site bilgisi otomatik eklenir. */
+  jsonLd?: Record<string, unknown>;
 }
 
 const lang = getLangFromUrl(Astro.url);
@@ -37,6 +39,27 @@ const fullTitle = title ? `${title} · ${t('site.title')}` : `${t('site.title')}
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const trHref = new URL(lang === 'tr' ? Astro.url.pathname : alternate, Astro.site);
 const enHref = new URL(lang === 'en' ? Astro.url.pathname : alternate, Astro.site);
+
+const person = {
+  '@type': 'Person',
+  name: SITE.author,
+  url: SITE.url,
+  sameAs: [SITE.github, SITE.linkedin],
+};
+const isHome = stripLang(Astro.url.pathname) === '/';
+const jsonLd =
+  Astro.props.jsonLd ??
+  (isHome
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'egemenkorkmaz.dev',
+        url: canonical.href,
+        inLanguage: lang,
+        description,
+        author: person,
+      }
+    : undefined);
 
 const posts = await getAllPosts(lang);
 const items: PaletteItem[] = [
@@ -81,6 +104,7 @@ const items: PaletteItem[] = [
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={t('site.title')} href={new URL(localizePath(lang, '/rss.xml'), Astro.site)} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title ?? t('site.title')} />

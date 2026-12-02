@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import type { PostItem } from '../lib/content';
 import { formatDate, localizePath, otherLang, useTranslations } from '../i18n/ui';
+import { SITE } from '../config/site';
 
 interface Props {
   item: PostItem;
@@ -15,6 +16,22 @@ const t = useTranslations(lang);
 const { Content, headings } = await render(entry);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const listUrl = localizePath(lang, `/${kind}/`);
+const image = `/og/${kind}/${lang}/${slug}.png`;
+
+// Arama motorları için yazı bilgisi (schema.org BlogPosting)
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: data.title,
+  description: data.description,
+  datePublished: data.date.toISOString(),
+  dateModified: (data.updated ?? data.date).toISOString(),
+  inLanguage: lang,
+  keywords: data.tags.join(', '),
+  image: new URL(image, SITE.url).href,
+  url: new URL(item.url, SITE.url).href,
+  author: { '@type': 'Person', name: SITE.author, url: SITE.url },
+};
 ---
 
 <Base
@@ -23,7 +40,8 @@ const listUrl = localizePath(lang, `/${kind}/`);
   type="article"
   alternate={translation ?? localizePath(otherLang(lang), `/${kind}/`)}
   translated={!!translation}
-  image={`/og/${kind}/${lang}/${slug}.png`}
+  image={image}
+  jsonLd={jsonLd}
 >
   <div class="progress" data-progress aria-hidden="true"></div>
 
