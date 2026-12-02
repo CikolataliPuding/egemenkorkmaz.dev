@@ -10,11 +10,18 @@ interface Props {
 }
 const { project, lang, level = 3 } = Astro.props;
 const Heading = level === 2 ? 'h2' : 'h3';
-const { title, description, tags, repo, url, year } = project.data;
+const { title, description, tags, repo, url, image, year } = project.data;
 const t = useTranslations(lang);
 ---
 
 <article class="card" data-tags={tags.join(',')}>
+  {
+    image && (
+      <a class="shot" href={url ?? repo} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <img src={image} alt={`${title} ${t('project.shot')}`} width="640" height="400" loading="lazy" decoding="async" />
+      </a>
+    )
+  }
   <header>
     <Heading class="title">{title}</Heading>
     <span class="mono muted year">{year}</span>
@@ -30,8 +37,8 @@ const t = useTranslations(lang);
           </a>
         )}
         {url && (
-          <a href={url} target="_blank" rel="noopener">
-            {t('project.demo')} ↗
+          <a class="demo" href={url} target="_blank" rel="noopener">
+            ▶ {t('project.demo')} ↗
           </a>
         )}
       </div>
@@ -57,6 +64,26 @@ const t = useTranslations(lang);
     border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
     transform: translateY(-2px);
     box-shadow: var(--shadow);
+  }
+  .shot {
+    display: block;
+    margin: -18px -18px 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 12px 12px 0 0;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--bg);
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.3s;
+  }
+  .card:hover .shot img {
+    transform: scale(1.02);
   }
   .card[hidden] {
     display: none;
@@ -89,6 +116,12 @@ const t = useTranslations(lang);
   .links a {
     color: var(--accent);
     text-decoration: none;
+  }
+  .links .demo {
+    order: -1;
+    padding: 2px 10px;
+    border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--border));
+    border-radius: 999px;
   }
   .links a:hover {
     text-decoration: underline;

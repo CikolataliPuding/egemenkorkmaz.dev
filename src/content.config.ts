@@ -37,6 +37,8 @@ const projects = defineCollection({
     tags: z.array(z.string()).default([]),
     repo: z.url().optional(),
     url: z.url().optional(),
+    // Canlı demonun ekran görüntüsü (public/ altına göre yol, örn. /images/projects/hukuksim.webp)
+    image: z.string().optional(),
     year: z.number(),
     featured: z.boolean().default(false),
   }),

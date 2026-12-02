@@ -68,6 +68,7 @@ content:
           - { name: en, label: English, type: text }
       - { name: tags, label: Etiketler, type: string, list: true }
       - { name: repo, label: GitHub linki, type: string }
-      - { name: url, label: Canlı link, type: string }
+      - { name: url, label: Canlı demo linki, type: string }
+      - { name: image, label: Ekran görüntüsü (16:10), type: image }
       - { name: year, label: Yıl, type: number }
       - { name: featured, label: Ana sayfada öne çıkar, type: boolean }
