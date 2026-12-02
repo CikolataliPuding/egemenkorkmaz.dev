@@ -27,10 +27,10 @@ jobs:
         if: env.HOOK != ''
         run: curl -fsS -X POST "$HOOK"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: env.HOOK == '' && env.CLOUDFLARE_API_TOKEN != ''
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: env.HOOK == '' && env.CLOUDFLARE_API_TOKEN != ''
         with:
           node-version-file: .node-version
