@@ -104,9 +104,9 @@ akışlarından (siber güvenlik, yapay zekâ, teknoloji, arXiv) son haberleri t
 bağlantısıyla statik bir sayfa üretir; haberin tam metni kopyalanmaz. GitHub Actions (`.github/workflows/news.yml`)
 bunu saatte bir çalıştırıp ayrı bir Worker olarak (`news/wrangler.jsonc`) yayınlar.
 
-- **Çeviri:** Cloudflare Workers AI ile başlık ve özet Türkçeye çevrilir. Bunun için `CLOUDFLARE_API_TOKEN`
-  secret'ındaki token'da **Workers AI** izni olmalı; yoksa haberler İngilizce yayınlanır (`EN` etiketiyle).
-  Önceki çeviriler yayındaki `items.json`'dan okunur, aynı haber tekrar çevrilmez.
+- **Dil:** Haberler İngilizce yayınlanır. Türkçe çeviri kodu hazır ama kapalı: açmak için `news.yml`'de
+  `NEWS_TRANSLATE: 'on'` yap ve `CLOUDFLARE_API_TOKEN` token'ına **Workers AI** izni ekle (Cloudflare Workers AI,
+  ücretsiz kota). Çevrilen haberler bir sonraki çalıştırmada yeniden çevrilmez.
 - **Kaynak eklemek/çıkarmak:** `news/feeds.json` (kategori: `security`, `ai`, `tech`, `papers`).
 - **Yerelde denemek:** `node news/build.mjs` → `news/dist/`.
 

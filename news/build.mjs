@@ -182,7 +182,8 @@ const items = [...byId.values()].sort((a, b) => Date.parse(b.date) - Date.parse(
 
 const { CLOUDFLARE_API_TOKEN: CF_TOKEN, CLOUDFLARE_ACCOUNT_ID: CF_ACCOUNT } = process.env;
 const MODEL = process.env.NEWS_TRANSLATE_MODEL ?? '@cf/meta/m2m100-1.2b';
-let translateOn = Boolean(CF_TOKEN && CF_ACCOUNT) && process.env.NEWS_TRANSLATE !== 'off';
+// Çeviri varsayılan olarak kapalı; açmak için NEWS_TRANSLATE=on (token'da Workers AI izni gerekir)
+let translateOn = Boolean(CF_TOKEN && CF_ACCOUNT) && process.env.NEWS_TRANSLATE === 'on';
 let translated = 0;
 
 async function translate(s) {
@@ -223,7 +224,7 @@ if (translateOn) {
     );
   }
 } else {
-  console.log('çeviri kapalı: CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID yok');
+  console.log('çeviri kapalı: haberler İngilizce');
 }
 console.log(`bu çalıştırmada çevrilen: ${translated}`);
 
@@ -239,11 +240,13 @@ const fmtDate = new Intl.DateTimeFormat('tr-TR', {
 });
 const counts = Object.fromEntries(Object.keys(CATEGORIES).map((c) => [c, items.filter((i) => i.category === c).length]));
 
+// Hiç çeviri yoksa her habere EN etiketi koymak gürültü olur
+const anyTr = items.some((i) => i.titleTr);
 const itemHtml = (i) => {
   const tr = Boolean(i.titleTr);
   return `<article class="item" data-cat="${esc(i.category)}">
-  <p class="meta mono"><span class="cat cat-${esc(i.category)}">${esc(CATEGORIES[i.category] ?? i.category)}</span> · ${esc(i.source)} · <time datetime="${esc(i.date)}">${esc(fmtDate.format(new Date(i.date)))}</time>${tr ? '' : ' · <span class="en" title="Türkçe çevirisi yok">EN</span>'}</p>
-  <h2><a href="${esc(i.link)}" target="_blank" rel="noopener nofollow">${esc(tr ? i.titleTr : i.title)}</a></h2>
+  <p class="meta mono"><span class="cat cat-${esc(i.category)}">${esc(CATEGORIES[i.category] ?? i.category)}</span> · ${esc(i.source)} · <time datetime="${esc(i.date)}">${esc(fmtDate.format(new Date(i.date)))}</time>${tr || !anyTr ? '' : ' · <span class="en" title="Türkçe çevirisi yok">EN</span>'}</p>
+  <h2${tr ? '' : ' lang="en"'}><a href="${esc(i.link)}" target="_blank" rel="noopener nofollow">${esc(tr ? i.titleTr : i.title)}</a></h2>
   ${tr ? `<p class="orig" lang="en">${esc(i.title)}</p>` : ''}
   ${(tr ? i.summaryTr : i.summary) ? `<p class="sum"${tr ? '' : ' lang="en"'}>${esc(tr ? i.summaryTr : i.summary)}</p>` : ''}
 </article>`;
@@ -356,7 +359,7 @@ footer a{color:var(--accent);text-decoration:none}
 </main>
 <footer><div class="wrap">
   <p>Haberler kaynak sitelerin herkese açık RSS akışlarından otomatik derlenir; başlık ve özetler yayıncılara aittir. Haberin tamamı için başlığa tıklayıp kaynağa gidin.</p>
-  <p>Türkçe başlık ve özetler makine çevirisidir, hata içerebilir. Çevirisi olmayan haberler <span class="en">EN</span> etiketiyle İngilizce gösterilir.</p>
+  ${anyTr ? '<p>Türkçe başlık ve özetler makine çevirisidir, hata içerebilir. Çevirisi olmayan haberler <span class="en">EN</span> etiketiyle İngilizce gösterilir.</p>' : '<p>Başlık ve özetler kaynakların kendi dilinde, İngilizce gösterilir.</p>'}
   <p><a href="https://egemenkorkmaz.dev/">egemenkorkmaz.dev</a> · <a href="https://github.com/CikolataliPuding/egemenkorkmaz.dev/tree/main/news">kaynak kod</a></p>
 </div></footer>
 <script>${script}</script>
