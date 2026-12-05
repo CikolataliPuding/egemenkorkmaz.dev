@@ -97,6 +97,19 @@ site yeniden derlenmeden kart olarak eklenir, push atılan repo öne çıkar.
 Bir repoyu gizlemek için `src/config/site.ts` içindeki `hiddenRepos` listesine ekle ya da GitHub'da repoya
 `hide-from-site` konusunu (topic) ver.
 
+## Haberler (haber.egemenkorkmaz.dev)
+
+`news/` klasöründe, ana siteden bağımsız bir haber sayfası var. `news/build.mjs`, `news/feeds.json`'daki RSS
+akışlarından (siber güvenlik, yapay zekâ, teknoloji, arXiv) son haberleri toplar ve başlık + kısa özet + kaynak
+bağlantısıyla statik bir sayfa üretir; haberin tam metni kopyalanmaz. GitHub Actions (`.github/workflows/news.yml`)
+bunu saatte bir çalıştırıp ayrı bir Worker olarak (`news/wrangler.jsonc`) yayınlar.
+
+- **Çeviri:** Cloudflare Workers AI ile başlık ve özet Türkçeye çevrilir. Bunun için `CLOUDFLARE_API_TOKEN`
+  secret'ındaki token'da **Workers AI** izni olmalı; yoksa haberler İngilizce yayınlanır (`EN` etiketiyle).
+  Önceki çeviriler yayındaki `items.json`'dan okunur, aynı haber tekrar çevrilmez.
+- **Kaynak eklemek/çıkarmak:** `news/feeds.json` (kategori: `security`, `ai`, `tech`, `papers`).
+- **Yerelde denemek:** `node news/build.mjs` → `news/dist/`.
+
 ## Yayın
 
 Site Cloudflare Workers'ta statik olarak yayında (`wrangler.jsonc`). Bu repoya her push'ta Cloudflare siteyi

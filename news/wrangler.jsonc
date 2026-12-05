@@ -1,0 +1,13 @@
+// haber.egemenkorkmaz.dev: ana siteden ayrı, statik bir Worker.
+// news/build.mjs çıktısı (news/dist) olduğu gibi sunulur; GitHub Actions saatte bir yeniden derleyip yayınlar.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "egemenkorkmaz-haber",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [{ "pattern": "haber.egemenkorkmaz.dev", "custom_domain": true }],
+  "workers_dev": false
+}

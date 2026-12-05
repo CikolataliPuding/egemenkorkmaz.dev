@@ -10,6 +10,7 @@ const tr = {
   'nav.projects': 'projeler',
   'nav.about': 'hakkımda',
   'nav.home': 'ana sayfa',
+  'nav.news': 'haber',
   'home.hi': 'Merhaba, ben',
   'home.intro':
     "Fırat Üniversitesi'nde Yazılım Mühendisliği okuyorum ve çoğunlukla siber güvenlik ile yapay zekâ üzerine çalışıyorum. Burada projelerimi ve yol boyunca aldığım notları paylaşıyorum.",
@@ -61,6 +62,7 @@ const en: Record<keyof typeof tr, string> = {
   'nav.projects': 'projects',
   'nav.about': 'about',
   'nav.home': 'home',
+  'nav.news': 'news',
   'home.hi': "Hi, I'm",
   'home.intro':
     "I study Software Engineering at Fırat University and mostly work on cybersecurity and AI. This is where I share my projects and the notes I take along the way.",

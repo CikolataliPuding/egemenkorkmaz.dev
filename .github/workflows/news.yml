@@ -1,0 +1,42 @@
+# haber.egemenkorkmaz.dev: haberleri saatte bir RSS akışlarından derleyip yayınlar.
+# Çeviri için Cloudflare Workers AI kullanılır (API token'da "Workers AI" izni gerekir); izin yoksa
+# haberler İngilizce yayınlanır. Elle çalıştırmak için: Actions → News → Run workflow.
+name: News
+
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['news/**', '.github/workflows/news.yml']
+
+concurrency:
+  group: news
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - run: npm ci
+
+      - name: Haberleri derle
+        run: node news/build.mjs
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Yayınla
+        run: npx wrangler deploy --config news/wrangler.jsonc
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

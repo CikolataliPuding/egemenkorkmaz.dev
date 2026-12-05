@@ -74,6 +74,7 @@ const items: PaletteItem[] = [
   { id: 'blog', label: t('nav.blog'), group: 'pages', href: localizePath(lang, '/blog/'), hint: '/blog' },
   { id: 'projects', label: t('nav.projects'), group: 'pages', href: localizePath(lang, '/projects/'), hint: '/projects' },
   { id: 'about', label: t('nav.about'), group: 'pages', href: localizePath(lang, '/about/'), hint: '/about' },
+  { id: 'news', label: t('nav.news'), group: 'pages', href: 'https://haber.egemenkorkmaz.dev/', hint: 'haber.' },
   ...posts.map<PaletteItem>((p) => ({
     id: p.url,
     label: p.entry.data.title,
