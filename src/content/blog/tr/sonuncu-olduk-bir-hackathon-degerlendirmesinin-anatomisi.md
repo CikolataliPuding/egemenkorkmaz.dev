@@ -18,7 +18,7 @@ draft: false
 ---
 ## Ne yaptık
 
-Problemimiz tek bir soruydu: **kış gecesi olan bir depremden sonra, yıkılmış bir apartmanın içinde kaç kişi olabilir?**
+Problemimiz tek bir soruydu: **bir depremden sonra, yıkılmış bir apartmanın içinde kaç kişi olabilir?**
 
 Gece 03:00'te herkes evdedir ve uyur. Arama ekibi bir enkazın önüne geldiğinde bu sorunun cevabı, kaç kişiyle, ne kadar süre ve hangi binada önce arayacağını belirler. Bugün bu soruya hızlı ve güvenilir bir cevap yok; nüfus kaydı kimin o gece evde olduğunu söylemez.
 
@@ -66,7 +66,7 @@ Bir fikrin daha önce yapılmış olması kötü değildir; iyi uygulanmış bil
 
 ### 4. Konu bilgisi
 
-Hackathonun konusu akıllı şehir ve afet hazırlığıydı. Sunumda ve sonrasındaki konuşmalarda, jürinin bu alandaki temel kavramlara hâkim olmadığı izlenimini edindik. Akıllı sayaç verisinin neden gece değil akşam okunması gerektiği, veriye erişimin neden bir kilitle sınırlandığı, aralık vermenin neden kesin sayı vermekten daha güvenli olduğu gibi konular projenin özüydü. Bunlar ya soru olarak gelmeli ya da puanlamaya yansımalıydı. İkisi de olmadı.
+Hackathonun konusu akıllı şehirdi. Sunumda ve sonrasındaki konuşmalarda, jürinin bu alandaki temel kavramlara hâkim olmadığı izlenimini edindik. Akıllı sayaç verisinin neden gece değil akşam okunması gerektiği, veriye erişimin neden bir kilitle sınırlandığı, aralık vermenin neden kesin sayı vermekten daha güvenli olduğu gibi konular projenin özüydü. Bunlar ya soru olarak gelmeli ya da puanlamaya yansımalıydı. İkisi de olmadı.
 
 ## Kendimize de baktık
 
@@ -88,7 +88,7 @@ Bunları kırgınlıkla değil, bir sonraki ekiplerin aynı şeyi yaşamaması i
 
 3\. **Soru-cevap zorunlu olsun.** Jüri, en az bir soru sormadan bir projeyi puanlamasın.
 
-4\. **Jüri konunun alanından gelsin.** Afet ve akıllı şehir temalı bir yarışmada en az bir jüri üyesi bu alanda çalışan biri olsun.
+4\. **Jüri konunun alanından gelsin.** Akıllı şehir temalı bir yarışmada en az bir jüri üyesi bu alanda çalışan biri olsun.
 
 5\. **Özgünlük için kısa bir ön araştırma yapılsın.** Var olan ürünlerin ve önceki yarışmalarda ödül almış projelerin tekrarı ayırt edilsin.
 
