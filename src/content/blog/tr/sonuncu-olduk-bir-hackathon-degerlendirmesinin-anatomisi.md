@@ -2,7 +2,7 @@
 title: "Sonuncu olduk: bir hackathon değerlendirmesinin anatomisi"
 description: >-
   Geçen hafta dört kişilik bir ekiple bir akıllı şehir hackathonuna katıldık. On
-  saat çalıştık, bir sistem kurduk, sunduk ve sonuncu olduk.
+  iki saat çalıştık, bir sistem kurduk, sunduk ve sonuncu olduk.
 
 
   Kaybetmek hackathonların doğal bir parçası. Bu yazıyı kaybettiğimiz için
@@ -25,17 +25,13 @@ Gece 03:00'te herkes evdedir ve uyur. Arama ekibi bir enkazın önüne geldiğin
 Kurduğumuz sistem, AYAZ, cevabı iki kaynaktan çıkarıyor:
 
 - **Akıllı sayaç:** Gece 03:00'te uyuyan dolu bir ev ile boş bir ev aynı elektriği harcar. Bu yüzden model o anki tüketime değil, akşamın desenine bakıyor. Hane başına "evde biri var mı" olasılığını tahmin ediyor ve binayı binlerce kez simüle ederek tek bir sayı yerine bir aralık veriyor.
-
 - **Apartman girişi kamerası:** Görüntüyü cihazın içinde işliyor, yüzleri bulanıklaştırıyor, kimseyi tanımıyor; sadece giren ve çıkan kişi sayısını gönderiyor.
-
 - **Olasılıksal birleştirme:** İki kaynak birbirini doğrularsa aralık daralıyor. Uyuşmazlarsa sistem bunu saklamıyor, aralığı genişletip "kontrol edin" diyor.
 
 Projenin merkezinde gizlilik vardı:
 
 - **Normal gün:** Hiçbir tahmin dışarı çıkmıyor.
-
 - **Kilit:** Veriler bir "kilidin" arkasında duruyor ve kilidi sadece Kandilli'nin yayınladığı gerçek bir deprem açıyor. Kilit iki saat sonra kendiliğinden kapanıyor ve her bakış silinemeyen bir denetim kaydına geçiyor.
-
 - **En küçük birim:** Bina. Hangi dairede kim olduğu hiçbir zaman söylenmiyor.
 
 Bir de dürüstlük ilkesi koyduk: sistem bilmediğini söylüyor. Kesin sayı yerine aralık veriyor, verisi olmayan binayı "boş" saymıyor, gri gösteriyor ve "veri yok, insan olmadığı anlamına gelmez" diyor.
@@ -43,9 +39,7 @@ Bir de dürüstlük ilkesi koyduk: sistem bilmediğini söylüyor. Kesin sayı y
 Teknik tarafta, on saatlik bir yarışma için iddialı bir iş çıkardık:
 
 - **Gerçek veride sınama:** Doluluk modelini, doluluğu elle işaretlenmiş gerçek ev verisinde (ETH Zürih ECO veri seti), modelin hiç görmediği evlerde sınadık: AUC 0,89. Örneğin küçük olduğunu da sunumda söyledik.
-
 - **Otomatik kontroller:** 300'e yakın otomatik test, her değişiklikte çalışan sürekli entegrasyon, kamera görüntüsünün diske yazılmadığını denetleyen bir gizlilik kontrolü.
-
 - **Demo:** Uçtan uca çalışan bir simülasyon ve 3B bir harita arayüzü.
 
 Bunları "kazanmayı hak ediyorduk" demek için yazmıyorum. Bir projenin değerlendirilebilmesi için önce dinlenmesi gerektiğini anlatabilmek için yazıyorum.
@@ -79,9 +73,7 @@ Hackathonun konusu akıllı şehir ve afet hazırlığıydı. Sunumda ve sonras�
 Analitik bir yazı tek taraflı olmamalı. Kendi payımızı da tartıştık:
 
 - **Kapsam değişikliği:** Gün ortasında mentor geri bildirimiyle kapsamı daralttık ve projenin önemli bir kısmını yeniden kurduk. Bu, sunuma hazırlık zamanımızı azalttı.
-
 - **Yoğunluk:** Anlatmak istediğimiz şey fazlaydı: model, gizlilik kilidi, birleştirme, dürüstlük ilkeleri. Altı dakikaya sığdırmak için hikâyeleştirdik, ama yine de yoğun bir sunumdu.
-
 - **Ürün mü, sistem mi:** Gösterişli bir ürün yerine güvenilir bir sistem kurmaya odaklandık. Kısa bir sunumda bu fark kolayca görünmeyebilir.
 
 Bunların hiçbiri dinlenmemiş bir projeye en düşük puanı açıklamıyor. Ama bir sonraki yarışmada daha az şeyi daha net anlatmamız gerektiğini gösteriyor.
@@ -104,7 +96,7 @@ Bunları kırgınlıkla değil, bir sonraki ekiplerin aynı şeyi yaşamaması i
 
 Sonuncu olduk, ama AYAZ'ı bırakmıyoruz. Gerçek bir apartman girişinde kamera doğruluğunu ölçmek, maliyeti düşürmek için cihaz tarafını küçük ve ucuz bir karta taşımak ve dağıtım şirketleriyle veri paylaşımının hukuki çerçevesini incelemek ilk adımlarımız.
 
-Bir hackathonun değeri sıralamada değil, o on saatte ne öğrendiğinde. Biz çok şey öğrendik. Bunlardan biri de bu: bir fikri anlatmak, onu kurmak kadar emek ister ve bazen ikisini de doğru yapsanız bile karşınızda dinleyen olmayabilir.
+Bir hackathonun değeri sıralamada değil, o on iki saatte ne öğrendiğinde. Biz çok şey öğrendik. Bunlardan biri de bu: bir fikri anlatmak, onu kurmak kadar emek ister ve bazen ikisini de doğru yapsanız bile karşınızda dinleyen olmayabilir.
 
 ---
 
