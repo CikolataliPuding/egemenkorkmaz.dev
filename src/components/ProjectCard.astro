@@ -109,20 +109,59 @@ const t = useTranslations(lang);
     object-position: top;
     transition: transform 0.3s;
   }
+  /* Ekran görüntüsü olmayan projelerin kapağı: her temada koyu bir gökyüzü.
+     Yıldızlar, farklı boyutlu (asal sayılı) karolarda tekrar eden tek noktalardan oluşuyor; karolar birbirine
+     denk gelmediği için desen rastgele görünüyor. Bulutsu ve yıldızların konumu her kartta biraz kayıyor. */
   .pcard-cover {
+    --nx: 78%;
+    --ny: 22%;
+    --hue: 265;
+    --sx: 0px;
+    --sy: 0px;
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     gap: 6px;
     padding: 18px 20px;
-    /* Ekran görüntüleri gibi her temada koyu: gece zemini, köşede altın bir ışık ve logodaki mercek halkası */
-    background:
-      radial-gradient(circle at 85% 20%, rgb(214 179 110 / 0.16), transparent 45%),
-      linear-gradient(160deg, #15121d, #0d0b14 70%);
     color: #ece6d6;
     overflow: hidden;
+    background-color: #0b0912;
+    background-image:
+      /* yıldızlar: parlak */
+      radial-gradient(circle at 23px 17px, #fff 0.9px, transparent 1.6px),
+      radial-gradient(circle at 71px 53px, rgb(255 244 214 / 0.95) 1px, transparent 1.8px),
+      /* yıldızlar: orta */
+      radial-gradient(circle at 11px 29px, rgb(236 230 214 / 0.75) 0.7px, transparent 1.3px),
+      radial-gradient(circle at 40px 8px, rgb(236 230 214 / 0.7) 0.7px, transparent 1.3px),
+      radial-gradient(circle at 57px 41px, rgb(200 210 255 / 0.7) 0.7px, transparent 1.3px),
+      /* yıldızlar: sönük toz */
+      radial-gradient(circle at 5px 13px, rgb(236 230 214 / 0.45) 0.5px, transparent 1px),
+      radial-gradient(circle at 19px 3px, rgb(236 230 214 / 0.4) 0.5px, transparent 1px),
+      /* samanyolu şeridi */
+      linear-gradient(118deg, transparent 30%, rgb(236 230 214 / 0.05) 44%, rgb(214 179 110 / 0.08) 50%, rgb(236 230 214 / 0.05) 56%, transparent 70%),
+      /* bulutsu */
+      radial-gradient(ellipse 60% 75% at var(--nx) var(--ny), hsl(var(--hue) 55% 45% / 0.35), transparent 70%),
+      radial-gradient(ellipse 45% 55% at calc(100% - var(--nx)) 85%, rgb(214 179 110 / 0.16), transparent 70%),
+      radial-gradient(ellipse 35% 40% at 30% 30%, hsl(calc(var(--hue) + 60) 60% 50% / 0.12), transparent 70%),
+      linear-gradient(160deg, #15121d, #0b0912 70%);
+    background-size:
+      149px 97px, 233px 151px,
+      83px 61px, 127px 89px, 191px 113px,
+      37px 29px, 53px 41px,
+      100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+    background-position:
+      var(--sx) var(--sy), calc(var(--sx) * -1) var(--sy),
+      var(--sy) var(--sx), var(--sx) 0, 0 var(--sy),
+      var(--sx) var(--sx), var(--sy) var(--sy),
+      0 0, 0 0, 0 0, 0 0, 0 0;
   }
+  /* Kartlar arasında çeşitlilik: bulutsunun yeri ve rengi, yıldız deseninin kayması */
+  .pcard:nth-child(4n + 2) .pcard-cover { --nx: 30%; --ny: 30%; --hue: 220; --sx: 37px; --sy: 19px; }
+  .pcard:nth-child(4n + 3) .pcard-cover { --nx: 65%; --ny: 75%; --hue: 300; --sx: -51px; --sy: 44px; }
+  .pcard:nth-child(4n + 4) .pcard-cover { --nx: 20%; --ny: 65%; --hue: 190; --sx: 23px; --sy: -31px; }
+
+  /* Logodaki mercek halkası, uzaktan bir gezegenin yörüngesi gibi; altın gözbebeği de onun yıldızı */
   .pcard-cover::before,
   .pcard-cover::after {
     content: '';
@@ -135,17 +174,34 @@ const t = useTranslations(lang);
     height: 150px;
     right: 28px;
     top: 18px;
-    border: 2px solid rgb(236 230 214 / 0.14);
+    border: 1.5px solid rgb(236 230 214 / 0.16);
     border-right-color: transparent;
     transform: rotate(-35deg);
   }
   .pcard-cover::after {
-    width: 12px;
-    height: 12px;
-    right: 97px;
-    top: 87px;
-    background: #cfae6b;
-    box-shadow: 0 0 0 10px rgb(207 174 107 / 0.12);
+    width: 10px;
+    height: 10px;
+    right: 98px;
+    top: 88px;
+    background: #f3dfae;
+    box-shadow:
+      0 0 6px 2px rgb(243 223 174 / 0.8),
+      0 0 22px 8px rgb(207 174 107 / 0.25),
+      0 0 60px 24px rgb(207 174 107 / 0.08);
+    animation: cv-pulse 4s ease-in-out infinite;
+  }
+  @keyframes cv-pulse {
+    50% {
+      box-shadow:
+        0 0 8px 3px rgb(243 223 174 / 0.9),
+        0 0 28px 10px rgb(207 174 107 / 0.3),
+        0 0 70px 28px rgb(207 174 107 / 0.1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pcard-cover::after {
+      animation: none;
+    }
   }
   .cv-title {
     position: relative;

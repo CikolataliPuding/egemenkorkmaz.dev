@@ -307,7 +307,8 @@ a{color:inherit}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
 header.top{border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px);position:sticky;top:0;z-index:5}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
-.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--mono);font-weight:600;font-size:15px}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:600;font-size:15px}
+.brand a{text-decoration:none}.brand a:hover{color:var(--accent)}
 .brand .slash{color:var(--muted);font-weight:400}
 .brand .h{background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .back{font-family:var(--mono);font-size:13px;color:var(--muted);text-decoration:none}
@@ -340,7 +341,7 @@ footer a{color:var(--accent);text-decoration:none}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="/"><span>egemen</span><span class="slash">/</span><span class="h">haber</span></a>
+  <span class="brand"><a href="https://egemenkorkmaz.dev/" title="egemenkorkmaz.dev ana sayfa">egemen</a><span class="slash">/</span><a class="h" href="/">haber</a></span>
   <a class="back" href="https://egemenkorkmaz.dev/">egemenkorkmaz.dev ↗</a>
 </div></header>
 <main class="wrap">
