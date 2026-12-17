@@ -100,4 +100,4 @@ Bir hackathonun değeri sıralamada değil, o on iki saatte ne öğrendiğinde. 
 
 ---
 
-*Projenin kodu ve ayrıntıları: \[[https://github.com/CikolataliPuding/HackathonGDG](https://github.com/CikolataliPuding/HackathonGDG)\]*
+*Projenin kodu ve ayrıntıları: [https://github.com/CikolataliPuding/AYAZ](https://github.com/CikolataliPuding/AYAZ)*
