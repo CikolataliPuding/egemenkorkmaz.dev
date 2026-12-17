@@ -1,6 +1,6 @@
 ---
 // Etiket filtresi: sayfadaki [data-tags] öğelerini gizler/gösterir. ?tag=xyz ile de çalışır.
-import { useTranslations, type Lang } from '../i18n/ui';
+import { tagLabel, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
   tags: string[];
@@ -18,7 +18,7 @@ const t = useTranslations(lang);
       </button>
       {tags.map((tag) => (
         <button class="chip" type="button" data-tag={tag} aria-pressed="false">
-          #{tag}
+          #{tagLabel(tag, lang)}
         </button>
       ))}
     </div>

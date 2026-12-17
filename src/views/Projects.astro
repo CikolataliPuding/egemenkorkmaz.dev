@@ -157,6 +157,12 @@ const tags = [...new Set(items.flatMap((p) => p.tags))].sort((a, b) => a.localeC
         card.dataset.repo = key;
         card.dataset.curated = 'false';
         card.dataset.tags = r.language ?? '';
+        // Ekran görüntüsü olmayan kartlarla aynı kapak
+        const cover = el('div', 'pcard-shot pcard-cover');
+        cover.setAttribute('aria-hidden', 'true');
+        cover.append(el('span', 'cv-title', r.name));
+        if (r.language) cover.append(el('span', 'cv-sub', r.language));
+        card.append(cover);
         const header = el('header');
         header.append(el('h2', 'pcard-title', r.name), el('span', 'pcard-meta mono muted'));
         card.append(header);
@@ -181,7 +187,7 @@ const tags = [...new Set(items.flatMap((p) => p.tags))].sort((a, b) => a.localeC
         const time = el('time', undefined, fmt.format(new Date(r.pushed_at)));
         time.dateTime = r.pushed_at;
         time.title = d.labelPushed ?? '';
-        meta.replaceChildren(...(r.stargazers_count > 0 ? [el('span', undefined, `★ ${r.stargazers_count}`)] : []), time);
+        meta.replaceChildren(time);
       }
     }
 

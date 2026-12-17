@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import type { PostItem } from '../lib/content';
-import { formatDate, localizePath, otherLang, useTranslations } from '../i18n/ui';
+import { formatDate, localizePath, otherLang, tagLabel, useTranslations } from '../i18n/ui';
 import { SITE } from '../config/site';
 
 interface Props {
@@ -68,7 +68,7 @@ const jsonLd = {
           <div class="chips tags">
             {data.tags.map((tag) => (
               <a class="tag" href={`${listUrl}?tag=${encodeURIComponent(tag)}`}>
-                #{tag}
+                #{tagLabel(tag, lang)}
               </a>
             ))}
           </div>

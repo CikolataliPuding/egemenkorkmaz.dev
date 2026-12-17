@@ -1,6 +1,6 @@
 ---
 // Proje kartı. Stiller global (.pcard): projeler sayfası yeni repoları tarayıcıda aynı yapıda üretiyor.
-import { useTranslations, type Lang } from '../i18n/ui';
+import { tagLabel, useTranslations, type Lang } from '../i18n/ui';
 import { cardDate, sortTime, type ProjectItem } from '../lib/projects';
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
   level?: 2 | 3;
 }
 const { item, lang, level = 3 } = Astro.props;
-const { title, description, tags, repo, url, image, year, pushedAt, stars, curated } = item;
+const { title, description, tags, repo, url, image, year, pushedAt, curated } = item;
 const Heading = level === 2 ? 'h2' : 'h3';
 const t = useTranslations(lang);
 ---
@@ -23,16 +23,21 @@ const t = useTranslations(lang);
   data-curated={String(curated)}
 >
   {
-    image && (
+    image ? (
       <a class="pcard-shot" href={url ?? repo} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
         <img src={image} alt="" width="640" height="400" loading="lazy" decoding="async" />
       </a>
+    ) : (
+      // Ekran görüntüsü olmayan projeler için kapak: proje adı + etiketler, logodaki mercek çizgisiyle
+      <div class="pcard-shot pcard-cover" aria-hidden="true">
+        <span class="cv-title">{title}</span>
+        {tags.length > 0 && <span class="cv-sub">{tags.slice(0, 3).map((tag) => tagLabel(tag, lang)).join(' · ')}</span>}
+      </div>
     )
   }
   <header>
     <Heading class="pcard-title">{title}</Heading>
     <span class="pcard-meta mono muted">
-      {stars > 0 && <span>★ {stars}</span>}
       {
         pushedAt ? (
           <time datetime={pushedAt.toISOString()} title={t('project.pushed')}>
@@ -45,7 +50,7 @@ const t = useTranslations(lang);
     </span>
   </header>
   {description && <p>{description}</p>}
-  {tags.length > 0 && <div class="chips">{tags.map((tag) => <span class="chip">{tag}</span>)}</div>}
+  {tags.length > 0 && <div class="chips">{tags.map((tag) => <span class="chip">{tagLabel(tag, lang)}</span>)}</div>}
   {
     (repo || url) && (
       <div class="pcard-links mono">
@@ -103,6 +108,55 @@ const t = useTranslations(lang);
     object-fit: cover;
     object-position: top;
     transition: transform 0.3s;
+  }
+  .pcard-cover {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 18px 20px;
+    /* Ekran görüntüleri gibi her temada koyu: gece zemini, köşede altın bir ışık ve logodaki mercek halkası */
+    background:
+      radial-gradient(circle at 85% 20%, rgb(214 179 110 / 0.16), transparent 45%),
+      linear-gradient(160deg, #15121d, #0d0b14 70%);
+    color: #ece6d6;
+    overflow: hidden;
+  }
+  .pcard-cover::before,
+  .pcard-cover::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .pcard-cover::before {
+    width: 150px;
+    height: 150px;
+    right: 28px;
+    top: 18px;
+    border: 2px solid rgb(236 230 214 / 0.14);
+    border-right-color: transparent;
+    transform: rotate(-35deg);
+  }
+  .pcard-cover::after {
+    width: 12px;
+    height: 12px;
+    right: 97px;
+    top: 87px;
+    background: #cfae6b;
+    box-shadow: 0 0 0 10px rgb(207 174 107 / 0.12);
+  }
+  .cv-title {
+    position: relative;
+    font: 600 22px/1.2 var(--font-mono);
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+  .cv-sub {
+    position: relative;
+    font: 12px var(--font-mono);
+    color: #cfae6b;
   }
   .pcard:hover .pcard-shot img {
     transform: scale(1.02);

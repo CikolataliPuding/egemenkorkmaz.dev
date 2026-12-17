@@ -1,6 +1,6 @@
 ---
 import type { PostItem } from '../lib/content';
-import { formatDate, useTranslations, type Lang } from '../i18n/ui';
+import { formatDate, tagLabel, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
   items: PostItem[];
@@ -26,7 +26,7 @@ const t = useTranslations(lang);
           </a>
           <div class="meta mono">
             <time datetime={p.entry.data.date.toISOString()}>{formatDate(p.entry.data.date, lang)}</time>
-            {p.entry.data.tags.length > 0 && <span>· {p.entry.data.tags.join(', ')}</span>}
+            {p.entry.data.tags.length > 0 && <span>· {p.entry.data.tags.map((tag) => tagLabel(tag, lang)).join(', ')}</span>}
           </div>
         </li>
       ))}

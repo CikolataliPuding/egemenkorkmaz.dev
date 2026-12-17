@@ -26,6 +26,7 @@ const featured = (await getProjectItems(lang)).filter((p) => p.featured).slice(0
     <div class="links mono">
       <a href={SITE.github} target="_blank" rel="me noopener">github ↗</a>
       <a href={SITE.linkedin} target="_blank" rel="me noopener">linkedin ↗</a>
+      <a href={`mailto:${SITE.email}`}>{lang === 'tr' ? 'e-posta' : 'email'} ✉</a>
       <a href={localizePath(lang, '/about/')}>{t('nav.about')} →</a>
       <span class="hint muted"><span class="kbd">/</span> {lang === 'tr' ? 'ile ara' : 'to search'}</span>
     </div>

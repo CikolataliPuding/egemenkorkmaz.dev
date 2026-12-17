@@ -11,6 +11,7 @@ const tr = {
   'nav.about': 'hakkımda',
   'nav.home': 'ana sayfa',
   'nav.news': 'haber',
+  'nav.newsHint': 'Güncel siber güvenlik, yapay zekâ ve teknoloji haberleri (ayrı site)',
   'home.hi': 'Merhaba, ben',
   'home.intro':
     "Fırat Üniversitesi'nde Yazılım Mühendisliği okuyorum ve çoğunlukla siber güvenlik ile yapay zekâ üzerine çalışıyorum. Burada projelerimi ve yol boyunca aldığım notları paylaşıyorum.",
@@ -63,6 +64,7 @@ const en: Record<keyof typeof tr, string> = {
   'nav.about': 'about',
   'nav.home': 'home',
   'nav.news': 'news',
+  'nav.newsHint': 'Latest security, AI and tech news (separate site)',
   'home.hi': "Hi, I'm",
   'home.intro':
     "I study Software Engineering at Fırat University and mostly work on cybersecurity and AI. This is where I share my projects and the notes I take along the way.",
@@ -138,3 +140,22 @@ export function formatDate(date: Date, lang: Lang) {
     day: 'numeric',
   });
 }
+
+/**
+ * Etiketlerin Türkçe sayfalarda görünen adı. Etiketin kendisi (adres, filtre) değişmez, yalnızca etiket metni çevrilir.
+ * Özel adlar (Python, Nmap...) ve yerleşik teknik terimler (LLM, honeypot) olduğu gibi kalır.
+ */
+const TAG_TR: Record<string, string> = {
+  security: 'güvenlik',
+  cryptography: 'kriptografi',
+  'post-quantum': 'post-kuantum',
+  notes: 'notlar',
+  education: 'eğitim',
+  mobile: 'mobil',
+  testing: 'test',
+  'fine-tuning': 'ince ayar',
+  'threat intel': 'tehdit istihbaratı',
+  AI: 'yapay zekâ',
+};
+
+export const tagLabel = (tag: string, lang: Lang) => (lang === 'tr' ? (TAG_TR[tag] ?? tag) : tag);

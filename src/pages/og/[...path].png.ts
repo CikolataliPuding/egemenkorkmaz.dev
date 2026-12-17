@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import readingTime from 'reading-time';
 import { entryLang, entrySlug, type Kind, type PostEntry } from '../../lib/content';
 import { renderPostCard, renderSiteCard } from '../../lib/og';
-import { formatDate, ui, type Lang } from '../../i18n/ui';
+import { formatDate, tagLabel, ui, type Lang } from '../../i18n/ui';
 
 type Props =
   | { type: 'site'; lang: Lang }
@@ -45,7 +45,7 @@ export const GET: APIRoute<Props> = async ({ props }) => {
       title: d.title,
       description: d.description,
       meta: [formatDate(d.date, lang), `${minutes} ${ui[lang]['post.minRead']}`],
-      tags: d.tags,
+      tags: d.tags.map((tag) => tagLabel(tag, lang)),
     });
   }
   return new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png' } });
