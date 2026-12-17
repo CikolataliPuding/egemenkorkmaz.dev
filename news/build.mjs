@@ -293,12 +293,12 @@ const html = `<!doctype html>
 <meta property="og:description" content="Siber güvenlik, yapay zekâ ve teknoloji haberleri, saatte bir güncellenir.">
 <meta property="og:url" content="${SITE}/">
 <meta property="og:image" content="https://egemenkorkmaz.dev/og/default-tr.png">
-<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0b14" media="(prefers-color-scheme: dark)">
 <style>
-:root{--bg:#fafafa;--surface:#fff;--text:#18181b;--muted:#5b5b66;--border:#e4e4e7;--accent:#4f46e5;--accent-2:#9333ea;--soft:#f3f0ff;
+:root{--bg:#f7f5f0;--surface:#fffdf8;--text:#1b1824;--muted:#5f5a6b;--border:#e6e0d4;--accent:#8a6420;--accent-2:#b0823a;--soft:#f3ead8;
 --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,'Cascadia Code','JetBrains Mono',Consolas,monospace;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0a0a0f;--surface:#121219;--text:#e7e7ec;--muted:#9a9aa6;--border:#23232d;--accent:#818cf8;--accent-2:#c084fc;--soft:#1c1733;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0b14;--surface:#15121d;--text:#ece6d6;--muted:#9a93a6;--border:#262131;--accent:#d6b36e;--accent-2:#ecd7a6;--soft:#221c14;color-scheme:dark}}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -324,8 +324,8 @@ h1{font-size:clamp(28px,6vw,38px);line-height:1.15;letter-spacing:-.02em;margin:
 .item[hidden]{display:none}
 .meta{margin:0 0 4px;font-size:12px;color:var(--muted)}
 .cat{font-weight:600}
-.cat-security{color:#e11d48}.cat-ai{color:var(--accent-2)}.cat-tech{color:var(--accent)}.cat-papers{color:#0d9488}
-@media (prefers-color-scheme:dark){.cat-security{color:#fb7185}.cat-papers{color:#2dd4bf}}
+.cat-security{color:#c2334d}.cat-ai{color:#7457b3}.cat-tech{color:var(--accent)}.cat-papers{color:#0f766e}
+@media (prefers-color-scheme:dark){.cat-security{color:#f08a9b}.cat-ai{color:#b9a2e8}.cat-papers{color:#5fc9b8}}
 .en{border:1px solid var(--border);border-radius:4px;padding:0 4px;font-size:11px}
 .item h2{font-size:18px;line-height:1.35;margin:0;letter-spacing:-.01em}
 .item h2 a{text-decoration:none}

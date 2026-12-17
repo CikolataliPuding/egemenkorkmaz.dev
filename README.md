@@ -24,7 +24,7 @@ src/
 ├── views/                # sayfaların asıl içeriği (dilden bağımsız)
 ├── pages/                # TR yolları; pages/en/ altında EN karşılıkları
 ├── components/           # Header, Footer, CommandPalette (React), ...
-└── styles/global.css     # Twilight teması ve ortak stiller
+└── styles/global.css     # Gece teması (logodan) ve ortak stiller
 ```
 
 ## Yazı yayınlamak

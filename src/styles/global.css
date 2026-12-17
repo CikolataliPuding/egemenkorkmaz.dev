@@ -1,19 +1,19 @@
 /* ============================================================
-   Twilight teması: indigo → mor
+   Gece teması: logodaki "Gözcü"den türetildi. Mürekkep / kemik zemin, eski altın vurgu.
    ============================================================ */
 :root {
-  --bg: #fafafa;
-  --surface: #ffffff;
-  --text: #18181b;
-  --muted: #5b5b66;
-  --border: #e4e4e7;
-  --accent: #4f46e5;
-  --accent-2: #9333ea;
-  /* Logodaki gözbebeği (eski altın) */
+  --bg: #f7f5f0;
+  --surface: #fffdf8;
+  --text: #1b1824;
+  --muted: #5f5a6b;
+  --border: #e6e0d4;
+  --accent: #8a6420;
+  --accent-2: #b0823a;
+  /* Logodaki gözbebeği */
   --gold: #a0782c;
-  --soft: #f3f0ff;
-  --on-accent: #ffffff;
-  --shadow: 0 10px 40px -12px rgb(24 24 27 / 0.25);
+  --soft: #f3ead8;
+  --on-accent: #fffdf8;
+  --shadow: 0 10px 40px -12px rgb(27 24 36 / 0.22);
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
@@ -23,17 +23,17 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #0a0a0f;
-  --surface: #121219;
-  --text: #e7e7ec;
-  --muted: #9a9aa6;
-  --border: #23232d;
-  --accent: #818cf8;
-  --accent-2: #c084fc;
+  --bg: #0d0b14;
+  --surface: #15121d;
+  --text: #ece6d6;
+  --muted: #9a93a6;
+  --border: #262131;
+  --accent: #d6b36e;
+  --accent-2: #ecd7a6;
   --gold: #cfae6b;
-  --soft: #1c1733;
-  --on-accent: #0a0a0f;
-  --shadow: 0 10px 40px -12px rgb(0 0 0 / 0.7);
+  --soft: #221c14;
+  --on-accent: #0d0b14;
+  --shadow: 0 10px 40px -12px rgb(0 0 0 / 0.75);
   color-scheme: dark;
 }
 

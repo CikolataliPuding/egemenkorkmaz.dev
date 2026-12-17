@@ -8,12 +8,12 @@ const W = 1200;
 const H = 630;
 
 const C = {
-  bg: '#0a0a0f',
-  text: '#e7e7ec',
-  muted: '#9a9aa6',
-  border: '#23232d',
-  a: '#818cf8',
-  b: '#c084fc',
+  bg: '#0d0b14',
+  text: '#ece6d6',
+  muted: '#9a93a6',
+  border: '#262131',
+  a: '#d6b36e',
+  b: '#ecd7a6',
   gold: '#cfae6b',
 };
 
@@ -58,7 +58,7 @@ function Frame({ children }: { children: React.ReactNode }) {
         display: 'flex',
         flexDirection: 'column',
         background: C.bg,
-        backgroundImage: `radial-gradient(circle at 92% 0%, rgba(129,140,248,0.22), transparent 45%), radial-gradient(circle at 0% 100%, rgba(192,132,252,0.16), transparent 40%)`,
+        backgroundImage: `radial-gradient(circle at 92% 0%, rgba(214,179,110,0.16), transparent 45%), radial-gradient(circle at 0% 100%, rgba(120,90,160,0.14), transparent 40%)`,
         color: C.text,
         fontFamily: 'Inter, Inter Ext',
         position: 'relative',
@@ -163,7 +163,7 @@ function PostCardView(p: PostCard) {
               style={{
                 display: 'flex',
                 color: C.a,
-                background: 'rgba(129,140,248,0.12)',
+                background: 'rgba(214,179,110,0.12)',
                 padding: '6px 14px',
                 borderRadius: 8,
               }}
