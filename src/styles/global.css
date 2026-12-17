@@ -9,6 +9,8 @@
   --border: #e4e4e7;
   --accent: #4f46e5;
   --accent-2: #9333ea;
+  /* Logodaki gözbebeği (eski altın) */
+  --gold: #a0782c;
   --soft: #f3f0ff;
   --on-accent: #ffffff;
   --shadow: 0 10px 40px -12px rgb(24 24 27 / 0.25);
@@ -28,6 +30,7 @@
   --border: #23232d;
   --accent: #818cf8;
   --accent-2: #c084fc;
+  --gold: #cfae6b;
   --soft: #1c1733;
   --on-accent: #0a0a0f;
   --shadow: 0 10px 40px -12px rgb(0 0 0 / 0.7);

@@ -1,30 +1,39 @@
 ---
-// "Büyüteç e" logosu. Renkler temadan gelir (--accent → --accent-2).
+// "Gözcü" logosu: büyüteçli "e", ortası bir göz, gözbebeği bir anahtar deliği.
+// Çizgiler metin renginde (currentColor), gözbebeği --gold. 32 px altında anahtar deliği seçilemediği için
+// kalın çizgili sade çizim kullanılır.
 interface Props {
   size?: number;
   class?: string;
 }
 const { size = 20, class: className } = Astro.props;
-const id = `logo-${Math.random().toString(36).slice(2, 8)}`;
+const simple = size < 32;
 ---
 
-<svg
-  class={className}
-  width={size}
-  height={size}
-  viewBox="0 0 64 64"
-  aria-hidden="true"
-  xmlns="http://www.w3.org/2000/svg"
->
-  <defs>
-    <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="8" y1="8" x2="56" y2="56">
-      <stop offset="0" style="stop-color: var(--accent)"></stop>
-      <stop offset="1" style="stop-color: var(--accent-2)"></stop>
-    </linearGradient>
-  </defs>
-  <g fill="none" stroke={`url(#${id})`} stroke-linecap="round">
-    <path d="M47 30 A17 17 0 1 0 41.2 42.8" stroke-width="6.5"></path>
-    <path d="M14 30 H47" stroke-width="6.5"></path>
-    <path d="M45 46 L53 54" stroke-width="7.5"></path>
-  </g>
+<svg class={className} width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  {
+    simple ? (
+      <>
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M47.5 30 A17.5 17.5 0 1 0 42.4 42.4" stroke-width="5.6" />
+          <path d="M14.5 30 C21 21.5 39 21.5 45.5 30 C39 38.5 21 38.5 14.5 30 Z" stroke-width="4" />
+          <path d="M46 46 L54.5 54.5" stroke-width="6.4" />
+        </g>
+        <circle cx="30" cy="30" r="4.4" style="fill: var(--gold)" />
+      </>
+    ) : (
+      <>
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M47.1 30 A17.1 17.1 0 1 0 42.1 42.1" stroke-width="3.4" />
+          <path d="M14.6 30 C20.5 22.6 39.5 22.6 45.4 30 C39.5 37.4 20.5 37.4 14.6 30 Z" stroke-width="2.4" />
+          <path d="M45.8 45.8 L54.2 54.2" stroke-width="4" />
+          <circle cx="30" cy="30" r="5.6" stroke-width="1.6" />
+        </g>
+        <path
+          style="fill: var(--gold)"
+          d="M30 26.4 a2.2 2.2 0 0 1 1.25 4 l0.9 3.4 h-4.3 l0.9 -3.4 A2.2 2.2 0 0 1 30 26.4 Z"
+        />
+      </>
+    )
+  }
 </svg>

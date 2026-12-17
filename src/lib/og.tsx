@@ -14,6 +14,7 @@ const C = {
   border: '#23232d',
   a: '#818cf8',
   b: '#c084fc',
+  gold: '#cfae6b',
 };
 
 const fontDir = (pkg: string) => path.join(process.cwd(), 'node_modules', '@fontsource', pkg, 'files');
@@ -42,8 +43,9 @@ function fonts() {
   return list;
 }
 
+// "Gözcü" logosu (src/components/Logo.astro ile aynı çizim): açık renk çizgiler, altın anahtar deliği
 const logo = (size: number) => {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="8" y1="8" x2="56" y2="56"><stop offset="0" stop-color="${C.a}"/><stop offset="1" stop-color="${C.b}"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-linecap="round"><path d="M47 30 A17 17 0 1 0 41.2 42.8" stroke-width="6.5"/><path d="M14 30 H47" stroke-width="6.5"/><path d="M45 46 L53 54" stroke-width="7.5"/></g></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g fill="none" stroke="${C.text}" stroke-linecap="round" stroke-linejoin="round"><path d="M47.1 30 A17.1 17.1 0 1 0 42.1 42.1" stroke-width="3.4"/><path d="M14.6 30 C20.5 22.6 39.5 22.6 45.4 30 C39.5 37.4 20.5 37.4 14.6 30 Z" stroke-width="2.4"/><path d="M45.8 45.8 L54.2 54.2" stroke-width="4"/><circle cx="30" cy="30" r="5.6" stroke-width="1.6"/></g><path fill="${C.gold}" d="M30 26.4 a2.2 2.2 0 0 1 1.25 4 l0.9 3.4 h-4.3 l0.9 -3.4 A2.2 2.2 0 0 1 30 26.4 Z"/></svg>`;
   return <img src={`data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`} width={size} height={size} />;
 };
 
