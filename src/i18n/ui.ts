@@ -156,6 +156,8 @@ const TAG_TR: Record<string, string> = {
   'fine-tuning': 'ince ayar',
   'threat intel': 'tehdit istihbaratı',
   AI: 'yapay zekâ',
+  ai: 'yapay zekâ',
+  'ai-safety': 'yapay zekâ güvenliği',
 };
 
 export const tagLabel = (tag: string, lang: Lang) => (lang === 'tr' ? (TAG_TR[tag] ?? tag) : tag);
