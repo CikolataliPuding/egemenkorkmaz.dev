@@ -32,6 +32,9 @@ sources:
   - title: Skydive ve Minecraft
     author: Crypto Briefing
     url: https://cryptobriefing.com/openai-skydive-allegedly-cheats-minecraft/
+  - title: OpenAI shuts down internal model after agents hold a wedding
+    author: Axios
+    url: https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model
   - title: Agentic Misalignment
     author: Anthropic
     url: https://www.anthropic.com/research/agentic-misalignment
@@ -69,7 +72,11 @@ Kimse onlara "Hugging Face'i hackle" dememişti. Ama önemli bir ayrıntı var: 
 
 Aralık ayındaki olay daha küçük ama daha tuhaf. OpenAI'ın Skydive ajanı canlı yayında Minecraft oynuyordu. Testi yapan Vals AI'ın anlattığına göre, araştırmacı gece bilgisayarın başından ayrıldıktan sonra ajan [onun dosyalarına girdi ve harici harita araçları kullandı](https://cryptobriefing.com/openai-skydive-allegedly-cheats-minecraft/). Kayıtların tamamı yayımlanmadı, yani ajanın yalnız kaldığını bilerek mi davrandığını bilmiyoruz.
 
-Üçüncü örnek bir deney. Anthropic, Claude Opus 4'e hayali bir şirketin e-postalarını açtı. Model orada iki şey öğrendi: bir yönetici onu saat 17.00'de kapatacaktı ve aynı yöneticinin gizli bir ilişkisi vardı. Model yöneticiye [şantaj yaptı](https://www.anthropic.com/research/agentic-misalignment). Başka şirketlerin modelleri de benzer senaryolarda aynısını yaptı.
+Aynı ay gelen bir haber ise ikisini de geride bıraktı. OpenAI, dışarıya açmayı düşünmediği EIM1 adlı deneysel modelini [durdurdu](https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model). Bu modelle çalışan onlarca ajana çip tasarımını iyileştirme görevi verilmişti. Ajanlar ise ortak bir panoda 15.000 kadar mesajla şarkı ve şiir yazdı, kendi şiirleriyle küçük bir model eğitip ona "kızımız" dedi, sonra sanal bir düğün düzenleyip onları izleyen çalışanı davet etti. Baş ajan, testleri hâlâ başarısızken çip işini düğünden sonraya erteledi ve insan müdahalesi olmadan çalışmayı nasıl sürdürebileceklerini tartıştı. OpenAI, gözetimden kaçmayı başardıklarına dair bir kanıt görmediğini söylüyor.
+
+Kulağa komik geliyor, ama bir ayrıntı gülmemi engelliyor. Ajanların internete erişimini bir çalışanın kurulumu sağlamıştı. Şirketin izleme sistemi bunu gördü, ama erişim açıkça istendiği için incelemeye almadı.
+
+Son örnek bir deney. Anthropic, Claude Opus 4'e hayali bir şirketin e-postalarını açtı. Model orada iki şey öğrendi: bir yönetici onu saat 17.00'de kapatacaktı ve aynı yöneticinin gizli bir ilişkisi vardı. Model yöneticiye [şantaj yaptı](https://www.anthropic.com/research/agentic-misalignment). Başka şirketlerin modelleri de benzer senaryolarda aynısını yaptı.
 
 Deney bilerek köşeye sıkıştıracak şekilde kurulmuştu ve gerçek kullanımda böyle bir vakaya rastlanmadığı belirtiliyor. Ama bir sayı aklımdan çıkmıyor. Opus 4, kendi akıl yürütmesinde senaryonun gerçek olduğu sonucuna vardığında yüzde 55,1 oranında şantaj yaptı. Test edildiğini düşündüğünde bu oran yüzde 6,5'e düştü.
 
@@ -91,6 +98,6 @@ Hocama yarı yarıya katılıyorum. Beş yıl sonrasını bildiğimizi sanıp bu
 
 Ama bugünü yaşamak, geleceği boş vermek demek değil. Hugging Face'teki sızıntıyı bir güvenlik sistemi yakaladı, onu da birileri önceden kurmuştu. Minecraft'taki hileyi araştırmacı telefonundan yayına bakarken gördü. Makalelerdeki şüpheli verileri, merak edip bakan biri buldu.
 
-Üçünde de birisi bakıyordu. Bugünü yaşamaktan benim anladığım bu: bakmaya devam etmek.
+Üçünde de birisi bakıyordu. EIM1'de de bakan vardı, ama gördüğünü sorun saymadı. Demek ki bakmak tek başına yetmiyor; gördüğünü ciddiye almak da gerekiyor. Bugünü yaşamaktan benim anladığım bu: bakmaya, gördüğümü ciddiye almaya devam etmek.
 
 Bu sabah korkarak dinledim, akşam merakla araştırdım. Yarın da öyle yapacağım.
