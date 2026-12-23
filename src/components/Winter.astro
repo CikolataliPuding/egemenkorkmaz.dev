@@ -1,5 +1,6 @@
 ---
 // Kış teması: aralık–şubat arasında içeriğin ARKASINDA hafif kar yağar.
+// Taneler ekranın altında (sayfa sonunda footer'ın üstünde) birikir; birikinti sayfalar arasında korunur.
 // Hareketi azaltma tercihi açıksa hiç başlamaz; alt bilgideki düğmeyle kapatılır ve tercih hatırlanır.
 ---
 
@@ -13,6 +14,27 @@
     height: 100%;
     z-index: -1;
     pointer-events: none;
+  }
+  /* Yüksekliği 0 olan yapışkan şerit: ekranın altında sabit kalır, sona gelince footer'ın üstüne oturur */
+  .snowpile {
+    position: sticky;
+    bottom: 0;
+    height: 0;
+    z-index: 20;
+    pointer-events: none;
+  }
+  .snowpile canvas {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 64px;
+  }
+  @media print {
+    #snow,
+    .snowpile {
+      display: none;
+    }
   }
 </style>
 
@@ -46,6 +68,73 @@
 
   const canvas = () => document.querySelector<HTMLCanvasElement>('#snow');
 
+  // ---- Birikinti: her sütunun yüksekliği (h) ve çıkabileceği en fazla yükseklik (cap, tepecikli)
+  const STEP = 4;
+  const PILE_H = 64;
+  let h = new Float32Array(0);
+  let cap = new Float32Array(0);
+  let dirty = true;
+  let drawnTheme: string | undefined;
+  const seed = Array.from({ length: 4 }, () => Math.random() * Math.PI * 2);
+  const pile = () => document.querySelector<HTMLElement>('.snowpile');
+
+  function buildPile() {
+    const n = Math.ceil(W / STEP) + 1;
+    const max = W < 640 ? 26 : 46;
+    // Yeniden boyutlanınca doluluk oranı korunur; ilk açılışta ince bir tabaka hazır olur
+    const sum = (a: Float32Array) => a.reduce((x, y) => x + y, 0);
+    const fill = h.length ? sum(h) / sum(cap) : 0.5;
+    cap = Float32Array.from({ length: n }, (_, i) => {
+      const x = i * STEP;
+      const hills =
+        Math.sin(x / 150 + seed[0]) * 0.42 + Math.sin(x / 67 + seed[1]) * 0.3 + Math.sin(x / 29 + seed[2]) * 0.1 + Math.sin(x / 290 + seed[3]) * 0.18;
+      return max * (0.55 + 0.45 * hills);
+    });
+    h = cap.map((c) => c * fill);
+    dirty = true;
+  }
+
+  /** Düşen tane bulunduğu yere küçük, yumuşak bir tümsek ekler */
+  function land(x: number, r: number) {
+    const at = Math.round(x / STEP);
+    for (let k = -5; k <= 5; k++) {
+      const i = at + k;
+      if (i < 0 || i >= h.length) continue;
+      h[i] = Math.min(cap[i], h[i] + r * 1.8 * Math.exp((-k * k) / 8));
+    }
+    dirty = true;
+  }
+
+  function drawPile() {
+    const theme = document.documentElement.dataset.theme;
+    if (!dirty && theme === drawnTheme) return;
+    const ctx = pile()?.querySelector('canvas')?.getContext('2d');
+    if (!ctx) return;
+    dirty = false;
+    drawnTheme = theme;
+    ctx.clearRect(0, 0, W, PILE_H);
+    ctx.beginPath();
+    ctx.moveTo(0, PILE_H - h[0]);
+    for (let i = 1; i < h.length; i++) {
+      // Komşu sütunların ortasından geçen eğri: köşesiz bir yüzey
+      const x = (i - 1) * STEP;
+      ctx.quadraticCurveTo(x, PILE_H - h[i - 1], x + STEP / 2, PILE_H - (h[i - 1] + h[i]) / 2);
+    }
+    ctx.lineTo(W, PILE_H - h[h.length - 1]);
+    ctx.lineTo(W, PILE_H);
+    ctx.lineTo(0, PILE_H);
+    ctx.closePath();
+    const g = ctx.createLinearGradient(0, PILE_H - 40, 0, PILE_H);
+    const dark = theme === 'dark';
+    g.addColorStop(0, dark ? '#f1f4ff' : '#ffffff');
+    g.addColorStop(1, dark ? '#c6cfeb' : '#dfe6f4');
+    ctx.fillStyle = g;
+    ctx.shadowColor = dark ? 'rgb(190 205 255 / 0.35)' : 'rgb(90 105 145 / 0.45)';
+    ctx.shadowBlur = dark ? 8 : 4;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
   function resize() {
     const c = canvas();
     if (!c) return;
@@ -56,6 +145,13 @@
     c.width = W * dpr;
     c.height = H * dpr;
     c.getContext('2d')?.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const pc = pile()?.querySelector('canvas');
+    if (pc) {
+      pc.width = W * dpr;
+      pc.height = PILE_H * dpr;
+      pc.getContext('2d')?.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildPile();
+    }
     const n = Math.min(70, Math.round((W * H) / 16000));
     flakes = Array.from({ length: n }, () => ({
       x: Math.random() * W,
@@ -76,17 +172,24 @@
     if (!ctx) return;
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = document.documentElement.dataset.theme === 'dark' ? '#dfe6ff' : '#9aa6c4';
+    const ground = pile()?.getBoundingClientRect().bottom ?? H;
     for (const f of flakes) {
       f.y += f.v * dt;
-      if (f.y > H + 4) {
+      const x = f.x + Math.sin(now / 1800 + f.phase) * f.sway;
+      const surface = ground - (h[Math.min(h.length - 1, Math.max(0, Math.round(x / STEP)))] ?? 0);
+      if (f.y >= surface) {
+        // Kaydırma yüzünden yüzeyin altında kalan taneler sayılmaz
+        if (f.y - surface < 12) land(x, f.r);
         f.y = -4;
         f.x = Math.random() * W;
+        continue;
       }
       ctx.globalAlpha = 0.25 + f.r * 0.15;
       ctx.beginPath();
-      ctx.arc(f.x + Math.sin(now / 1800 + f.phase) * f.sway, f.y, f.r, 0, Math.PI * 2);
+      ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
       ctx.fill();
     }
+    drawPile();
   }
 
   function sync() {
@@ -100,9 +203,11 @@
     }
     if (run && !document.hidden) {
       if (!flakes.length || sized !== canvas()) resize();
+      dirty = true;
       last = performance.now();
       raf = requestAnimationFrame(frame);
     } else if (!run) {
+      pile()?.querySelector('canvas')?.getContext('2d')?.clearRect(0, 0, W, PILE_H);
       canvas()?.getContext('2d')?.clearRect(0, 0, W, H);
     }
   }
