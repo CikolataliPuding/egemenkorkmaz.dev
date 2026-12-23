@@ -11,6 +11,8 @@ export interface Ground {
   /** Dağılan toptan kar geri bırak */
   drop(x: number, r: number): void;
   active(): boolean;
+  /** Üç top tamamlandığında */
+  onSnowman?(x: number, top: number): void;
 }
 
 interface Ball {
@@ -194,6 +196,7 @@ export function createSnowballs(g: Ground, onHint: (x: number) => void) {
       under.push(...s);
       layout(under);
       dress(under, true);
+      if (under.length === 3) g.onSnowman?.(under[0].x, under[2].y + under[2].r * 3.4);
       if (gap > 2) s.forEach((q) => q.el.animate([{ translate: `0 ${-gap}px` }, { translate: '0 0' }], { duration: Math.min(320, 90 + gap * 1.2), easing: 'cubic-bezier(.5,0,.9,.6)' }));
     } else {
       // Yerde başka bir topun içine girmesin

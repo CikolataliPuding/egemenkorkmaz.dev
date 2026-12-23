@@ -28,3 +28,6 @@ pnpm-debug.log*
 
 # wrangler
 .wrangler/
+
+# CTF cevapları ve üretici betik (repo herkese açık, cevaplar burada kalır)
+.ctf/

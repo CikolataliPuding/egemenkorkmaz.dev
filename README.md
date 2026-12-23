@@ -95,6 +95,11 @@ Projeye tıklanınca açılan kartın maddeleri `projects.json`'daki `points` al
 repolar dahil) özet, tıklandığı an GitHub'daki README'den çıkarılır: ilk paragraf + özellik listesi (`src/lib/readme.ts`).
 Yani yeni bir projede yalnızca iyi bir README yazmak yeterli: kısa bir giriş paragrafı ve "Özellikler" başlıklı bir liste.
 
+## CTF
+
+`/ctf/` sayfasında siteye saklanmış 20 bayrak var. Repo herkese açık olduğu için burada yalnızca hash'ler ve bulmaca
+malzemeleri durur (`src/data/ctf.json`, `public/ctf/`). Zor soruların cevaplarını ve çözümlerini issue ya da PR'a yazma.
+
 ## GitHub repoları
 
 Projeler sayfasında elle yazılan projeler (`src/content/projects.json`) ile GitHub'daki diğer public repolar

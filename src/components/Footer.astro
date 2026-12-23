@@ -16,6 +16,7 @@ const t = useTranslations(lang);
       <a href={SITE.github} rel="me noopener" target="_blank">github</a>
       <a href={SITE.linkedin} rel="me noopener" target="_blank">linkedin</a>
       <a href="https://haber.egemenkorkmaz.dev/">{t('nav.news')}</a>
+      <a href={localizePath(lang, '/ctf/')}>ctf</a>
       <a href={localizePath(lang, '/rss.xml')}>{t('footer.rss')}</a>
       <button type="button" data-snow-toggle hidden aria-pressed="true">❄ {t('footer.snow')}</button>
     </nav>

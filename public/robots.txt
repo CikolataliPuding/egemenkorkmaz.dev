@@ -1,3 +1,4 @@
+# EK{robotlar_okur_insanlar_da}
 User-agent: *
 Allow: /
 

@@ -43,6 +43,8 @@ const csp = [
   'upgrade-insecure-requests',
 ].join('; ');
 
+const ctf = JSON.parse(await readFile(path.resolve('src/data/ctf.json'), 'utf8'));
+
 const headers = `/*
   Content-Security-Policy: ${csp}
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
@@ -51,6 +53,12 @@ const headers = `/*
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
+
+/ctf/*
+  X-Flag: ${ctf.m.header}
+
+/en/ctf/*
+  X-Flag: ${ctf.m.header}
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable

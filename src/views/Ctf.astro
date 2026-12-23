@@ -1,0 +1,366 @@
+---
+import Base from '../layouts/Base.astro';
+import { challenges, gen, LEVELS, POINTS, total } from '../data/ctf';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = lang === 'tr';
+const T = tr
+  ? {
+      title: 'Büyüteci al', desc: 'Bu siteye saklanmış 20 bayrak. İlki bedava, sonuncular hafta sonunu alabilir.',
+      how: 'Her bayrak EK{...} biçimindedir. Bulduğunu aşağıya yaz, hangi soruya ait olduğunu sayfa kendisi anlar. İlerlemen yalnızca bu tarayıcıda durur.',
+      rule: 'Kural: Her şey bu sayfada, indirilen dosyalarda ya da herkese açık kodda. Siteye saldırmana, tarama ya da deneme-yanılma isteği göndermene gerek yok, lütfen yapma.',
+      ph: 'EK{...}', send: 'gönder', label: 'Bayrak', hint: 'ipucu', done: 'çözüldü', points: 'puan', ok: 'Doğru', dup: 'Bunu zaten bulmuştun.', no: 'Bu bir bayrak değil. Büyük küçük harfe dikkat et.', reset: 'ilerlememi sil', sure: 'Bütün bayrakların silinsin mi?', final: 'Hepsi bu kadar', dl: 'indir',
+    }
+  : {
+      title: 'Take the magnifier', desc: '20 flags hidden around this site. The first is free, the last ones may take your weekend.',
+      how: 'Every flag looks like EK{...}. Type what you find below and the page works out which challenge it belongs to. Your progress stays in this browser only.',
+      rule: 'Rule: Everything is on this page, in the downloads or in the public code. You never need to attack the site, scan it or send brute-force requests, so please don\'t.',
+      ph: 'EK{...}', send: 'submit', label: 'Flag', hint: 'hint', done: 'solved', points: 'points', ok: 'Correct', dup: 'You already found that one.', no: 'That is not a flag. Check upper and lower case.', reset: 'clear my progress', sure: 'Clear all your flags?', final: 'That was all of them', dl: 'download',
+    };
+const comment = `<!-- ${gen.m.source} -->`;
+---
+
+<Base title={`CTF: ${T.title}`} description={T.desc}>
+  <Fragment set:html={comment} />
+  <div class="page-head">
+    <h1>{T.title}</h1>
+    <p>{T.desc}</p>
+  </div>
+  <p class="how">{T.how}</p>
+  <p class="rule">{T.rule}</p>
+
+  <form
+    class="ctf-form"
+    data-hashes={JSON.stringify(gen.hashes)}
+    data-order={JSON.stringify(gen.order)}
+    data-points={JSON.stringify(Object.fromEntries(challenges.map((c) => [c.id, POINTS[c.level]])))}
+    data-titles={JSON.stringify(Object.fromEntries(challenges.map((c) => [c.id, c.title[lang]])))}
+    data-final={JSON.stringify(gen.final)}
+    data-ok={T.ok}
+    data-dup={T.dup}
+    data-no={T.no}
+    data-sure={T.sure}
+    data-lang={lang}
+  >
+    <div class="score mono"><strong data-count>0</strong>/20 · <span data-score>0</span>/{total} {T.points}</div>
+    <div class="bar"><span data-bar></span></div>
+    <div class="row">
+      <input class="mono" name="flag" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder={T.ph} aria-label={T.label} maxlength="120" />
+      <button type="submit">{T.send}</button>
+    </div>
+    <p class="msg" role="status" data-msg></p>
+  </form>
+
+  <section class="final" data-final-box hidden>
+    <h2>{T.final}</h2>
+    <p data-final-text></p>
+  </section>
+
+  {
+    LEVELS.map((lv, i) => (
+      <section>
+        <h2 class="eyebrow">
+          {lv[lang]} · {POINTS[i]} {T.points}
+        </h2>
+        <ol class="list">
+          {challenges
+            .filter((c) => c.level === i)
+            .map((c) => (
+              <li class="ch" data-id={c.id}>
+                <h3>
+                  {c.title[lang]} <span class="ok mono">✓ {T.done}</span>
+                </h3>
+                <p>{c.text[lang]}</p>
+                {c.code && <pre tabindex="0">{c.code}</pre>}
+                {c.files?.map((f) => (
+                  <div class="file">
+                    {f.endsWith('.png') && <img src={`/ctf/${f}`} alt={f} loading="lazy" />}
+                    {f.endsWith('.wav') && <audio controls preload="none" src={`/ctf/${f}`} />}
+                    <a class="mono" href={`/ctf/${f}`} download data-astro-reload>
+                      ↓ {f}
+                    </a>
+                  </div>
+                ))}
+                <details>
+                  <summary class="mono">{T.hint}</summary>
+                  <p>{c.hint[lang]}</p>
+                </details>
+              </li>
+            ))}
+        </ol>
+      </section>
+    ))
+  }
+  <p class="end"><button type="button" class="mono" data-reset>{T.reset}</button></p>
+</Base>
+
+<style>
+  .how,
+  .rule {
+    margin: 0 0 12px;
+  }
+  .rule {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .ctf-form {
+    position: sticky;
+    top: 64px;
+    z-index: 10;
+    margin: 24px 0;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .score {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .score strong {
+    color: var(--accent);
+    font-size: 16px;
+  }
+  .bar {
+    height: 4px;
+    margin: 8px 0 12px;
+    border-radius: 2px;
+    background: var(--border);
+    overflow: hidden;
+  }
+  .bar span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.4s;
+  }
+  .row {
+    display: flex;
+    gap: 8px;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    font-size: 16px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .row button {
+    padding: 9px 16px;
+    font: 500 14px var(--font-sans);
+    color: var(--on-accent);
+    background: var(--accent);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .msg {
+    margin: 8px 0 0;
+    font-size: 14px;
+  }
+  .msg:empty {
+    display: none;
+  }
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .ch {
+    min-width: 0;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .ch h3 {
+    margin: 0 0 4px;
+    font-size: 17px;
+  }
+  .ch p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .ok {
+    display: none;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--accent);
+    margin-left: 6px;
+  }
+  .ch[data-solved] {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  }
+  .ch[data-solved] .ok {
+    display: inline;
+  }
+  pre {
+    margin: 12px 0 0;
+    padding: 12px;
+    font: 13px/1.6 var(--font-mono);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 260px;
+    overflow: auto;
+  }
+  .file {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 13px;
+  }
+  .file img {
+    max-width: min(100%, 240px);
+    border-radius: 8px;
+  }
+  .file audio {
+    max-width: 100%;
+  }
+  .file a {
+    color: var(--accent);
+  }
+  details {
+    margin-top: 12px;
+  }
+  summary {
+    width: fit-content;
+    font-size: 12px;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  details p {
+    margin-top: 6px;
+  }
+  .final {
+    padding: 20px;
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    background: var(--soft);
+  }
+  .final h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+  }
+  .final p {
+    margin: 0;
+    white-space: pre-line;
+  }
+  .end {
+    margin-top: 32px;
+  }
+  .end button {
+    font-size: 12px;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>
+
+<script>
+  import gen from '../data/ctf-console.json';
+
+  const KEY = 'ctf';
+  const enc = new TextEncoder();
+  const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+  const sha = (s: string) => crypto.subtle.digest('SHA-256', enc.encode(s));
+  const bytes = (b64: string) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+
+  // Bulunan bayraklar düz metin saklanır: final mesajının anahtarı onlardan türetilir
+  let memory: Record<string, string> = {};
+  const read = (): Record<string, string> => {
+    try {
+      memory = JSON.parse(localStorage.getItem(KEY) ?? '{}') ?? {};
+    } catch {}
+    return memory;
+  };
+  const write = (v: Record<string, string>) => {
+    memory = v;
+    try {
+      localStorage.setItem(KEY, JSON.stringify(v));
+    } catch {}
+  };
+
+  document.addEventListener('astro:page-load', async () => {
+    const form = document.querySelector<HTMLFormElement>('.ctf-form');
+    if (!form) return;
+    console.log(`%c${gen.console}`, 'font-size:16px;color:#cfae6b');
+    const d = form.dataset;
+    const hashes: Record<string, string> = JSON.parse(d.hashes!);
+    const order: string[] = JSON.parse(d.order!);
+    const points: Record<string, number> = JSON.parse(d.points!);
+    const titles: Record<string, string> = JSON.parse(d.titles!);
+    const msg = form.querySelector<HTMLElement>('[data-msg]')!;
+    const check = async (flag: string) => {
+      for (const id of order) if (hex(await sha(`ek-ctf:${id}:${flag}`)) === hashes[id]) return id;
+      return null;
+    };
+
+    async function render() {
+      const found = read();
+      const ids = order.filter((id) => found[id]);
+      form!.querySelector('[data-count]')!.textContent = String(ids.length);
+      form!.querySelector('[data-score]')!.textContent = String(ids.reduce((n, id) => n + points[id], 0));
+      form!.querySelector<HTMLElement>('[data-bar]')!.style.transform = `scaleX(${ids.length / order.length})`;
+      document.querySelectorAll<HTMLElement>('.ch').forEach((el) => el.toggleAttribute('data-solved', Boolean(found[el.dataset.id!])));
+      const box = document.querySelector<HTMLElement>('[data-final-box]')!;
+      box.hidden = true;
+      if (ids.length < order.length) return;
+      try {
+        const f = JSON.parse(d.final!);
+        const key = await crypto.subtle.importKey('raw', await sha('ek-ctf-final:' + order.map((id) => found[id]).join('|')), 'AES-GCM', false, ['decrypt']);
+        const text = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(f.iv) }, key, bytes(f.data)));
+        box.querySelector('[data-final-text]')!.textContent = JSON.parse(text)[d.lang!];
+        box.hidden = false;
+      } catch {}
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = form.elements.namedItem('flag') as HTMLInputElement;
+      const flag = input.value.trim();
+      if (!flag) return;
+      const id = await check(flag);
+      if (!id) {
+        msg.textContent = d.no!;
+        return;
+      }
+      const found = read();
+      if (found[id]) msg.textContent = d.dup!;
+      else {
+        write({ ...found, [id]: flag });
+        msg.textContent = `${d.ok}: ${titles[id]} (+${points[id]})`;
+      }
+      input.value = '';
+      await render();
+      if (Object.keys(read()).length === order.length) document.querySelector('[data-final-box]')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    });
+    document.querySelector('[data-reset]')?.addEventListener('click', () => {
+      if (!confirm(d.sure)) return;
+      write({});
+      msg.textContent = '';
+      render();
+    });
+    render();
+  });
+</script>

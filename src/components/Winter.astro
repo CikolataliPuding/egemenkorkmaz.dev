@@ -112,6 +112,18 @@
     box-shadow: var(--shadow);
     animation: snow-hint 5s ease both;
   }
+  .snow-say {
+    position: absolute;
+    z-index: 9;
+    padding: 8px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--accent);
+    font: 14px var(--font-mono);
+    pointer-events: auto;
+    user-select: all;
+  }
   @keyframes snow-hint {
     0%,
     100% {
@@ -132,9 +144,12 @@
 
 <script>
   import { createSnowballs } from '../lib/snowballs';
+  import ctf from '../data/ctf-console.json';
 
   const month = new Date().getMonth();
-  const season = month === 11 || month <= 1;
+  // CTF sayfasında her mevsim kar yağar: sorulardan biri kardan adam
+  const onCtf = () => /\/ctf\/?$/.test(location.pathname);
+  const inSeason = () => month === 11 || month <= 1 || onCtf();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const KEY = 'snow';
   const isOn = () => {
@@ -213,7 +228,7 @@
     return got;
   }
 
-  const running = () => season && !reduced.matches && isOn();
+  const running = () => inSeason() && !reduced.matches && isOn();
   const heightAt = (x: number) => h[Math.min(h.length - 1, Math.max(0, Math.round(x / STEP)))] ?? 0;
   let hinted = false;
   const balls = createSnowballs(
@@ -226,6 +241,17 @@
         for (let k = -3; k <= 3; k++) land(x + k * 10, r * 0.25);
       },
       active: running,
+      onSnowman: (x, top) => {
+        if (!onCtf()) return;
+        document.querySelector('.snow-say')?.remove();
+        const say = document.createElement('div');
+        say.className = 'snow-say';
+        say.textContent = atob(ctf.snowman);
+        pile()?.append(say);
+        say.style.bottom = `${top}px`;
+        say.style.left = `${Math.max(8, Math.min(W - say.offsetWidth - 8, x - say.offsetWidth / 2))}px`;
+        setTimeout(() => say.remove(), 20000);
+      },
     },
     (x) => {
       // İpucu: kara ilk kez gelindiğinde bir defa
@@ -341,7 +367,7 @@
     pile()?.toggleAttribute('data-off', !run);
     const btn = document.querySelector<HTMLButtonElement>('[data-snow-toggle]');
     if (btn) {
-      btn.hidden = !season || reduced.matches;
+      btn.hidden = !inSeason() || reduced.matches;
       btn.setAttribute('aria-pressed', String(isOn()));
     }
     if (run && !document.hidden) {
@@ -355,10 +381,13 @@
     }
   }
 
-  document.addEventListener('astro:page-load', sync);
+  document.addEventListener('astro:page-load', () => {
+    document.querySelector('.snow-say')?.remove();
+    sync();
+  });
   document.addEventListener('visibilitychange', sync);
   reduced.addEventListener('change', sync);
-  addEventListener('resize', () => season && flakes.length && resize());
+  addEventListener('resize', () => inSeason() && flakes.length && resize());
   document.addEventListener('click', (e) => {
     if (!(e.target as HTMLElement).closest?.('[data-snow-toggle]')) return;
     try {
