@@ -37,4 +37,3 @@ One of the smallest models beat all the others. DeBERTa started well at 96%, but
 
 - I checked the quantized models on only 45 examples. MiniLM made no mistakes there, but claiming "100%" from so few examples would be wrong.
 - The 10 ms limit holds for the model itself. The total time including the web service is longer.
-- I have no measurement showing that the fake server really keeps attackers busy for longer.

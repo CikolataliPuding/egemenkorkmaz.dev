@@ -37,4 +37,3 @@ En küçük modellerden biri hepsini geçti. DeBERTa ise %96 ile iyi başladı, 
 
 - Küçültülmüş modellerin doğruluğunu yalnızca 45 örnekle kontrol ettim. MiniLM orada hatasız çıktı ama bu kadar az örnekle "%100" demek doğru olmaz.
 - 10 ms sınırı modelin kendisi için tutuyor. Web servisiyle birlikte toplam süre daha uzun.
-- Sahte sunucunun saldırganı gerçekten daha uzun oyaladığını gösteren bir ölçümüm yok.

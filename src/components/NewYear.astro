@@ -1,0 +1,260 @@
+---
+// Yılbaşı: ziyaretçinin kendi saatine göre son 10 saniyede geri sayım, gece yarısı havai fişek ve kutlama.
+// 1 Ocak'ta gelen ziyaretçi kutlamayı bir kez görür. Denemek için adresin sonuna ?yilbasi ekle.
+// Hareket azaltma tercihi açıksa ya da "kar" düğmesi kapalıysa yalnızca yazı görünür.
+---
+
+<div id="newyear" transition:persist="newyear"><canvas aria-hidden="true"></canvas><p class="ny-say" role="status"></p></div>
+
+<style is:global>
+  #newyear canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .ny-say {
+    position: fixed;
+    top: 84px;
+    left: 50%;
+    z-index: 40;
+    margin: 0;
+    padding: 10px 20px;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font: 500 15px var(--font-mono);
+    white-space: nowrap;
+    box-shadow: var(--shadow);
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -8px);
+    transition:
+      opacity 0.4s,
+      transform 0.4s;
+  }
+  .ny-say[data-on] {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  /* Telefonda üst menü iki satır */
+  @media (max-width: 640px) {
+    .ny-say {
+      top: 104px;
+    }
+  }
+  @media print {
+    #newyear {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const SEEN = 'newyear';
+  const COUNT = 10; // sn
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const read = (k: string) => {
+    try {
+      return localStorage.getItem(k);
+    } catch {
+      return null;
+    }
+  };
+  const calm = () => reduced.matches || read('snow') === 'off';
+  const root = () => document.querySelector<HTMLElement>('#newyear');
+
+  let timer = 0;
+  let hide = 0;
+  let busy = false; // geri sayım ya da kutlama sürüyor
+  let shown = 0; // depolama kapalıysa da aynı oturumda tekrarlanmasın
+
+  function say(text: string, live = true) {
+    const p = root()?.querySelector<HTMLElement>('.ny-say');
+    if (!p) return;
+    // Geri sayımı ekran okuyucu her saniye okumasın
+    p.setAttribute('aria-live', live ? 'polite' : 'off');
+    p.textContent = text;
+    p.toggleAttribute('data-on', true);
+  }
+
+  // ---- Havai fişek
+  interface Spark {
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    life: number;
+    max: number;
+    color: string;
+    r: number;
+    rocket?: boolean;
+  }
+  const DARK = ['#cfae6b', '#ecd7a6', '#c3a6ff', '#7fd6d0', '#f0a3b8', '#9db8ff'];
+  const LIGHT = ['#8a6420', '#b07d1f', '#6d4bb8', '#1f7f79', '#b3425f', '#3a56b0'];
+  let sparks: Spark[] = [];
+
+  function burst(x: number, y: number, scale: number) {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const colors = dark ? DARK : LIGHT;
+    const add = (vx: number, vy: number, color: string, max: number, r = 1.8) => sparks.push({ x, y, vx, vy, life: 0, max, color, r });
+    if (Math.random() < 0.3) {
+      // Gözcü: logodaki halka ve altın gözbebeği
+      for (let i = 0; i < 48; i++) {
+        const a = (i / 48) * Math.PI * 2;
+        add(Math.cos(a) * 190 * scale, Math.sin(a) * 190 * scale, dark ? '#f1ead9' : '#2a2536', 1.7);
+      }
+      for (let i = 0; i < 18; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const v = Math.random() * 45 * scale;
+        add(Math.cos(a) * v, Math.sin(a) * v, colors[0], 2, 2.4);
+      }
+      return;
+    }
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    for (let i = 0; i < 70; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const v = (60 + Math.sqrt(Math.random()) * 190) * scale;
+      add(Math.cos(a) * v, Math.sin(a) * v, i % 6 ? color : colors[1], 1.2 + Math.random() * 0.9);
+    }
+  }
+
+  function fireworks(seconds: number) {
+    const c = root()?.querySelector('canvas');
+    const ctx = c?.getContext('2d');
+    if (!c || !ctx) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    let W = 0;
+    let H = 0;
+    const size = () => {
+      W = innerWidth;
+      H = innerHeight;
+      c.width = W * dpr;
+      c.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    size();
+    addEventListener('resize', size);
+    let last = performance.now();
+    let age = 0;
+    let next = 0;
+    const frame = (now: number) => {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      age += dt;
+      if (calm()) age = Infinity;
+      if (age < seconds && age >= next) {
+        next = age + 0.45 + Math.random() * 0.6;
+        const rise = 0.55 + Math.random() * 0.3; // ekranın ne kadarına çıkacak
+        const max = 1.1;
+        // v0 = 2h/t: roket tepe noktasında durup patlar
+        sparks.push({ x: W * (0.1 + Math.random() * 0.8), y: H, vx: 0, vy: (-2 * H * rise) / max, life: 0, max, color: '', r: 2, rocket: true });
+      }
+      ctx.clearRect(0, 0, W, H);
+      const scale = Math.min(1, W / 900 + 0.25);
+      const keep: Spark[] = [];
+      for (const s of sparks) {
+        s.life += dt;
+        if (s.life >= s.max) {
+          if (s.rocket) burst(s.x, s.y, scale);
+          continue;
+        }
+        if (s.rocket) s.vy -= (s.vy / (s.max - s.life + dt)) * dt;
+        else {
+          const drag = Math.exp(-1.6 * dt);
+          s.vx *= drag;
+          s.vy = s.vy * drag + 70 * dt;
+        }
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        keep.push(s);
+      }
+      // burst() yeni kıvılcımları eski dizinin sonuna ekledi; for..of onları da gezdi
+      sparks = keep;
+      ctx.lineCap = 'round';
+      for (const s of sparks) {
+        ctx.globalAlpha = s.rocket ? 0.7 : Math.min(1, 2 * (1 - s.life / s.max));
+        ctx.strokeStyle = s.color || (document.documentElement.dataset.theme === 'dark' ? DARK[0] : LIGHT[0]);
+        ctx.lineWidth = s.r;
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(s.x - s.vx * 0.05, s.y - s.vy * 0.05 + 0.1);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      if (age < seconds || (age !== Infinity && sparks.length)) requestAnimationFrame(frame);
+      else {
+        sparks = [];
+        ctx.clearRect(0, 0, W, H);
+        removeEventListener('resize', size);
+      }
+    };
+    requestAnimationFrame(frame);
+  }
+
+  function celebrate(year: number, seconds: number, remember = true) {
+    if (document.hidden) {
+      // Sekme arkadaysa kutlama boşa gitmesin: geri dönünce check() yeniden başlatır
+      root()?.querySelector('.ny-say')?.removeAttribute('data-on');
+      busy = false;
+      return;
+    }
+    busy = true;
+    shown = year;
+    if (remember) {
+      try {
+        localStorage.setItem(SEEN, String(year));
+      } catch {}
+    }
+    say(document.documentElement.lang === 'en' ? `happy ${year} ✦` : `iyi yıllar, hoş geldin ${year} ✦`);
+    if (!calm()) fireworks(seconds);
+    clearTimeout(hide);
+    hide = window.setTimeout(
+      () => {
+        root()?.querySelector('.ny-say')?.removeAttribute('data-on');
+        busy = false;
+      },
+      (seconds + 3) * 1000,
+    );
+  }
+
+  function countdown(target: number, year: number, remember = true) {
+    busy = true;
+    const tick = () => {
+      const left = target - Date.now();
+      if (left <= 0) return celebrate(year, 25, remember);
+      say(String(Math.ceil(left / 1000)), false);
+      setTimeout(tick, left % 1000 || 1000);
+    };
+    tick();
+  }
+
+  function check() {
+    clearTimeout(timer);
+    if (busy || document.hidden) return;
+    const now = new Date();
+    const year = now.getFullYear();
+    if (now.getMonth() === 0 && now.getDate() === 1) {
+      if (shown !== year && read(SEEN) !== String(year)) celebrate(year, 10);
+      return;
+    }
+    if (now.getMonth() !== 11 || now.getDate() !== 31) return;
+    const target = new Date(year + 1, 0, 1).getTime();
+    const left = target - now.getTime();
+    if (left <= COUNT * 1000) countdown(target, year + 1);
+    else timer = window.setTimeout(check, left - COUNT * 1000);
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    if (!busy && new URLSearchParams(location.search).has('yilbasi')) {
+      const d = new Date();
+      countdown(Date.now() + 5000, d.getMonth() === 0 ? d.getFullYear() : d.getFullYear() + 1, false);
+      return;
+    }
+    check();
+  });
+  document.addEventListener('visibilitychange', check);
+</script>

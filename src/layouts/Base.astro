@@ -18,6 +18,7 @@ import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Winter from '../components/Winter.astro';
+import NewYear from '../components/NewYear.astro';
 import CommandPalette, { type PaletteItem } from '../components/CommandPalette';
 import { getAllPosts } from '../lib/content';
 import { getWorkPages } from '../lib/projects';
@@ -180,6 +181,7 @@ const items: PaletteItem[] = [
   </head>
   <body>
     <Winter />
+    <NewYear />
     <Header lang={lang} alternate={alternate} />
     <main>
       <slot />
