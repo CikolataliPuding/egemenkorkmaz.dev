@@ -1,5 +1,21 @@
 [
   {
+    "id": "ayaz",
+    "title": "AYAZ",
+    "description": {
+      "tr": "Kış gecesi bir depremde yıkılan apartmanda kaç kişi olabileceğini akıllı sayaç ve anonim kamera sayımından tahmin eden karar destek sistemi. Kesin sayı yerine aralık veriyor, veriler yalnızca afet anında açılıyor. Bir hackathon ekip projesi.",
+      "en": "A decision support system that estimates how many people may be in a building that collapsed in a winter night earthquake, from smart meter data and anonymous camera counts. It gives a range instead of an exact number, and data unlocks only during a disaster. A hackathon team project."
+    },
+    "tags": [
+      "AI",
+      "hackathon",
+      "Python"
+    ],
+    "repo": "https://github.com/CikolataliPuding/ayaz",
+    "year": 2026,
+    "featured": true
+  },
+  {
     "id": "erlikgate",
     "title": "ErlikGate",
     "description": {
@@ -20,8 +36,8 @@
     "id": "mergensec",
     "title": "MergenSec",
     "description": {
-      "tr": "Ağdaki açık servisleri tarayıp NVD üzerinden bilinen CVE kayıtlarıyla eşleştiren zafiyet haritalama aracı. Sonuçları etkileşimli bir risk panelinde ve indirilebilir JSON raporunda sunuyor.",
-      "en": "A vulnerability mapping tool that scans a network for open services and matches them to known CVE records from the NVD. Results come as an interactive risk dashboard and a downloadable JSON report."
+      "tr": "Ağdaki açık servisleri tarayıp NVD üzerinden bilinen CVE kayıtlarıyla eşleştiren zafiyet haritalama aracı. Sonuçları etkileşimli bir risk panelinde ve indirilebilir JSON raporunda sunuyor. Bir ekip projesi.",
+      "en": "A vulnerability mapping tool that scans a network for open services and matches them to known CVE records from the NVD. Results come as an interactive risk dashboard and a downloadable JSON report. A team project."
     },
     "tags": [
       "security",
@@ -31,7 +47,7 @@
     ],
     "repo": "https://github.com/CikolataliPuding/MergenSec",
     "year": 2026,
-    "featured": true
+    "featured": false
   },
   {
     "id": "threat-intel-net",

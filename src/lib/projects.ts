@@ -1,7 +1,7 @@
 // Projeler sayfasındaki tüm kartlar: elle yazılmış projeler (projects.json) + GitHub'daki diğer public repolar.
 // Hepsi aynı kart yapısında, en son push edilen önce sıralanır.
 import { existsSync } from 'node:fs';
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { getRepos } from './github';
 import { SITE } from '../config/site';
 import type { Lang } from '../i18n/ui';
@@ -16,6 +16,8 @@ export interface ProjectItem {
   url?: string;
   image?: string;
   year?: number;
+  /** Detay sayfası varsa adresi: /projects/<slug>/ */
+  slug?: string;
   /** GitHub'a son push tarihi */
   pushedAt?: Date;
   stars: number;
@@ -44,7 +46,8 @@ export const sortTime = (p: Pick<ProjectItem, 'pushedAt' | 'year'>) =>
   p.pushedAt?.valueOf() ?? (p.year ? Date.UTC(p.year, 0, 1) : 0);
 
 export async function getProjectItems(lang: Lang): Promise<ProjectItem[]> {
-  const [entries, repos] = await Promise.all([getCollection('projects'), getRepos()]);
+  const [entries, repos, work] = await Promise.all([getCollection('projects'), getRepos(), getCollection('work')]);
+  const detailed = new Set(work.map((w) => w.id));
   const byUrl = new Map(repos.map((r) => [normRepo(r.url), r]));
 
   const curated: ProjectItem[] = entries.map(({ id, data }) => {
@@ -57,6 +60,7 @@ export async function getProjectItems(lang: Lang): Promise<ProjectItem[]> {
       repo: data.repo,
       url: data.url,
       image: data.image ?? screenshot(id, data.repo && repoName(data.repo)),
+      slug: detailed.has(`${lang}/${id}`) ? id : undefined,
       year: data.year,
       pushedAt: repo?.pushedAt,
       stars: repo?.stars ?? 0,
@@ -84,6 +88,21 @@ export async function getProjectItems(lang: Lang): Promise<ProjectItem[]> {
     }));
 
   return [...curated, ...others].sort((a, b) => sortTime(b) - sortTime(a));
+}
+
+export interface WorkPage {
+  item: ProjectItem;
+  entry: CollectionEntry<'work'>;
+  hasTranslation: boolean;
+}
+
+/** Bir dildeki proje detay sayfaları */
+export async function getWorkPages(lang: Lang): Promise<WorkPage[]> {
+  const byId = new Map((await getCollection('work')).map((w) => [w.id, w]));
+  return (await getProjectItems(lang)).flatMap((item) => {
+    const entry = item.slug ? byId.get(`${lang}/${item.slug}`) : undefined;
+    return entry ? [{ item, entry, hasTranslation: byId.has(`${lang === 'tr' ? 'en' : 'tr'}/${item.slug}`) }] : [];
+  });
 }
 
 /** Kartta gösterilen tarih: "Ara 2026" gibi */

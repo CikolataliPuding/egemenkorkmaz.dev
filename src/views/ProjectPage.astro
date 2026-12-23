@@ -1,0 +1,128 @@
+---
+// Proje detay sayfası: metin src/content/work/{tr,en}/<id>.md, başlık/etiket/bağlantılar projects.json'dan gelir.
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import type { WorkPage } from '../lib/projects';
+import { localizePath, otherLang, tagLabel, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  page: WorkPage;
+  lang: Lang;
+}
+const { page, lang } = Astro.props;
+const { item, entry, hasTranslation } = page;
+const t = useTranslations(lang);
+const { Content } = await render(entry);
+const d = entry.data;
+const facts = [
+  [t('work.role'), d.role],
+  [t('work.team'), d.team],
+  [t('work.period'), d.period],
+  [t('work.status'), d.status],
+].filter((f): f is [string, string] => Boolean(f[1]));
+const other = otherLang(lang);
+---
+
+<Base
+  title={item.title}
+  description={d.summary}
+  type="article"
+  alternate={localizePath(other, hasTranslation ? `/projects/${item.slug}/` : '/projects/')}
+  translated={hasTranslation}
+  image={`/og/projects/${lang}/${item.slug}.png`}
+>
+  <article>
+    <header class="work-head">
+      <a class="back mono" href={localizePath(lang, '/projects/')}>{t('work.back')}</a>
+      <h1>{item.title}</h1>
+      <p class="desc">{d.summary}</p>
+      <div class="chips">{item.tags.map((tag) => <span class="chip">{tagLabel(tag, lang)}</span>)}</div>
+      <div class="links mono">
+        {item.url && <a href={item.url} target="_blank" rel="noopener">▶ {t('project.demo')} ↗</a>}
+        {item.repo && <a href={item.repo} target="_blank" rel="noopener">{t('project.repo')} ↗</a>}
+      </div>
+    </header>
+
+    {item.image && <img class="shot" src={item.image} alt={`${item.title}: ${t('project.shot')}`} width="1200" height="750" />}
+
+    <dl class="facts">
+      {
+        facts.map(([k, v]) => (
+          <div>
+            <dt class="mono">{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+
+<style>
+  .work-head {
+    margin: 40px 0 28px;
+  }
+  .back {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .back:hover {
+    color: var(--accent);
+  }
+  h1 {
+    font-size: clamp(28px, 6vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin: 16px 0 12px;
+  }
+  .desc {
+    color: var(--muted);
+    font-size: 18px;
+    margin: 0 0 16px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 16px;
+    font-size: 13px;
+  }
+  .links a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .shot {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 24px;
+    margin: 24px 0 0;
+    padding: 16px 0;
+    border-block: 1px solid var(--border);
+  }
+  dt {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+    font-size: 15px;
+  }
+  @media (max-width: 480px) {
+    .facts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

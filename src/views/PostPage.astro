@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import type { PostItem } from '../lib/content';
+import { getPosts, type PostItem } from '../lib/content';
 import { formatDate, localizePath, otherLang, tagLabel, useTranslations } from '../i18n/ui';
 import { SITE } from '../config/site';
 
@@ -16,6 +16,10 @@ const t = useTranslations(lang);
 const { Content, headings } = await render(entry);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const listUrl = localizePath(lang, `/${kind}/`);
+// Sıradaki yazı: bir öncekine (daha eskiye) git, en eskideyse en yeniye dön
+const all = await getPosts(kind, lang);
+const at = all.findIndex((p) => p.entry.id === entry.id);
+const next = all.length > 1 ? all[(at + 1) % all.length] : undefined;
 const image = `/og/${kind}/${lang}/${slug}.png`;
 
 // Arama motorları için yazı bilgisi (schema.org BlogPosting)
@@ -121,10 +125,40 @@ const jsonLd = {
         </section>
       )
     }
+    {
+      next && (
+        <a class="next" href={next.url}>
+          <span class="mono">{t('post.next')} →</span>
+          <strong lang={next.lang}>{next.entry.data.title}</strong>
+        </a>
+      )
+    }
   </article>
 </Base>
 
 <style>
+  .next {
+    display: grid;
+    gap: 4px;
+    margin-top: 56px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .next:hover {
+    border-color: var(--accent);
+  }
+  .next span {
+    font-size: 12px;
+    color: var(--accent);
+  }
+  .next strong {
+    font-size: 17px;
+    line-height: 1.4;
+  }
   .sources {
     margin-top: 56px;
     padding-top: 8px;

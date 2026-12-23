@@ -1,0 +1,121 @@
+---
+// Kış teması: aralık–şubat arasında içeriğin ARKASINDA hafif kar yağar.
+// Hareketi azaltma tercihi açıksa hiç başlamaz; alt bilgideki düğmeyle kapatılır ve tercih hatırlanır.
+---
+
+<canvas id="snow" aria-hidden="true" transition:persist="snow"></canvas>
+
+<style is:global>
+  #snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  const month = new Date().getMonth();
+  const season = month === 11 || month <= 1;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const KEY = 'snow';
+  const isOn = () => {
+    try {
+      return localStorage.getItem(KEY) !== 'off';
+    } catch {
+      return true;
+    }
+  };
+
+  interface Flake {
+    x: number;
+    y: number;
+    r: number;
+    v: number;
+    sway: number;
+    phase: number;
+  }
+  let flakes: Flake[] = [];
+  let raf = 0;
+  let last = 0;
+  let W = 0;
+  let H = 0;
+  let sized: HTMLCanvasElement | null = null; // boyutu ayarlanmış tuval
+
+  const canvas = () => document.querySelector<HTMLCanvasElement>('#snow');
+
+  function resize() {
+    const c = canvas();
+    if (!c) return;
+    sized = c;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth;
+    H = innerHeight;
+    c.width = W * dpr;
+    c.height = H * dpr;
+    c.getContext('2d')?.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(70, Math.round((W * H) / 16000));
+    flakes = Array.from({ length: n }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 0.8 + Math.random() * 1.8,
+      v: 12 + Math.random() * 22,
+      sway: 6 + Math.random() * 14,
+      phase: Math.random() * Math.PI * 2,
+    }));
+  }
+
+  function frame(now: number) {
+    raf = requestAnimationFrame(frame);
+    if (now - last < 33) return; // ~30 kare/sn yeter
+    const dt = Math.min((now - last) / 1000, 0.1);
+    last = now;
+    const ctx = canvas()?.getContext('2d');
+    if (!ctx) return;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = document.documentElement.dataset.theme === 'dark' ? '#dfe6ff' : '#9aa6c4';
+    for (const f of flakes) {
+      f.y += f.v * dt;
+      if (f.y > H + 4) {
+        f.y = -4;
+        f.x = Math.random() * W;
+      }
+      ctx.globalAlpha = 0.25 + f.r * 0.15;
+      ctx.beginPath();
+      ctx.arc(f.x + Math.sin(now / 1800 + f.phase) * f.sway, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function sync() {
+    cancelAnimationFrame(raf);
+    raf = 0;
+    const run = season && !reduced.matches && isOn();
+    const btn = document.querySelector<HTMLButtonElement>('[data-snow-toggle]');
+    if (btn) {
+      btn.hidden = !season || reduced.matches;
+      btn.setAttribute('aria-pressed', String(isOn()));
+    }
+    if (run && !document.hidden) {
+      if (!flakes.length || sized !== canvas()) resize();
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    } else if (!run) {
+      canvas()?.getContext('2d')?.clearRect(0, 0, W, H);
+    }
+  }
+
+  document.addEventListener('astro:page-load', sync);
+  document.addEventListener('visibilitychange', sync);
+  reduced.addEventListener('change', sync);
+  addEventListener('resize', () => season && flakes.length && resize());
+  document.addEventListener('click', (e) => {
+    if (!(e.target as HTMLElement).closest?.('[data-snow-toggle]')) return;
+    try {
+      localStorage.setItem(KEY, isOn() ? 'off' : 'on');
+    } catch {}
+    sync();
+  });
+</script>

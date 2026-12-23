@@ -17,6 +17,7 @@ const t = useTranslations(lang);
       <a href={SITE.linkedin} rel="me noopener" target="_blank">linkedin</a>
       <a href="https://haber.egemenkorkmaz.dev/">{t('nav.news')}</a>
       <a href={localizePath(lang, '/rss.xml')}>{t('footer.rss')}</a>
+      <button type="button" data-snow-toggle hidden aria-pressed="true">❄ {t('footer.snow')}</button>
     </nav>
   </div>
 </footer>
@@ -44,6 +45,19 @@ const t = useTranslations(lang);
     color: inherit;
     text-decoration: none;
   }
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+  button[aria-pressed='false'] {
+    text-decoration: line-through;
+    opacity: 0.7;
+  }
+  button:hover,
   a:hover {
     color: var(--accent);
   }

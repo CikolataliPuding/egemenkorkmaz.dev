@@ -51,6 +51,24 @@ content:
         order: desc
     fields: *post
 
+  - name: work-tr
+    label: Proje detayları (Türkçe)
+    type: collection
+    path: src/content/work/tr
+    fields: &work
+      - { name: summary, label: Tek cümlelik özet, type: text, required: true }
+      - { name: role, label: Rolüm, type: string }
+      - { name: team, label: Ekip, type: string }
+      - { name: period, label: Dönem, type: string }
+      - { name: status, label: Durum, type: string }
+      - { name: body, label: Metin, type: rich-text }
+
+  - name: work-en
+    label: Proje detayları (English)
+    type: collection
+    path: src/content/work/en
+    fields: *work
+
   - name: projects
     label: Projeler
     type: file

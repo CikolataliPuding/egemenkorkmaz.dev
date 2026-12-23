@@ -83,6 +83,12 @@ Yazının kendisi buraya, Markdown ile.
 - **Taslaklar** (`draft: true`) yayına çıkmaz, yalnızca `npm run dev` sırasında görünür.
 - **Etiketleri İngilizce yaz** (`security`, `ai`, `notes`); iki dilde de aynı görünürler.
 
+## Proje detay sayfaları
+
+`src/content/work/{tr,en}/<id>.md` dosyası `/projects/<id>/` sayfası olur; `<id>`, `projects.json`'daki kimlikle aynı
+olmalı. Başlık, etiketler, bağlantılar ve görsel `projects.json`'dan gelir. Dosya varsa karttaki "detaylar" bağlantısı
+kendiliğinden çıkar.
+
 ## GitHub repoları
 
 Projeler sayfasında elle yazılan projeler (`src/content/projects.json`) ile GitHub'daki diğer public repolar

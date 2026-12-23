@@ -17,8 +17,10 @@ import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Winter from '../components/Winter.astro';
 import CommandPalette, { type PaletteItem } from '../components/CommandPalette';
 import { getAllPosts } from '../lib/content';
+import { getWorkPages } from '../lib/projects';
 import { getLangFromUrl, localizePath, otherLang, stripLang, useTranslations } from '../i18n/ui';
 import { SITE } from '../config/site';
 
@@ -69,6 +71,7 @@ const jsonLd =
     : undefined);
 
 const posts = await getAllPosts(lang);
+const work = await getWorkPages(lang);
 const items: PaletteItem[] = [
   { id: 'home', label: t('nav.home'), group: 'pages', href: localizePath(lang, '/'), hint: '/' },
   { id: 'blog', label: t('nav.blog'), group: 'pages', href: localizePath(lang, '/blog/'), hint: '/blog' },
@@ -82,6 +85,14 @@ const items: PaletteItem[] = [
     href: p.url,
     hint: 'blog',
     keywords: p.entry.data.tags.join(' '),
+  })),
+  ...work.map<PaletteItem>(({ item }) => ({
+    id: `project-${item.slug}`,
+    label: item.title,
+    group: 'content',
+    href: localizePath(lang, `/projects/${item.slug}/`),
+    hint: lang === 'tr' ? 'proje' : 'project',
+    keywords: item.tags.join(' '),
   })),
   { id: 'theme', label: t('palette.theme'), group: 'actions', action: 'theme', hint: 'theme' },
   { id: 'lang', label: t('palette.lang'), group: 'actions', href: alternate, hint: other },
@@ -167,6 +178,7 @@ const items: PaletteItem[] = [
     <ClientRouter />
   </head>
   <body>
+    <Winter />
     <Header lang={lang} alternate={alternate} />
     <main>
       <slot />

@@ -1,6 +1,6 @@
 ---
 // Proje kartı. Stiller global (.pcard): projeler sayfası yeni repoları tarayıcıda aynı yapıda üretiyor.
-import { tagLabel, useTranslations, type Lang } from '../i18n/ui';
+import { localizePath, tagLabel, useTranslations, type Lang } from '../i18n/ui';
 import { cardDate, sortTime, type ProjectItem } from '../lib/projects';
 
 interface Props {
@@ -13,6 +13,8 @@ const { item, lang, level = 3 } = Astro.props;
 const { title, description, tags, repo, url, image, year, pushedAt, curated } = item;
 const Heading = level === 2 ? 'h2' : 'h3';
 const t = useTranslations(lang);
+const detail = item.slug && localizePath(lang, `/projects/${item.slug}/`);
+const ext = detail ? {} : { target: '_blank', rel: 'noopener' };
 ---
 
 <article
@@ -24,7 +26,7 @@ const t = useTranslations(lang);
 >
   {
     image ? (
-      <a class="pcard-shot" href={url ?? repo} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+      <a class="pcard-shot" href={detail ?? url ?? repo} {...ext} tabindex="-1" aria-hidden="true">
         <img src={image} alt="" width="640" height="400" loading="lazy" decoding="async" />
       </a>
     ) : (
@@ -36,7 +38,7 @@ const t = useTranslations(lang);
     )
   }
   <header>
-    <Heading class="pcard-title">{title}</Heading>
+    <Heading class="pcard-title">{detail ? <a href={detail}>{title}</a> : title}</Heading>
     <span class="pcard-meta mono muted">
       {
         pushedAt ? (
@@ -54,6 +56,7 @@ const t = useTranslations(lang);
   {
     (repo || url) && (
       <div class="pcard-links mono">
+        {detail && <a href={detail} aria-label={`${title}: ${t('project.details')}`}>{t('project.details')} →</a>}
         {url && (
           <a class="demo" href={url} target="_blank" rel="noopener">
             ▶ {t('project.demo')} ↗
@@ -227,6 +230,12 @@ const t = useTranslations(lang);
     margin: 0;
     font-size: 17px;
     overflow-wrap: anywhere;
+  }
+  .pcard-title a {
+    text-decoration: none;
+  }
+  .pcard-title a:hover {
+    color: var(--accent);
   }
   .pcard-meta {
     display: flex;

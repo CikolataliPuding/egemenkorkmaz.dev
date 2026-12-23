@@ -44,4 +44,16 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { blog, projects };
+// Proje detay sayfaları: src/content/work/{tr,en}/<projects.json id>.md → /projects/<id>/
+const work = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/work' }),
+  schema: z.object({
+    summary: z.string(),
+    role: z.string().optional(),
+    team: z.string().optional(),
+    period: z.string().optional(),
+    status: z.string().optional(),
+  }),
+});
+
+export const collections = { blog, projects, work };

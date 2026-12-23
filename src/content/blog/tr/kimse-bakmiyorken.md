@@ -44,6 +44,9 @@ sources:
   - title: Yapay zekâ ve siber suç
     author: Flare
     url: https://flare.io/learn/resources/blog/ai-models-cybercrime-quantitative-analysis
+  - title: Unknown threat actor uses ARTEX to target South Korean finance
+    author: CrowdStrike
+    url: https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/
 ---
 
 Bu sabah hocamız derste geleceği değil bugünü yaşamamızı söyledi. Gerekçesi yapay zekâydı: o kadar hızlı gelişiyor ki uzun vadeli plan yapmak zorlaşıyor.
@@ -86,7 +89,7 @@ Buraya kadarki modellerin arkasında onları izleyen, kapatabilen şirketler var
 
 Ağırlıkları herkese açık bir modeli indirip reddetme davranışını silmek mümkün; bu şekilde "hayır" demeyi unutturulmuş modellere sansürsüz deniyor. Hugging Face'te bu işlemden geçmiş [6.000'den fazla model](https://www.npr.org/2026/05/31/nx-s1-5816391/ai-safety-concerns-danger-open-weight-models-risks) var; 2024'te bu sayı 600 civarındaydı. Böyle bir model kişinin kendi bilgisayarında çalışır. Kötüye kullanımı fark edecek bir şirket, kapatılacak bir hesap yoktur.
 
-Hocamızın senaryosu tam burada devreye giriyor: birini öldürme görevi alan model dark web'den tetikçi arar, parasını ödemek için kripto cüzdanı hackler. Bunun yaşandığına dair bir örnek bulamadım; bugün için kurgu. Ama parçalarından biri, yapay zekâ destekli hackleme, artık kurgu değil. Bu sonbaharda Güney Kore'de [en az dokuz bankanın hedef alındığı](https://flare.io/learn/resources/blog/ai-models-cybercrime-quantitative-analysis) saldırılarda ağırlıkla açık bir model kullanıldı. CrowdStrike'a göre arkasında muhtemelen tek bir kişi vardı.
+Hocamızın senaryosu tam burada devreye giriyor: birini öldürme görevi alan model dark web'den tetikçi arar, parasını ödemek için kripto cüzdanı hackler. Bunun yaşandığına dair bir örnek bulamadım; bugün için kurgu. Ama parçalarından biri, yapay zekâ destekli hackleme, artık kurgu değil. Bu sonbaharda Güney Kore'de [en az dokuz bankanın hedef alındığı](https://flare.io/learn/resources/blog/ai-models-cybercrime-quantitative-analysis) saldırılarda ağırlıkla açık bir model kullanıldı. [CrowdStrike](https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/), arkasında muhtemelen para peşinde bir saldırgan olduğunu söylüyor, ama saldırıyı bilinen bir gruba bağlamıyor.
 
 Bence asıl tehlike, modelin bir gün kötü olmaya karar vermesi değil. Eskiden böyle bir iş için bilgi, ekip ve zaman gerekiyordu; bu gereklilikler birçok kötü niyetli insanı durduruyordu. Sansürsüz bir ajan bu engelleri alçaltıyor. Üstelik yolda "bunu yapmam" diyecek kimse de kalmıyor.
 
