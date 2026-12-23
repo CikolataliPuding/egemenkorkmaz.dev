@@ -184,7 +184,7 @@ const items: PaletteItem[] = [
       <slot />
     </main>
     {/* Kar birikintisi (Winter.astro): akışta footer'ın hemen üstünde durur, kaydırırken ekranın altına yapışır */}
-    <div class="snowpile" aria-hidden="true" transition:persist="snowpile"><canvas></canvas></div>
+    <div class="snowpile" aria-hidden="true" transition:persist="snowpile" data-hint={t('snow.hint')}><canvas></canvas><div class="snow-grip"></div></div>
     <Footer lang={lang} />
     <CommandPalette
       client:idle
