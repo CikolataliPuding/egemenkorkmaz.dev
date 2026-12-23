@@ -197,7 +197,7 @@
       const x = i * STEP;
       const hills =
         Math.sin(x / 150 + seed[0]) * 0.42 + Math.sin(x / 67 + seed[1]) * 0.3 + Math.sin(x / 29 + seed[2]) * 0.1 + Math.sin(x / 290 + seed[3]) * 0.18;
-      return max * (0.55 + 0.45 * hills);
+      return max * (0.62 + 0.38 * hills);
     });
     h = cap.map((c) => c * fill);
     dirty = true;

@@ -40,6 +40,8 @@ export function createSnowballs(g: Ground, onHint: (x: number) => void) {
   let drag: { stack: Stack; dx: number; dy: number; lastX: number; id: number } | null = null;
   let loaded = false;
 
+  /** Kar ince olsa da rahat tutulsun */
+  const reach = (x: number) => Math.max(g.height(x), 14) + 4;
   const rest = (b: Ball) => Math.max(0, g.height(b.x) - 4 - b.r * 0.1);
 
   function makeBall(x: number, r: number): Ball {
@@ -129,7 +131,7 @@ export function createSnowballs(g: Ground, onHint: (x: number) => void) {
       if (from.length) dress(from);
     } else {
       // Karın kendisine basıldı mı? Altında bağlantı ya da düğme varsa ona karışma
-      if (up < 0 || up > g.height(x) + 4) return;
+      if (up < 0 || up > reach(x)) return;
       if (t.closest?.('a, button, input, textarea, select, dialog, [role="dialog"], [aria-modal="true"]')) return;
       while (stacks.length >= MAX_STACKS) burst(stacks[0]);
       s = [makeBall(x, small() ? 7 : 9)];
@@ -149,7 +151,7 @@ export function createSnowballs(g: Ground, onHint: (x: number) => void) {
     if (!drag) {
       if (e.pointerType !== 'mouse' || !g.active()) return;
       const { x, up } = local(e);
-      const over = up >= 0 && up <= g.height(x) + 4 && !(e.target as HTMLElement).closest?.('a, button, input, dialog, [role="dialog"]');
+      const over = up >= 0 && up <= reach(x) && !(e.target as HTMLElement).closest?.('a, button, input, dialog, [role="dialog"]');
       document.documentElement.classList.toggle('snow-hover', over);
       if (over) onHint(x);
       return;
