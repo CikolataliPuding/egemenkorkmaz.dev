@@ -16,6 +16,10 @@ export interface ProjectItem {
   url?: string;
   image?: string;
   year?: number;
+  /** Açılan karttaki maddeler (projects.json) */
+  points: string[];
+  /** Rol, ekip, durum gibi kısa bilgiler */
+  facts: string[];
   /** Detay sayfası varsa adresi: /projects/<slug>/ */
   slug?: string;
   /** GitHub'a son push tarihi */
@@ -47,10 +51,11 @@ export const sortTime = (p: Pick<ProjectItem, 'pushedAt' | 'year'>) =>
 
 export async function getProjectItems(lang: Lang): Promise<ProjectItem[]> {
   const [entries, repos, work] = await Promise.all([getCollection('projects'), getRepos(), getCollection('work')]);
-  const detailed = new Set(work.map((w) => w.id));
+  const detail = new Map(work.map((w) => [w.id, w.data]));
   const byUrl = new Map(repos.map((r) => [normRepo(r.url), r]));
 
   const curated: ProjectItem[] = entries.map(({ id, data }) => {
+    const page = detail.get(`${lang}/${id}`);
     const repo = data.repo ? byUrl.get(normRepo(data.repo)) : undefined;
     return {
       key: data.repo ? normRepo(data.repo) : id,
@@ -60,7 +65,9 @@ export async function getProjectItems(lang: Lang): Promise<ProjectItem[]> {
       repo: data.repo,
       url: data.url,
       image: data.image ?? screenshot(id, data.repo && repoName(data.repo)),
-      slug: detailed.has(`${lang}/${id}`) ? id : undefined,
+      points: data.points?.[lang] ?? [],
+      facts: [page?.role ?? data.role?.[lang], page?.team, page?.status].filter((f) => f !== undefined),
+      slug: page ? id : undefined,
       year: data.year,
       pushedAt: repo?.pushedAt,
       stars: repo?.stars ?? 0,
@@ -77,6 +84,8 @@ export async function getProjectItems(lang: Lang): Promise<ProjectItem[]> {
       title: r.name,
       description: r.description ?? '',
       tags: r.language ? [r.language] : [],
+      points: [],
+      facts: [],
       repo: r.url,
       // Repo ayarındaki "Website" alanı canlı demo olarak gösterilir (bu sitenin kendisi hariç)
       url: r.homepage && normRepo(r.homepage) !== normRepo(SITE.url) ? r.homepage : undefined,

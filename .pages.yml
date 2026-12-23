@@ -84,6 +84,18 @@ content:
         fields:
           - { name: tr, label: Türkçe, type: text }
           - { name: en, label: English, type: text }
+      - name: points
+        label: Açılan karttaki maddeler (boşsa README'den alınır)
+        type: object
+        fields:
+          - { name: tr, label: Türkçe, type: text, list: true }
+          - { name: en, label: English, type: text, list: true }
+      - name: role
+        label: Rolüm / ekip
+        type: object
+        fields:
+          - { name: tr, label: Türkçe, type: string }
+          - { name: en, label: English, type: string }
       - { name: tags, label: Etiketler, type: string, list: true }
       - { name: repo, label: GitHub linki, type: string }
       - { name: url, label: Canlı demo linki, type: string }

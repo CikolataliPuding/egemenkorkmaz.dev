@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import ProjectDialog from '../components/ProjectDialog.astro';
 import TagFilter from '../components/TagFilter.astro';
 import { githubUser } from '../lib/github';
 import { getProjectItems } from '../lib/projects';
@@ -33,6 +34,7 @@ const tags = [...new Set(items.flatMap((p) => p.tags))].sort((a, b) => a.localeC
     data-lang={lang}
     data-label-repo={t('project.repo')}
     data-label-demo={t('project.demo')}
+    data-label-details={t('project.details')}
     data-label-pushed={t('project.pushed')}
   >
     {items.map((p) => <ProjectCard item={p} lang={lang} level={2} />)}
@@ -40,6 +42,7 @@ const tags = [...new Set(items.flatMap((p) => p.tags))].sort((a, b) => a.localeC
   <p class="all mono">
     <a href={SITE.github} target="_blank" rel="me noopener">{t('projects.all')} ↗</a>
   </p>
+  <ProjectDialog lang={lang} />
 </Base>
 
 <style>
@@ -158,13 +161,17 @@ const tags = [...new Set(items.flatMap((p) => p.tags))].sort((a, b) => a.localeC
         card.dataset.curated = 'false';
         card.dataset.tags = r.language ?? '';
         // Ekran görüntüsü olmayan kartlarla aynı kapak
-        const cover = el('div', 'pcard-shot pcard-cover');
+        const open = (a: HTMLAnchorElement) => (a.setAttribute('data-open', ''), a);
+        const cover = open(link(r.html_url, '', 'pcard-shot pcard-cover'));
+        cover.tabIndex = -1;
         cover.setAttribute('aria-hidden', 'true');
         cover.append(el('span', 'cv-title', r.name));
         if (r.language) cover.append(el('span', 'cv-sub', r.language));
         card.append(cover);
         const header = el('header');
-        header.append(el('h2', 'pcard-title', r.name), el('span', 'pcard-meta mono muted'));
+        const title = el('h2', 'pcard-title');
+        title.append(open(link(r.html_url, r.name)));
+        header.append(title, el('span', 'pcard-meta mono muted'));
         card.append(header);
         if (r.description) card.append(el('p', undefined, r.description));
         if (r.language) {
@@ -173,6 +180,9 @@ const tags = [...new Set(items.flatMap((p) => p.tags))].sort((a, b) => a.localeC
           card.append(chips);
         }
         const links = el('div', 'pcard-links mono');
+        const details = open(link(r.html_url, `${d.labelDetails} →`));
+        details.setAttribute('aria-label', `${r.name}: ${d.labelDetails}`);
+        links.append(details);
         if (r.homepage && norm(r.homepage) !== norm(d.site ?? '')) {
           links.append(link(r.homepage, `▶ ${d.labelDemo} ↗`, 'demo'));
         }

@@ -13,7 +13,21 @@
     ],
     "repo": "https://github.com/CikolataliPuding/ayaz",
     "year": 2026,
-    "featured": true
+    "featured": true,
+    "points": {
+      "tr": [
+        "Akıllı sayaç tüketimi ile apartman girişindeki anonim kamera sayımını birleştiriyor.",
+        "Kesin sayı yerine %80 güven aralığı veriyor, iki kaynak uyuşmazsa bunu söylüyor.",
+        "Tahminler normal günde kilitli. Yalnızca bir deprem kilidi açıyor, her okuma kayda geçiyor.",
+        "Sayaç ve kamera verisi şimdilik simülasyon."
+      ],
+      "en": [
+        "Combines smart meter usage with anonymous camera counts at the building entrance.",
+        "Gives an 80% interval instead of an exact number, and says so when the two sources disagree.",
+        "Estimates are locked on normal days. Only an earthquake opens the lock, and every read is logged.",
+        "Meter and camera data are simulated for now."
+      ]
+    }
   },
   {
     "id": "erlikgate",
@@ -30,7 +44,21 @@
     ],
     "repo": "https://github.com/CikolataliPuding/ErlikGate-Low-Latency-Intent-Classification-and-Active-Defense-Architecture",
     "year": 2026,
-    "featured": true
+    "featured": true,
+    "points": {
+      "tr": [
+        "İstekleri güvenli, iş dışı ve tehdit diye üçe ayırıyor.",
+        "Tehdit sayılan istek, yerel bir dil modelinin canlandırdığı sahte bir Linux sunucusuna gidiyor.",
+        "Yedi modeli denedim. En küçüklerden MiniLM %98,3 doğruluk ve 7,2 ms gecikmeyle hepsini geçti.",
+        "Kişisel veriler (e-posta, telefon, IBAN, TC no) maskeleniyor."
+      ],
+      "en": [
+        "Sorts requests into three classes: safe, off-task and threat.",
+        "A request marked as a threat goes to a fake Linux server played by a local language model.",
+        "I tried seven models. MiniLM, one of the smallest, beat them all with 98.3% accuracy and 7.2 ms latency.",
+        "Personal data (email, phone, IBAN, national ID) is masked."
+      ]
+    }
   },
   {
     "id": "mergensec",
@@ -47,7 +75,25 @@
     ],
     "repo": "https://github.com/CikolataliPuding/MergenSec",
     "year": 2026,
-    "featured": false
+    "featured": false,
+    "points": {
+      "tr": [
+        "Açık portları ve üzerlerindeki servisleri Nmap ile buluyor.",
+        "Bulunan servis ve sürümü NVD'de arayıp bilinen CVE kayıtlarını getiriyor.",
+        "Bulguları CVSS puanına göre kritikten düşüğe sıralıyor, raporu JSON olarak veriyor.",
+        "Gerçek ağ taramadan denemek için demo modu var."
+      ],
+      "en": [
+        "Finds open ports and the services behind them with Nmap.",
+        "Looks up each service and version in the NVD and brings back known CVEs.",
+        "Ranks findings from critical to low by CVSS score and exports a JSON report.",
+        "Has a demo mode for trying it without scanning a real network."
+      ]
+    },
+    "role": {
+      "tr": "Ekip projesi · proje iskeleti ve tarayıcının ilk sürümü",
+      "en": "Team project · project skeleton and first version of the scanner"
+    }
   },
   {
     "id": "threat-intel-net",
@@ -64,7 +110,21 @@
     ],
     "repo": "https://github.com/CikolataliPuding/threat-intel-net",
     "year": 2026,
-    "featured": true
+    "featured": true,
+    "points": {
+      "tr": [
+        "Honeypot'lara düşen olayları puanlayıp dört karardan birini veriyor: engelle, analiste sor, izle, alarm ver.",
+        "Engeller süreli, yani yanlış bir karar kendiliğinden kalkıyor.",
+        "İç ağda puana bakılmıyor: oradaki her temas alarm sayılıyor.",
+        "İlk uçtan uca akış laboratuvarda çalışıyor, analist paneli henüz yok."
+      ],
+      "en": [
+        "Scores events landing on honeypots and makes one of four decisions: block, ask an analyst, monitor, alert.",
+        "Blocks expire, so a wrong decision lifts itself.",
+        "Inside the network the score is ignored: any contact there is an alert.",
+        "The first end-to-end flow works in the lab; there is no analyst panel yet."
+      ]
+    }
   },
   {
     "id": "tunehive",
@@ -81,7 +141,21 @@
     ],
     "repo": "https://github.com/CikolataliPuding/Tunehive",
     "year": 2026,
-    "featured": true
+    "featured": true,
+    "points": {
+      "tr": [
+        "Veri, eğitim, değerlendirme, sürümleme ve dışa aktarma tek yerde.",
+        "Eğitimden önce ekran kartı belleğinin yetip yetmeyeceğini tahmin ediyor.",
+        "Eski ve yeni modeli soru soru karşılaştırıyor, neyin bozulduğunu gösteriyor.",
+        "4 GB'lık bir dizüstü ekran kartında uçtan uca denendi."
+      ],
+      "en": [
+        "Data, training, evaluation, versioning and export in one place.",
+        "Predicts before training whether your GPU memory will be enough.",
+        "Compares old and new models question by question and shows what broke.",
+        "Tested end to end on a 4 GB laptop GPU."
+      ]
+    }
   },
   {
     "id": "hukuksim",
@@ -99,7 +173,21 @@
     "repo": "https://github.com/CikolataliPuding/hukuksim",
     "url": "https://hukuksim-beige.vercel.app/",
     "year": 2026,
-    "featured": false
+    "featured": false,
+    "points": {
+      "tr": [
+        "15 vaka, üç zorluk seviyesi. Delilleri etiketliyor, suçu adım adım nitelendiriyorsun.",
+        "Cezayı yapay zekâ değil, test edilen bir kural motoru hesaplıyor.",
+        "Karnede kendi sonucunu Yargıtay kararıyla ve karşı oyla yan yana görüyorsun.",
+        "Hukuki içerik henüz bir hukukçu tarafından onaylanmadı, eğitim amaçlı."
+      ],
+      "en": [
+        "15 cases on three difficulty levels. You label evidence and qualify the offence step by step.",
+        "The sentence is calculated by a tested rule engine, not by AI.",
+        "The report card puts your result next to the real court ruling and the dissenting opinion.",
+        "The legal content hasn't been approved by a lawyer yet; it is for education only."
+      ]
+    }
   },
   {
     "id": "unreel",
@@ -115,7 +203,21 @@
     ],
     "repo": "https://github.com/CikolataliPuding/unreel",
     "year": 2026,
-    "featured": false
+    "featured": false,
+    "points": {
+      "tr": [
+        "Reels ve Shorts düğmelerini örtüyor, başka yoldan açılırsa seni kaldığın yere geri döndürüyor.",
+        "İnternet izni yok, hiçbir veri telefondan çıkmıyor.",
+        "Uygulamalar değişince güncellenen tek şey bir kural dosyası.",
+        "Ön sürüm: PIN koruması henüz yok."
+      ],
+      "en": [
+        "Covers the Reels and Shorts buttons, and sends you back to where you were if they open another way.",
+        "It has no internet permission; nothing leaves the phone.",
+        "When the apps change, only a rules file needs updating.",
+        "Early version: PIN protection isn't there yet."
+      ]
+    }
   },
   {
     "id": "k6-load-testing-toolkit",
@@ -131,7 +233,21 @@
     ],
     "repo": "https://github.com/CikolataliPuding/k6-load-testing-toolkit",
     "year": 2026,
-    "featured": false
+    "featured": false,
+    "points": {
+      "tr": [
+        "Beş test türü tek betikte: load, stress, soak, spike ve scalability.",
+        "Hedefler ayrı bir dosyada, yeni hedef eklemek için koda dokunmak gerekmiyor.",
+        "Test başında taze bir token alıyor, bitince HTML rapor üretiyor.",
+        "200 dönen ama hata mesajı içeren sayfaları da başarısız sayabiliyor."
+      ],
+      "en": [
+        "Five test types in one script: load, stress, soak, spike and scalability.",
+        "Targets live in a separate file, so adding one doesn't touch the code.",
+        "Gets a fresh token at the start and produces an HTML report at the end.",
+        "Can also fail pages that return 200 but contain an error message."
+      ]
+    }
   },
   {
     "id": "pudibot",
@@ -147,6 +263,112 @@
     ],
     "repo": "https://github.com/CikolataliPuding/PudiBot",
     "year": 2026,
-    "featured": false
+    "featured": false,
+    "points": {
+      "tr": [
+        "Uyarı, susturma, atma ve yasaklama. Atma ve yasaklama önce onay istiyor.",
+        "Bir kullanıcıya sağ tıklayıp doğrudan işlem yapılabiliyor, sicili görülebiliyor.",
+        "Butonla açılan destek talepleri ve butonla rol seçimi.",
+        "Mesaj başına puan, seviye atlama kartları ve sıralama."
+      ],
+      "en": [
+        "Warn, mute, kick and ban. Kick and ban ask for confirmation first.",
+        "Right-click a user to act on them directly or see their history.",
+        "Support tickets and role selection through buttons.",
+        "Points per message, level-up cards and a leaderboard."
+      ]
+    }
+  },
+  {
+    "id": "plainguard",
+    "title": "PlainGuard",
+    "description": {
+      "tr": "Yapay zekâ kod asistanları için güvenlik kontrolü. Riskli kodu buluyor, ne olabileceğini ve nasıl düzeltileceğini herkesin anlayacağı bir dille anlatıyor.",
+      "en": "Security checks for AI coding assistants. It finds risky code and explains what could happen and how to fix it in words anyone can follow."
+    },
+    "tags": [
+      "security",
+      "AI",
+      "Python"
+    ],
+    "repo": "https://github.com/CikolataliPuding/plainguard",
+    "year": 2026,
+    "featured": false,
+    "points": {
+      "tr": [
+        "Python, JavaScript ve TypeScript kodunu, yapılandırma dosyalarında da sızmış parolaları tarıyor.",
+        "Betiğin göremeyeceği hataları asistana inceletiyor: örneğin adresteki numarayı değiştirip başkasının verisini okumak.",
+        "Betikleri kodunu çalıştırmıyor, dosyalarını değiştirmiyor, ağa bağlanmıyor.",
+        "Erken sürüm: gerçek sorunlar buluyor ama çoğunu da kaçırıyor."
+      ],
+      "en": [
+        "Scans Python, JavaScript and TypeScript code, plus config files for leaked secrets.",
+        "Has the assistant review what a script can't see, such as reading someone else's data by changing an id.",
+        "Its scripts never run your code, change your files or make network calls.",
+        "Early version: it finds real problems but also misses many."
+      ]
+    }
+  },
+  {
+    "id": "chatterbox-tr-tts",
+    "title": "Chatterbox TR",
+    "description": {
+      "tr": "Kendi sesinle Türkçe seslendirme üreten, tamamen kendi bilgisayarında çalışan bir stüdyo. Chatterbox Multilingual modelinin üzerine kurulu.",
+      "en": "A studio that produces Turkish narration in your own voice, running entirely on your computer. Built on the Chatterbox Multilingual model."
+    },
+    "tags": [
+      "AI",
+      "Python"
+    ],
+    "repo": "https://github.com/CikolataliPuding/chatterbox-tr-tts",
+    "year": 2026,
+    "featured": false,
+    "points": {
+      "tr": [
+        "10–15 saniyelik bir kayıttan sesini öğreniyor.",
+        "Sayıları ve İngilizce terimleri Türkçe okunuşuna çeviriyor: %40 → yüzde kırk.",
+        "Ürettiği sesi yeniden yazıya döküp metinle karşılaştırıyor, yanlış okunan yeri işaretliyor.",
+        "Beğenmediğin cümleyi tek başına yeniden üretebiliyor, altyazı dosyası da veriyor."
+      ],
+      "en": [
+        "Learns your voice from a 10–15 second recording.",
+        "Turns numbers and English terms into their Turkish pronunciation.",
+        "Transcribes its own output, compares it with the text and flags misread parts.",
+        "Can regenerate a single sentence you don't like, and exports subtitles."
+      ]
+    }
+  },
+  {
+    "id": "esu",
+    "title": "ESUcodes",
+    "description": {
+      "tr": "Yazılım öğrencilerinin blog yazdığı ve projelerini paylaştığı topluluk sitesi.",
+      "en": "A community site where software students write blog posts and share their projects."
+    },
+    "tags": [
+      "web",
+      "TypeScript"
+    ],
+    "repo": "https://github.com/CikolataliPuding/ESU",
+    "year": 2026,
+    "featured": false,
+    "points": {
+      "tr": [
+        "Blog, projeler, ekip sayfaları ve katılım başvurusu.",
+        "Zengin metin editörlü yönetim paneli.",
+        "Türkçe ve İngilizce, 3B animasyonlu bir ana sayfa.",
+        "Next.js ve Supabase ile yapıldı."
+      ],
+      "en": [
+        "Blog, projects, team pages and a join form.",
+        "An admin panel with a rich text editor.",
+        "Turkish and English, with a 3D animated home page.",
+        "Built with Next.js and Supabase."
+      ]
+    },
+    "role": {
+      "tr": "Ekip projesi · geliştirmenin çoğu ekip arkadaşıma ait",
+      "en": "Team project · mostly developed by a teammate"
+    }
   }
 ]

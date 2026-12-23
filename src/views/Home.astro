@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import ProjectDialog from '../components/ProjectDialog.astro';
 import { getAllPosts } from '../lib/content';
 import { getProjectItems } from '../lib/projects';
 import { localizePath, useTranslations, type Lang } from '../i18n/ui';
@@ -45,6 +46,7 @@ const featured = (await getProjectItems(lang)).filter((p) => p.featured).slice(0
   <div class="grid">
     {featured.map((p) => <ProjectCard item={p} lang={lang} />)}
   </div>
+  <ProjectDialog lang={lang} />
 </Base>
 
 <style>

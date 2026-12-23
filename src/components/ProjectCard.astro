@@ -10,11 +10,12 @@ interface Props {
   level?: 2 | 3;
 }
 const { item, lang, level = 3 } = Astro.props;
-const { title, description, tags, repo, url, image, year, pushedAt, curated } = item;
+const { title, description, tags, repo, url, image, year, pushedAt, curated, points, facts } = item;
 const Heading = level === 2 ? 'h2' : 'h3';
 const t = useTranslations(lang);
 const detail = item.slug && localizePath(lang, `/projects/${item.slug}/`);
-const ext = detail ? {} : { target: '_blank', rel: 'noopener' };
+// data-open: tıklanınca kart açılır (ProjectDialog); JavaScript yoksa bağlantı detay sayfasına ya da GitHub'a gider
+const open = { href: detail ?? repo ?? url, 'data-open': '', ...(detail ? {} : { target: '_blank', rel: 'noopener' }) };
 ---
 
 <article
@@ -26,19 +27,19 @@ const ext = detail ? {} : { target: '_blank', rel: 'noopener' };
 >
   {
     image ? (
-      <a class="pcard-shot" href={detail ?? url ?? repo} {...ext} tabindex="-1" aria-hidden="true">
+      <a class="pcard-shot" {...open} tabindex="-1" aria-hidden="true">
         <img src={image} alt="" width="640" height="400" loading="lazy" decoding="async" />
       </a>
     ) : (
       // Ekran görüntüsü olmayan projeler için kapak: proje adı + etiketler, logodaki mercek çizgisiyle
-      <div class="pcard-shot pcard-cover" aria-hidden="true">
+      <a class="pcard-shot pcard-cover" {...open} tabindex="-1" aria-hidden="true">
         <span class="cv-title">{title}</span>
         {tags.length > 0 && <span class="cv-sub">{tags.slice(0, 3).map((tag) => tagLabel(tag, lang)).join(' · ')}</span>}
-      </div>
+      </a>
     )
   }
   <header>
-    <Heading class="pcard-title">{detail ? <a href={detail}>{title}</a> : title}</Heading>
+    <Heading class="pcard-title"><a {...open}>{title}</a></Heading>
     <span class="pcard-meta mono muted">
       {
         pushedAt ? (
@@ -56,7 +57,7 @@ const ext = detail ? {} : { target: '_blank', rel: 'noopener' };
   {
     (repo || url) && (
       <div class="pcard-links mono">
-        {detail && <a href={detail} aria-label={`${title}: ${t('project.details')}`}>{t('project.details')} →</a>}
+        <a {...open} aria-label={`${title}: ${t('project.details')}`}>{t('project.details')} →</a>
         {url && (
           <a class="demo" href={url} target="_blank" rel="noopener">
             ▶ {t('project.demo')} ↗
@@ -68,6 +69,24 @@ const ext = detail ? {} : { target: '_blank', rel: 'noopener' };
           </a>
         )}
       </div>
+    )
+  }
+  {
+    points.length > 0 && (
+      <template data-detail>
+        <div class="pd-main">
+          <h2 id="pd-title">{title}</h2>
+          {facts.length > 0 && <div class="pd-facts mono">{facts.join(' · ')}</div>}
+          <p>{description}</p>
+          <ul>{points.map((p) => <li>{p}</li>)}</ul>
+          <div class="chips">{tags.map((tag) => <span class="chip">{tagLabel(tag, lang)}</span>)}</div>
+          <div class="pd-links mono">
+            {detail && <a class="story" href={detail}>{t('dialog.story')} →</a>}
+            {url && <a href={url} target="_blank" rel="noopener">▶ {t('project.demo')} ↗</a>}
+            {repo && <a href={repo} target="_blank" rel="noopener">{t('project.repo')} ↗</a>}
+          </div>
+        </div>
+      </template>
     )
   }
 </article>
@@ -128,6 +147,7 @@ const ext = detail ? {} : { target: '_blank', rel: 'noopener' };
     gap: 6px;
     padding: 18px 20px;
     color: #ece6d6;
+    text-decoration: none;
     overflow: hidden;
     background-color: #0b0912;
     background-image:

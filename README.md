@@ -89,6 +89,12 @@ Yazının kendisi buraya, Markdown ile.
 olmalı. Başlık, etiketler, bağlantılar ve görsel `projects.json`'dan gelir. Dosya varsa karttaki "detaylar" bağlantısı
 kendiliğinden çıkar.
 
+## Açılan proje kartı
+
+Projeye tıklanınca açılan kartın maddeleri `projects.json`'daki `points` alanından gelir. `points` yoksa (yeni açılan
+repolar dahil) özet, tıklandığı an GitHub'daki README'den çıkarılır: ilk paragraf + özellik listesi (`src/lib/readme.ts`).
+Yani yeni bir projede yalnızca iyi bir README yazmak yeterli: kısa bir giriş paragrafı ve "Özellikler" başlıklı bir liste.
+
 ## GitHub repoları
 
 Projeler sayfasında elle yazılan projeler (`src/content/projects.json`) ile GitHub'daki diğer public repolar

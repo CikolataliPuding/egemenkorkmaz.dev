@@ -39,6 +39,9 @@ const projects = defineCollection({
     url: z.url().optional(),
     // Canlı demonun ekran görüntüsü (public/ altına göre yol, örn. /images/projects/hukuksim.webp)
     image: z.string().optional(),
+    // Projeye tıklanınca açılan karttaki maddeler ve rol. Boşsa özet GitHub'daki README'den çıkarılır.
+    points: z.object({ tr: z.array(z.string()).default([]), en: z.array(z.string()).default([]) }).optional(),
+    role: z.object({ tr: z.string().optional(), en: z.string().optional() }).optional(),
     year: z.number(),
     featured: z.boolean().default(false),
   }),
