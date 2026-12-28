@@ -1,6 +1,6 @@
 ---
-title: Yapay Zekâ Kaçtı, Tasmayı Kim Tutuyordu?
-description: 700 yapay zekâ ajanı bir şirkete saldırdı, ama saldır diyen yoktu. Suçluyu ararken yolum köpeklerle ilgili bir kanun maddesine çıktı.
+title: "Mağdur Var, Fail Yok: Yapay Zekâ Suç İşlerse"
+description: "700 yapay zekâ ajanı bir şirkete saldırdı, ama saldır diyen yoktu. Kast mı, taksir mi? Faili ararken yolum TCK 177’ye, yani köpeklere çıktı."
 date: 2026-12-29
 tags:
   - ai
