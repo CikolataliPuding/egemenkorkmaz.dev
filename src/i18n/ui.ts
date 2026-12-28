@@ -186,6 +186,7 @@ const TAG_TR: Record<string, string> = {
   AI: 'yapay zekâ',
   ai: 'yapay zekâ',
   'ai-safety': 'yapay zekâ güvenliği',
+  law: 'hukuk',
 };
 
 export const tagLabel = (tag: string, lang: Lang) => (lang === 'tr' ? (TAG_TR[tag] ?? tag) : tag);
